@@ -1,0 +1,7 @@
+"Admission type, grouped","Patients (rows)","Mean: Number of procedures (other than lab tests) performed during the encounter","Median: Number of procedures (other than lab tests) performed during the encounter","Count of yes: Whether the patient was not discharged home","Share of yes (%): Whether the patient was not discharged home","Fewer than 30 rows"
+"Emergency",34434,1.06,0,12043,34.97,""
+"Urgent",12464,1.6,1,3739,30,""
+"Elective",13088,2.16,2,4134,31.59,""
+"Not recorded",7183,1.4,1,2941,40.94,""
+"All patients",67169,1.41,1,22857,34.03,""
+"All patients except Not recorded",59986,1.41,1,19916,33.2,""

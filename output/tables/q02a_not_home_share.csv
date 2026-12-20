@@ -1,0 +1,4 @@
+"Whether the patient was not discharged home","Patients in total (rows)","Patients counted","Share of all patients (%)"
+"Discharged home (code 1)",67169,44312,65.97
+"Not discharged home (project rule)",67169,22857,34.03
+"Not discharged home, if home health (code 6) counted as home",67169,14569,21.69

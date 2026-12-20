@@ -1,0 +1,7 @@
+"Correlation between","Patients (rows)","Number of procedures (other than lab tests) performed during the encounter","Whether the patient was not discharged home","Middle of the age band","Number of outpatient visits of the patient in the year preceding the encounter","Number of emergency visits of the patient in the year preceding the encounter","Number of inpatient visits of the patient in the year preceding the encounter"
+"Number of procedures (other than lab tests) performed during the encounter",67059,1,-0.039,-0.026,-0.018,-0.036,-0.022
+"Whether the patient was not discharged home",67059,-0.039,1,0.303,0.041,0.007,0.048
+"Middle of the age band",67059,-0.026,0.303,1,0.028,-0.051,0.018
+"Number of outpatient visits of the patient in the year preceding the encounter",67059,-0.018,0.041,0.028,1,0.108,0.067
+"Number of emergency visits of the patient in the year preceding the encounter",67059,-0.036,0.007,-0.051,0.108,1,0.155
+"Number of inpatient visits of the patient in the year preceding the encounter",67059,-0.022,0.048,0.018,0.067,0.155,1

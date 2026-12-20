@@ -1,0 +1,7 @@
+"Variable","Visits","Patients (rows)","Mean: Number of procedures (other than lab tests) performed during the encounter","Median: Number of procedures (other than lab tests) performed during the encounter","Count of yes: Whether the patient was not discharged home","Share of yes (%): Whether the patient was not discharged home","Fewer than 30 rows"
+"Number of outpatient visits of the patient in the year preceding the encounter","0",58095,1.42,1,19349,33.31,""
+"Number of outpatient visits of the patient in the year preceding the encounter","1 or more",9074,1.33,1,3508,38.66,""
+"Number of emergency visits of the patient in the year preceding the encounter","0",62084,1.43,1,20975,33.78,""
+"Number of emergency visits of the patient in the year preceding the encounter","1 or more",5085,1.18,1,1882,37.01,""
+"Number of inpatient visits of the patient in the year preceding the encounter","0",59043,1.42,1,19525,33.07,""
+"Number of inpatient visits of the patient in the year preceding the encounter","1 or more",8126,1.32,1,3332,41,""

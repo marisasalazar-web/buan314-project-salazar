@@ -22,7 +22,7 @@ Data: `data/processed/diabetes_first_stays.csv`, one row per patient's first sta
 | | **Three variables at a time** | | | | | |
 | 10 | Does the age pattern in not going home hold within every diagnosis group, or only overall? | `not_home`, `age_band`, `diagnosis_group` | Share not home and count for each age band within each diagnosis group; flag cells under 30 patients | Small line charts, one per diagnosis group | I expect the jump in non-home discharges among older patients to appear across every diagnosis group, with the steepest climb in injury and circulatory stays. | |
 | 11 | Do the differences in procedures between diagnosis groups hold within each admission type? | `procedures`, `diagnosis_group`, `admission_type` | Mean procedures and count for each diagnosis group within each admission type; flag cells under 30 patients | Heat map, diagnosis group by admission type | I expect elective circulatory stays to average the highest procedure counts of any diagnosis-and-admission-type combination. | |
-| 12 | Which incoming groups are above the overall average on both procedures per stay and share not discharged home? | `procedures`, `not_home`, `diagnosis_group`, `admission_type`, `age_band` | Mean procedures, share not home and count for every diagnosis group, admission type and age band, then for each diagnosis group within each admission type; mark groups above both overall figures; flag groups under 30 patients | Scatter plot, one point per group sized by patients, with lines at the two overall figures | I expect only a handful of incoming groups—especially older patients with circulatory or injury diagnoses—to sit above the overall average on both non-lab procedures and non-home discharges. | |
+| 12 | Which incoming groups are above the overall average on both procedures per stay and share not discharged home? | `procedures`, `not_home`, `diagnosis_group`, `admission_type`, `age_band` | Mean procedures, share not home and count for every diagnosis group, admission type and age band, then for each diagnosis group within each admission type and within each age band; mark groups above both overall figures; flag groups under 30 patients | Scatter plots, one point per group sized by patients, with lines at the two overall figures; one panel for each way of grouping | I expect only a handful of incoming groups—especially older patients with circulatory or injury diagnoses—to sit above the overall average on both non-lab procedures and non-home discharges. | |
 
 ## Part of the problem statement each one serves
 
@@ -50,7 +50,7 @@ Both phrases describe where the data come from. They belong in the report's scop
 
 ## Decisions
 
-- **Question 12:** "heavier" and "higher" mean above the overall average for all patients. Decided by Marisa on 2026-12-20; the statement itself does not set a cut-off.
+- **Question 12:** "heavier" and "higher" mean above the overall average for all patients. Decided by Marisa on 2026-12-20; the statement itself does not set a cut-off. Diagnosis group by age band was added at Marisa's request, because the expectation is about older patients with particular diagnoses.
 - **Question 9:** kept as a bridge between this exploration and the predictive problem statement, which uses prior-year outpatient, emergency and inpatient visits.
 - **Expectations for questions 6 to 8:** Marisa's list numbered these differently. Question 6 holds two of the expectations, one per outcome. Questions 7 and 8 share one expectation that covers both outcomes by age.
 
