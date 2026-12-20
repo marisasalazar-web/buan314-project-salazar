@@ -1,0 +1,22 @@
+# Prompt log
+
+Entries for 2026-12-20 were written by the assistant (Claude, in the Claude desktop app) from the conversation in which they happened; prompts are quoted as written.
+
+| Date | My prompt | What the assistant did | Files changed |
+|---|---|---|---|
+| 2026-12-20 | "how are these data sets" (uploaded CDC BRFSS 2015 diabetes indicators zip and UCI Diabetes 130-US Hospitals zip) | Profiled both files and screened correlations. CDC: 253,680 rows but mostly 0/1 flags, a Kaggle re-upload, survey weights removed. Hospital: 101,766 encounters, 8 numeric counts, primary UCI source. Recommended the hospital data. | none |
+| 2026-12-20 | "yes" (run the viability scorecard) | Checked the UCI page for license and provenance; recomputed after removing deaths and keeping first encounters (70,439 rows). Found readmission correlation drops from 0.22 to 0.14 on first encounters. | viability_scorecard_diabetes130.md |
+| 2026-12-20 | "let's keep first ecounters and switch the yes/no target to 'not discharged home'" | Tested definitions of "home"; found days in hospital can't be predicted at admission (R² 0.036). I chose: home = code 1 only, drop unknown codes; change the numeric target. | none |
+| 2026-12-20 | "number of procedures" | Screened numeric targets against admission-time predictors; procedures R² 0.16 (circulatory diagnosis r = 0.26). Updated scorecard to Go; noted procedures appear capped at 6. | viability_scorecard_diabetes130.md |
+| 2026-12-20 | Three drafts of my problem statements | Critiqued against the five parts (Prompt 1.4): 15 problems, then 7, then 0 required. | none |
+| 2026-12-20 | "how can i save the documentation/proposal.md ?" | Combined my final statements and the scorecard into documentation/proposal.md. | documentation/proposal.md |
+| 2026-12-20 | "using R" | Built the Part 3 skeleton: folder layout, README, CLAUDE.md, .gitignore, documentation files with headings. | all of the above |
+| 2026-12-20 | "Planning at Admission: Procedure Demand and Non-Home Discharges Among Diabetic Inpatients. name: Marisa Salazar" | Filled in the project title and author name in the README. | README.md |
+
+## Part 2 loops
+
+| What I tried | Why it failed | What I changed |
+|---|---|---|
+| CDC BRFSS 2015 diabetes health indicators | Re-upload of a weighted survey with weights removed; only 3 truly numeric variables; no decision-maker or lever | Switched to UCI Diabetes 130-US Hospitals |
+| Yes/no target: readmitted (first encounters only) | Strongest correlation 0.14, below the 0.2 bar | Yes/no target: not discharged home (age r = 0.30) |
+| Numeric target: days in hospital, predicted at admission | Admission-time information explains 3.6%; strongest correlation 0.13 | Numeric target: number of procedures (r = 0.26) |

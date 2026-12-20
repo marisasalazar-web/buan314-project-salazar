@@ -1,0 +1,39 @@
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+renv/library/
+renv/staging/
+renv/local/
+
+# Quick trials (Part 7)
+scratch/
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+
+# Secrets: never commit passwords or keys
+.env
+.Renviron
+*.key
+*.pem
+credentials*
+
+# LaTeX build leftovers
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+
+# Large files: anything over 50 MB must be listed here by name before committing
+# (Git cannot ignore by size; check with: find . -size +50M -not -path './.git/*')
+*.mp4
+*.mov
+*.zip
