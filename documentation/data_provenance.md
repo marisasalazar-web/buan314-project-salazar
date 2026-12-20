@@ -34,5 +34,5 @@ Last verified: 2026-12-20 11:10 PST · Source zip: https://archive.ics.uci.edu/s
 - Number of procedures is defined as "procedures (other than lab tests) performed during the encounter" (Table 1). The paper does not say that the count stops at 6, so the apparent cap at 6 remains UNDOCUMENTED.
 - Prior outpatient, emergency and inpatient visits are counts for the year preceding the encounter (Table 1).
 - The paper reports payer code as 52% missing in Table 1 but 40% in section 2.3, and medical specialty as 53% and 47%. The file itself shows 40% and 49%.
-- The authors also kept one encounter per patient (the first) and removed deaths and discharges to hospice, leaving 69,984 encounters (section 2.3). This project keeps hospice discharges, removes unknown discharge destinations, and has about 67,187 rows; the difference is a documented choice, not an error.
+- The authors also kept one encounter per patient (the first) and removed deaths and discharges to hospice, leaving 69,984 encounters (section 2.3). This project keeps hospice discharges, removes unknown discharge destinations, unknown gender and missing primary diagnosis, and has 67,169 rows; the difference is a documented choice, not an error.
 
