@@ -19,7 +19,7 @@
 ## File facts
 
 <!-- BEGIN FILE FACTS (written by scripts/01_download_data.R; do not edit by hand) -->
-Last verified: 2026-12-20 11:10 PST · Source zip: https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip
+Last verified: 2026-12-20 12:07 PST · Source zip: https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip
 
 | File | Size (bytes) | MD5 checksum | Rows (excluding header) | Columns |
 |---|---:|---|---:|---:|

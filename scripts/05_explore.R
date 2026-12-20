@@ -199,7 +199,9 @@ p <- ggplot(long, aes(col, row, fill = r)) +
        x = NULL, y = NULL) +
   theme_minimal(base_size = 10) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
-for (ext in c("png", "pdf")) ggsave(file.path(fig_dir, paste0("q09e_correlation_heatmap.", ext)), p, width = 9, height = 8, dpi = 300)
+# The PNG is drawn with ragg, named here so renv records it; the PDF with R's own PDF device.
+ggsave(file.path(fig_dir, "q09e_correlation_heatmap.png"), p, width = 9, height = 8, dpi = 300, device = ragg::agg_png)
+ggsave(file.path(fig_dir, "q09e_correlation_heatmap.pdf"), p, width = 9, height = 8)
 cat("Saved q09e_correlation_heatmap.png and .pdf in", fig_dir, "\n")
 
 cat("\nSaved", length(saved), "tables in", out_dir, "\n")
