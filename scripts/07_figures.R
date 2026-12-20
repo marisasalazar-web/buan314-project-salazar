@@ -150,7 +150,7 @@ fig_q10 <- ggplot(q10_plot, aes(x = age_band, y = share, group = diagnosis_group
   scale_colour_diagnosis(guide = "none") + scale_fill_diagnosis(guide = "none") +
   scale_x_discrete(labels = short_band, drop = FALSE) +
   scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%")) +
-  labs(title = wrap_title("In every diagnosis group, the share not discharged home climbs with age, reaching 58% to 84% in the oldest group"),
+  labs(title = wrap_title("From age 40-50 upward, the share not discharged home climbs in every diagnosis group, reaching 58% to 84% in the oldest group"),
        x = "Age band (lower age of each 10-year band; 90 = 90 and over)", y = axis_not_home,
        caption = caption_rows(sprintf("Dashed line: all patients, %.1f%%. Age bands with fewer than 30 patients in a diagnosis group are not drawn (%d of %d cells, %s patients); %s patients are shown.",
                                       overall_not_home, nrow(hidden), nrow(q10), fmt_n(sum(hidden$patients)), fmt_n(sum(q10$patients[q10$drawn]))))) +
