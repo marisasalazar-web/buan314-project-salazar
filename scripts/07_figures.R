@@ -32,22 +32,28 @@ print(data.frame(`Diagnosis group` = q05$diagnosis_group, Patients = q05$patient
                  check.names = FALSE), row.names = FALSE)
 cat(sprintf("All patients: %d patients, %d not discharged home, %.1f%%\n\n", n_rows, sum(d$not_home), overall))
 
-q05$diagnosis_group <- factor(as.character(q05$diagnosis_group), levels = rev(as.character(q05$diagnosis_group)))
-fig_q05 <- ggplot(q05, aes(x = share, y = diagnosis_group, fill = diagnosis_group)) +
+# Axis labels carry each group's number of patients, e.g. "Injury (n = 4,525)".
+q05$group_label <- paste0(q05$diagnosis_group, " (n = ", format(q05$patients, big.mark = ",", trim = TRUE), ")")
+q05$group_label <- factor(q05$group_label, levels = rev(q05$group_label))
+# Value labels sit inside each bar at its left end, so the reference line never
+# crosses them. Text is white on dark bars and dark on light bars.
+lum <- function(hex) { c <- col2rgb(hex)[, 1] / 255; c <- ifelse(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055)^2.4); sum(c(0.2126, 0.7152, 0.0722) * c) }
+q05$text_colour <- ifelse(sapply(colors_diagnosis[as.character(q05$diagnosis_group)], lum) < 0.25, "white", ink)
+fig_q05 <- ggplot(q05, aes(x = share, y = group_label, fill = diagnosis_group)) +
   geom_col(width = 0.72, colour = bar_outline, linewidth = 0.2, show.legend = FALSE) +
   geom_vline(xintercept = overall, linetype = "dashed", colour = ink, linewidth = 0.5) +
-  annotate("text", x = overall + 0.8, y = 0.45, label = sprintf("All patients: %.1f%%", overall),
-           hjust = 0, vjust = 0, size = 3.3, colour = ink) +
-  # Value labels sit on small white boxes so the reference line does not cross the numbers.
-  geom_label(aes(x = share + 0.6, y = diagnosis_group, label = sprintf("%.1f%%", share)), inherit.aes = FALSE, hjust = 0, size = 3.3, colour = ink,
-             fill = "white", border.colour = "white", label.padding = unit(0.08, "lines")) +
+  annotate("label", x = overall + 0.8, y = 0.45, label = sprintf("All patients: %.1f%%", overall),
+           hjust = 0, vjust = 0, size = 3.3, colour = ink, fill = "white", border.colour = "white") +
+  geom_text(aes(x = 1, label = sprintf("%.1f%%", share), colour = text_colour), hjust = 0, size = 3.3) +
+  scale_colour_identity() +
   scale_fill_diagnosis() +
   scale_x_continuous(limits = c(0, 65), breaks = seq(0, 60, 10), labels = function(x) paste0(x, "%"),
                      expand = expansion(mult = c(0, 0.02))) +
   scale_y_discrete(expand = expansion(add = c(0.9, 0.6))) +
-  labs(title = paste(strwrap("Injury (56.2%) and Musculoskeletal conditions (56.0%) had the highest non-home discharge rates. These rates were substantially higher than Digestive conditions (21.5%).", 68), collapse = "\n"),
-       x = paste0(label[["not_home"]], " (% of patients)"),
+  # The title does not fit on one line at 6.5 inches without shrinking the text, so it wraps.
+  labs(title = paste(strwrap("More than half of injury and musculoskeletal patients do not go home after discharge", 62), collapse = "\n"),
+       x = "Share not discharged home (% of patients)",
        y = label[["diagnosis_group"]],
        caption = paste(strwrap(source_caption, 105), collapse = "\n")) +
-  theme(panel.grid.major.y = element_blank(), plot.title = element_text(size = rel(1.05)))
+  theme(panel.grid.major.y = element_blank())
 save_figure(fig_q05, "q05_not_home_by_diagnosis", height = 4.6)
