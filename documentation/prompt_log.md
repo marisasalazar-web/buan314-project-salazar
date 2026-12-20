@@ -12,6 +12,7 @@ Entries for 2026-12-20 were written by the assistant (Claude, in the Claude desk
 | 2026-12-20 | "how can i save the documentation/proposal.md ?" | Combined my final statements and the scorecard into documentation/proposal.md. | documentation/proposal.md |
 | 2026-12-20 | "using R" | Built the Part 3 skeleton: folder layout, README, CLAUDE.md, .gitignore, documentation files with headings. | all of the above |
 | 2026-12-20 | "Planning at Admission: Procedure Demand and Non-Home Discharges Among Diabetic Inpatients. name: Marisa Salazar" | Filled in the project title and author name in the README. | README.md |
+| 2026-12-20 | Prompt 3.2 (put the folder under Git, create public repository buan314-project-salazar, push) | Checked for files over 50 MB (none); started Git and made the first commit. GitHub sign-in was blocked from the desktop app's workspace, so the repository was not created or pushed; to be finished in Claude Code on my Mac. | documentation/prompt_log.md |
 
 ## Part 2 loops
 
