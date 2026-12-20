@@ -187,7 +187,7 @@ save_table(setNames(data.frame(pairs$a, pairs$b, rep(nrow(m_data), nrow(pairs)),
 source(file.path("scripts", "figure_style.R"))
 wrap <- function(x) vapply(x, function(s) paste(strwrap(s, 34), collapse = "\n"), "")
 lv <- paste0(seq_along(m_labels), "  ", wrap(m_labels))
-lv <- gsub("\n", "\n     ", lv)                        # indent wrapped lines under the text
+lv <- gsub("\n", "\n    ", lv)                        # indent wrapped lines under the text
 long <- data.frame(row = factor(rep(lv, times = length(lv)), levels = rev(lv)),
                    col = factor(rep(seq_along(lv), each = length(lv))), r = as.vector(m))
 p <- ggplot(long, aes(col, row, fill = r)) +
