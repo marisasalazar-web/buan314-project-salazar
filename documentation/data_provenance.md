@@ -1,7 +1,5 @@
 # Data provenance
 
-Fields marked **UNVERIFIED** could not be supported by a sentence on the publisher's page and are left for Marisa to settle.
-
 | Field | Record | Source of the statement |
 |---|---|---|
 | Source and publisher | *Diabetes 130-US Hospitals for Years 1999–2008*. Creators: John Clore, Krzysztof Cios, Jon DeShazo, Beata Strack. Published by the UCI Machine Learning Repository. | UCI landing page, title and "Creators" fields: https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008 (read 2026-12-20) |
@@ -16,7 +14,7 @@ Fields marked **UNVERIFIED** could not be supported by a sentence on the publish
 ## Data dictionary
 
 - `IDS_mapping.csv` (in data/raw): decodes `admission_type_id`, `discharge_disposition_id` and `admission_source_id`. Its 67 data rows hold three stacked tables, separated by blank lines.
-- The UCI variable table (on the landing page) and the introductory paper are the definitions for the other columns: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, Article ID 781670. https://doi.org/10.1155/2014/781670 (open access, CC BY; checked against PubMed 24804245 and PMC3996476 on 2026-12-20). Saved copies in data/raw: **UNVERIFIED** (still to do).
+- The UCI variable table (on the landing page) and the introductory paper are the definitions for the other columns: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, Article ID 781670. https://doi.org/10.1155/2014/781670 (open access, CC BY; checked against PubMed 24804245 and PMC3996476 on 2026-12-20). Saved copies in data/raw: `uci_dataset_page.pdf` (the UCI landing page with its variable table, saved by Marisa on 2026-12-20) and `strack_2014_hba1c_readmission.pdf` (the paper, downloaded from Wiley Online Library on 2026-12-20). Table 1 of the paper lists every variable with its type, description and share missing; Table 2 gives the ICD-9 grouping of the primary diagnosis used in this project.
 
 ## File facts
 
@@ -28,3 +26,13 @@ Last verified: 2026-12-20 11:10 PST · Source zip: https://archive.ics.uci.edu/s
 | diabetic_data.csv | 19,159,383 | `502f0cc004e4cf71536ec2e61596e42f` | 101,766 | 50 |
 | IDS_mapping.csv |      2,547 | `e17b3b3ffa348d0a47a9bb3c92b218b3` |      67 | 2 |
 <!-- END FILE FACTS -->
+
+## Notes from the paper relevant to this project
+
+- The data come from the Health Facts database (Cerner Corporation), an extract of 1999–2008 clinical records from 130 US hospitals and integrated delivery networks, deidentified before release (paper, section 2.1).
+- The dataset was first released as a supplement to the paper before being submitted to UCI (section 2.1).
+- Number of procedures is defined as "procedures (other than lab tests) performed during the encounter" (Table 1). The paper does not say that the count stops at 6, so the apparent cap at 6 remains UNDOCUMENTED.
+- Prior outpatient, emergency and inpatient visits are counts for the year preceding the encounter (Table 1).
+- The paper reports payer code as 52% missing in Table 1 but 40% in section 2.3, and medical specialty as 53% and 47%. The file itself shows 40% and 49%.
+- The authors also kept one encounter per patient (the first) and removed deaths and discharges to hospice, leaving 69,984 encounters (section 2.3). This project keeps hospice discharges, removes unknown discharge destinations, and has about 67,187 rows; the difference is a documented choice, not an error.
+
