@@ -37,3 +37,6 @@ credentials*
 *.mp4
 *.mov
 *.zip
+
+# Course instructions (instructor material, not published)
+BUAN_314_370_PROJECT_INSTRUCTIONS*.html
