@@ -1,0 +1,26 @@
+"Variable","Category","Color","Contrast with white","Lightness step from previous band"
+"Primary diagnosis group","Circulatory","#E69F00",2.25,
+"Primary diagnosis group","Respiratory","#56B4E9",2.31,
+"Primary diagnosis group","Digestive","#009E73",3.42,
+"Primary diagnosis group","Diabetes","#F0E442",1.32,
+"Primary diagnosis group","Injury","#0072B2",5.19,
+"Primary diagnosis group","Musculoskeletal","#D55E00",3.87,
+"Primary diagnosis group","Genitourinary","#CC79A7",3.06,
+"Primary diagnosis group","Neoplasms","#000000",21,
+"Primary diagnosis group","Other","#C8C8C8",1.67,
+"Admission type","Emergency","#D55E00",3.87,
+"Admission type","Urgent","#E69F00",2.25,
+"Admission type","Elective","#0072B2",5.19,
+"Admission type","Not recorded","#C8C8C8",1.67,
+"Discharge","Discharged home","#0072B2",5.19,
+"Discharge","Not discharged home","#D55E00",3.87,
+"Age band","[0-10)","#9DB8DD",2.03,
+"Age band","[10-20)","#8BA5C9",2.52,0.06
+"Age band","[20-30)","#7991B5",3.22,0.064
+"Age band","[30-40)","#687EA2",4.12,0.062
+"Age band","[40-50)","#576C90",5.31,0.061
+"Age band","[50-60)","#475A7E",6.93,0.062
+"Age band","[60-70)","#37496C",9.01,0.061
+"Age band","[70-80)","#27385B",11.65,0.062
+"Age band","[80-90)","#17284A",14.6,0.062
+"Age band","[90-100)","#051939",17.43,0.063
