@@ -1,12 +1,30 @@
 # Data provenance
 
+Fields marked **UNVERIFIED** could not be supported by a sentence on the publisher's page and are left for Marisa to settle.
+
 | Field | Record | Source of the statement |
 |---|---|---|
-| Source and publisher | | |
-| Address and date | | |
-| Version | | |
-| License and citation | | |
-| How obtained | | |
-| File facts (name, size, checksum, rows × columns) | | |
-| What it covers | | |
-| Known limits | | |
+| Source and publisher | *Diabetes 130-US Hospitals for Years 1999–2008*. Creators: John Clore, Krzysztof Cios, Jon DeShazo, Beata Strack. Published by the UCI Machine Learning Repository. | UCI landing page, title and "Creators" fields: https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008 (read 2026-12-20) |
+| Address and date | Landing page: https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008 · Zip file: https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip · Placed in data/raw on 2026-12-20. Date and time of Marisa's manual download: **UNVERIFIED** | Zip address follows UCI's standard download link for dataset 296; confirm it matches the page's Download button. |
+| Version | Donated 5/2/2014. Files inside the zip are dated 2023-07-12. "Last updated" date: **UNVERIFIED** | UCI page "Donated on" field; file dates read from the zip. |
+| License and citation | "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license." Citation: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J | UCI page, License and "Cite" sections. |
+| How obtained | Downloaded by hand as a zip file and uploaded to the assistant; the assistant extracted `diabetic_data.csv` and `IDS_mapping.csv` into data/raw unchanged. A scripted download (scripts/01_download_data.R) was written but could not be run from the assistant's workspace, which has no R and cannot reach archive.ics.uci.edu. Exact clicks used for the manual download: **UNVERIFIED** (e.g., "Download" button on the UCI page). | Prompt log, 2026-12-20. |
+| File facts | See the File facts block below. Zip as received: 3,170,254 bytes, SHA-256 `f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a`. SHA-256 of the extracted files: `diabetic_data.csv` `0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97`; `IDS_mapping.csv` `f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e`. | Computed by the assistant on 2026-12-20. |
+| What it covers | One row = one inpatient encounter of a patient with diabetes. Ten years (1999–2008) of clinical care at 130 US hospitals and integrated delivery networks. Included encounters: inpatient admissions with a diabetes diagnosis, a stay of 1 to 14 days, and lab tests and medications given. | UCI page, "Additional Information" / dataset description. |
+| Known limits | Only stays of 1–14 days with labs and medications are included. Data end in 2008. Missing values are coded "?". UCI's page gives the size as 47 features in one place and "over 50" in another; the file has 50 columns. The page's variable table marks only race and weight as having missing values, but payer code and medical specialty are also heavily missing. Repeat encounters by the same patient are present. | UCI page; checked against the file. |
+
+## Data dictionary
+
+- `IDS_mapping.csv` (in data/raw): decodes `admission_type_id`, `discharge_disposition_id` and `admission_source_id`. Its 67 data rows hold three stacked tables, separated by blank lines.
+- The UCI variable table (on the landing page) and the introductory paper are the definitions for the other columns: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, 781670 (author list and article number written from memory: **UNVERIFIED** against the journal page). Saved copies in data/raw: **UNVERIFIED** (still to do).
+
+## File facts
+
+<!-- BEGIN FILE FACTS (written by scripts/01_download_data.R; do not edit by hand) -->
+Recorded by the assistant on 2026-12-20; will be rewritten the first time scripts/01_download_data.R runs.
+
+| File | Size (bytes) | MD5 checksum | Rows (excluding header) | Columns |
+|---|---:|---|---:|---:|
+| diabetic_data.csv | 19,159,383 | `502f0cc004e4cf71536ec2e61596e42f` | 101,766 | 50 |
+| IDS_mapping.csv | 2,547 | `e17b3b3ffa348d0a47a9bb3c92b218b3` | 67 | 2 |
+<!-- END FILE FACTS -->

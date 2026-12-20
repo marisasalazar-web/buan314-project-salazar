@@ -20,7 +20,6 @@
 | Version control and GitHub | | | |
 | The replication package | | | |
 | The static report in LaTeX | | | |
-| Preparing the presentation | | | |
 
 ## Six short answers
 

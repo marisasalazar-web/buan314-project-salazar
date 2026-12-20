@@ -6,8 +6,6 @@
 |---|---|
 | Static report (PDF) | [link to report/…pdf] |
 | Interactive report | [https://USERNAME.github.io/REPOSITORY/] |
-| Recorded presentation | [video link] |
-| Slides (PDF) | [link to presentation/…pdf] |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 | Proposal | [documentation/proposal.md](documentation/proposal.md) |
 
@@ -29,7 +27,6 @@ Diabetes 130-US Hospitals for Years 1999–2008, UCI Machine Learning Repository
 | `scripts` | Numbered R scripts, run in order by one master script |
 | `output/tables`, `output/figures` | Summary tables and report figures |
 | `report/static` | LaTeX source for Overleaf, and the compiled PDF |
-| `presentation` | Slides and the link to the recording |
 | `docs` | `index.html`, the interactive report (served by GitHub Pages) |
 
 ## Script table
