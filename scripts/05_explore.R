@@ -182,26 +182,27 @@ save_table(setNames(data.frame(pairs$a, pairs$b, rep(nrow(m_data), nrow(pairs)),
   c("First variable", "Second variable", n_head, "Correlation")), "q09f_pairs_at_least_0.2", 3)
 
 # Heat map: value printed in each cell; colors centered on zero.
-library(ggplot2)
-fig_dir <- file.path("output", "figures")
-wrap <- function(x) vapply(x, function(s) paste(strwrap(s, 28), collapse = "\n"), "")
-lv <- wrap(m_labels)
+# Drawn in the shared project style (scripts/figure_style.R) at report width.
+# The full codebook labels are on the left, numbered; the columns use the same numbers.
+source(file.path("scripts", "figure_style.R"))
+wrap <- function(x) vapply(x, function(s) paste(strwrap(s, 34), collapse = "\n"), "")
+lv <- paste0(seq_along(m_labels), "  ", wrap(m_labels))
+lv <- gsub("\n", "\n     ", lv)                        # indent wrapped lines under the text
 long <- data.frame(row = factor(rep(lv, times = length(lv)), levels = rev(lv)),
-                   col = factor(rep(lv, each = length(lv)), levels = lv), r = as.vector(m))
+                   col = factor(rep(seq_along(lv), each = length(lv))), r = as.vector(m))
 p <- ggplot(long, aes(col, row, fill = r)) +
-  geom_tile(color = "white") +
+  geom_tile(colour = "white", linewidth = 0.6) +
   # "+ 0" below turns -0.00 into 0.00
-  geom_text(aes(label = sprintf("%.2f", round(r, 2) + 0)), size = 3.4) +
-  scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", midpoint = 0,
-                       limits = c(-1, 1), breaks = seq(-1, 1, 0.5), name = "Correlation") +
+  geom_text(aes(label = sprintf("%.2f", round(r, 2) + 0), colour = abs(r) > 0.6), size = 3.3, show.legend = FALSE) +
+  scale_colour_manual(values = c("FALSE" = ink, "TRUE" = "white")) +
+  scale_fill_correlation() +
+  scale_x_discrete(position = "top") +
+  guides(fill = guide_colourbar(barwidth = unit(5, "cm"), barheight = unit(0.35, "cm"), title.vjust = 0.8)) +
   labs(title = "Correlations between numeric and 0/1 variables",
        subtitle = paste0("First stays of diabetic patients; ", format(nrow(m_data), big.mark = ","), " rows"),
        x = NULL, y = NULL) +
-  theme_minimal(base_size = 10) +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
-# The PNG is drawn with ragg, named here so renv records it; the PDF with R's own PDF device.
-ggsave(file.path(fig_dir, "q09e_correlation_heatmap.png"), p, width = 9, height = 8, dpi = 300, device = ragg::agg_png)
-ggsave(file.path(fig_dir, "q09e_correlation_heatmap.pdf"), p, width = 9, height = 8)
-cat("Saved q09e_correlation_heatmap.png and .pdf in", fig_dir, "\n")
+  theme(panel.grid.major = element_blank(), axis.text.y = element_text(hjust = 0, size = rel(0.85)),
+        legend.position = "bottom")
+save_figure(p, "q09e_correlation_heatmap", width = fig_width, height = 6)
 
 cat("\nSaved", length(saved), "tables in", out_dir, "\n")
