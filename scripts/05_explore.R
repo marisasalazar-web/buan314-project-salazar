@@ -154,4 +154,52 @@ save_table(setNames(cbind(dx_type$diagnosis_group, dx_type$admission_type, above
 save_table(setNames(cbind(dx_age$diagnosis_group, dx_age$age_band, above(dx_age)),
   c(label[["diagnosis_group"]], label[["age_band"]], h_above)), "q12c_both_outcomes_diagnosis_and_age")
 
+# ---- 9 (continued). Full correlation matrix and heat map --------------------
+# Every numeric column, plus every two-category column coded 0 and 1.
+# Identifier and code columns are left out. Gender is the only two-category
+# column besides not_home; for this matrix only it is coded Male = 1,
+# Female = 0 (recorded in the codebook). The processed data are not changed.
+two_cat <- names(d)[sapply(d, function(x) is.factor(x) && nlevels(x) == 2)]
+stopifnot(identical(two_cat, "gender"), identical(levels(d$gender), c("Female", "Male")))
+skip <- c("encounter_id", "patient_id", grep("_code$", names(d), value = TRUE))
+numeric_cols <- setdiff(names(d)[sapply(d, is.numeric)], c(skip, "proc_group"))
+m_cols <- c(numeric_cols, two_cat)
+m_data <- d[m_cols]
+m_data$gender <- as.integer(m_data$gender == "Male")
+stopifnot(!anyNA(m_data), all(m_data$not_home %in% 0:1))
+m <- cor(m_data)
+m_labels <- unname(label[m_cols])
+m_labels[m_cols == "gender"] <- "Gender (1 = Male, 0 = Female)"
+m_labels[m_cols == "not_home"] <- "Whether the patient was not discharged home (1 = not home, 0 = home)"
+tab <- data.frame(m_labels, nrow(m_data), unname(m)); names(tab) <- c("Correlation between", n_head, m_labels)
+save_table(tab, "q09e_correlation_matrix_all_numeric", 3)
+
+# Pairs with a correlation of 0.2 or more in absolute value, strongest first.
+up <- which(upper.tri(m), arr.ind = TRUE)
+pairs <- data.frame(a = m_labels[up[, 1]], b = m_labels[up[, 2]], r = m[up])
+pairs <- pairs[abs(pairs$r) >= 0.2, ]; pairs <- pairs[order(-abs(pairs$r)), ]
+save_table(setNames(data.frame(pairs$a, pairs$b, rep(nrow(m_data), nrow(pairs)), pairs$r),
+  c("First variable", "Second variable", n_head, "Correlation")), "q09f_pairs_at_least_0.2", 3)
+
+# Heat map: value printed in each cell; colors centered on zero.
+library(ggplot2)
+fig_dir <- file.path("output", "figures")
+wrap <- function(x) vapply(x, function(s) paste(strwrap(s, 28), collapse = "\n"), "")
+lv <- wrap(m_labels)
+long <- data.frame(row = factor(rep(lv, times = length(lv)), levels = rev(lv)),
+                   col = factor(rep(lv, each = length(lv)), levels = lv), r = as.vector(m))
+p <- ggplot(long, aes(col, row, fill = r)) +
+  geom_tile(color = "white") +
+  # "+ 0" below turns -0.00 into 0.00
+  geom_text(aes(label = sprintf("%.2f", round(r, 2) + 0)), size = 3.4) +
+  scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", midpoint = 0,
+                       limits = c(-1, 1), breaks = seq(-1, 1, 0.5), name = "Correlation") +
+  labs(title = "Correlations between numeric and 0/1 variables",
+       subtitle = paste0("First stays of diabetic patients; ", format(nrow(m_data), big.mark = ","), " rows"),
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
+for (ext in c("png", "pdf")) ggsave(file.path(fig_dir, paste0("q09e_correlation_heatmap.", ext)), p, width = 9, height = 8, dpi = 300)
+cat("Saved q09e_correlation_heatmap.png and .pdf in", fig_dir, "\n")
+
 cat("\nSaved", length(saved), "tables in", out_dir, "\n")

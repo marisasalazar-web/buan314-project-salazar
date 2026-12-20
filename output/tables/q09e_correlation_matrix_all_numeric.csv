@@ -1,0 +1,8 @@
+"Correlation between","Patients (rows)","Number of procedures (other than lab tests) performed during the encounter","Whether the patient was not discharged home (1 = not home, 0 = home)","Middle of the age band","Number of outpatient visits of the patient in the year preceding the encounter","Number of emergency visits of the patient in the year preceding the encounter","Number of inpatient visits of the patient in the year preceding the encounter","Gender (1 = Male, 0 = Female)"
+"Number of procedures (other than lab tests) performed during the encounter",67169,1,-0.039,-0.026,-0.017,-0.034,-0.023,0.067
+"Whether the patient was not discharged home (1 = not home, 0 = home)",67169,-0.039,1,0.303,0.043,0.005,0.047,-0.066
+"Middle of the age band",67169,-0.026,0.303,1,0.027,-0.048,0.016,-0.053
+"Number of outpatient visits of the patient in the year preceding the encounter",67169,-0.017,0.043,0.027,1,0.093,0.067,-0.015
+"Number of emergency visits of the patient in the year preceding the encounter",67169,-0.034,0.005,-0.048,0.093,1,0.147,-0.021
+"Number of inpatient visits of the patient in the year preceding the encounter",67169,-0.023,0.047,0.016,0.067,0.147,1,-0.002
+"Gender (1 = Male, 0 = Female)",67169,0.067,-0.066,-0.053,-0.015,-0.021,-0.002,1
