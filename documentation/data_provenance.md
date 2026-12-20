@@ -16,7 +16,7 @@ Fields marked **UNVERIFIED** could not be supported by a sentence on the publish
 ## Data dictionary
 
 - `IDS_mapping.csv` (in data/raw): decodes `admission_type_id`, `discharge_disposition_id` and `admission_source_id`. Its 67 data rows hold three stacked tables, separated by blank lines.
-- The UCI variable table (on the landing page) and the introductory paper are the definitions for the other columns: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, 781670 (author list and article number written from memory: **UNVERIFIED** against the journal page). Saved copies in data/raw: **UNVERIFIED** (still to do).
+- The UCI variable table (on the landing page) and the introductory paper are the definitions for the other columns: Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., & Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records. *BioMed Research International*, 2014, Article ID 781670. https://doi.org/10.1155/2014/781670 (open access, CC BY; checked against PubMed 24804245 and PMC3996476 on 2026-12-20). Saved copies in data/raw: **UNVERIFIED** (still to do).
 
 ## File facts
 
