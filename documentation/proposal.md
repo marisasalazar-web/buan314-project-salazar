@@ -29,25 +29,29 @@ Files checked: `diabetic_data.csv` (19.2 MB, 101,766 rows × 50 columns) and `ID
 
 | # | Decision | Reason |
 |---|---|---|
-| 1 | One row = a patient's **first** inpatient encounter (lowest `encounter_id`) | Each patient counts once, so rows are independent |
+| 1 | One row = a patient's **first** inpatient encounter (lowest `encounter_id`), chosen before any exclusion | Each patient counts once, so rows are independent |
 | 2 | Remove encounters where the patient died (discharge codes 11, 19, 20, 21) | Discharge destination doesn't apply |
 | 3 | Remove unknown discharge destinations (codes 18 NULL, 25 Not Mapped, 26 Unknown/Invalid) | The yes/no target can't be assigned |
 | 4 | **Yes/no target: not discharged home** = 1 if discharge code ≠ 1. "Home with home health service" (code 6) counts as *not* home | Captures every patient who needs post-discharge services or placement |
 | 5 | **Numeric target: number of procedures** (`num_procedures`, non-lab procedures during the stay) | Admission-time information predicts it better than any other numeric outcome |
-| 6 | **Moment of prediction: at admission.** Allowed predictors: age, gender, race, admission type and source, prior outpatient / emergency / inpatient visits, primary-diagnosis group | Days in hospital, medications, lab tests and the number of diagnoses are known only after the stay, so they're excluded |
+| 6 | **Moment of prediction: at admission.** Allowed predictors: age, gender, admission type and source, prior outpatient / emergency / inpatient visits, primary-diagnosis group | Days in hospital, medications, lab tests and the number of diagnoses are known only after the stay, so they're excluded. Race is for descriptive comparisons only |
 
 ### Row counts
 
 | Step | Rows | Removed |
 |---|---:|---:|
 | Raw file | 101,766 | — |
-| Remove deaths (codes 11, 19, 20, 21) | 100,114 | 1,652 |
-| Keep each patient's first encounter | 70,439 | 29,675 |
-| Remove unknown discharge destination (codes 18, 25, 26) | **67,187** | 3,252 |
+| Keep each patient's first encounter | 71,518 | 30,248 |
+| Remove deaths (codes 11, 19, 20, 21) | 70,434 | 1,084 |
+| Remove unknown discharge destination (codes 18, 25, 26) | 67,182 | 3,252 |
+| Remove unknown gender | 67,179 | 3 |
+| Remove missing primary diagnosis | **67,169** | 10 |
 
-(Removing deaths before first encounters means a patient whose first visit ended in death is represented by their next visit, if any. Decide whether that is what you want, or reverse the order, and record it in the wrangling log.)
+(Updated 2026-12-20 to match the approved cleaning plan; see [wrangling_log.md](wrangling_log.md). The first version of this proposal removed deaths before choosing first encounters and had 67,187 rows. That order let 5 patients back in through an encounter numbered after their death.)
 
 ### Correlation screen (n = 67,187, admission-time variables only)
+
+*Run before cleaning, on the first version's 67,187 rows. These figures have not been recomputed on the final 67,169 rows.*
 
 | Target | Distribution | Strongest correlations |
 |---|---|---|
@@ -64,7 +68,7 @@ With all admission-time predictors together: R² ≈ 0.16 for procedures and ≈
 | License | **Pass** | UCI page: "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license." Reposting with credit is allowed; 19.2 MB is under GitHub's 50 MB warning. | — |
 | Relevance | **Pass** | Both targets are in the file, with several admission-time drivers of each. | — |
 | Granularity | **Pass** | One row = a patient's first diabetic inpatient encounter. | — |
-| Size | **Pass** | 67,187 rows after cleaning. | — |
+| Size | **Pass** | 67,169 rows after cleaning. | — |
 | Variable mix | **Pass** | Numeric: procedures, age (band midpoints), prior outpatient / emergency / inpatient visits. Categorical: admission type, admission source, diagnosis group, gender, race. The yes/no target is two-category by construction. | Age is a 10-year band. Treating band midpoints as numeric is a modeling choice to state, or keep age as a category. |
 | Correlation | **Pass** | Procedures: 0.26 (circulatory diagnosis), 0.21 (elective). Not home: 0.30 (age). | — |
 | Documentation | **Pass** | UCI variable table, `IDS_mapping.csv` for the three ID columns, and Strack et al. (2014), *BioMed Research International*. | Save the variable table and the paper to `data/raw`. |
