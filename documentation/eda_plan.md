@@ -48,8 +48,11 @@ Data: `data/processed/diabetes_first_stays.csv`, one row per patient's first sta
 
 Both phrases describe where the data come from. They belong in the report's scope and limitations.
 
+## Decisions
+
+- **Question 12:** "heavier" and "higher" mean above the overall average for all patients. Decided by Marisa on 2026-12-20; the statement itself does not set a cut-off.
+
 ## Choices for you to confirm
 
-- **Question 12:** "heavier" and "higher" are taken to mean above the overall average for all patients. The statement does not set a cut-off.
 - **Question 9:** prior-year visits are not named in the statement. They are included because the course asks for a correlation matrix of the numeric variables. Drop them if you want only variables the statement names.
 - **Race, gender and admission source** are left out because the statement does not mention them.
