@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This rule makes the browser refuse to load anything from another address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
+<title>Planning at Admission: Procedure Demand and Non-Home Discharges Among Diabetic Inpatients</title>
+<style>
+/* Project colors, copied from output/figure_style.css */
+:root {
+  --fig-background: #FFFFFF;
+  --fig-ink: #222222;
+  --fig-ink-muted: #555555;
+  --fig-grid: #E5E5E5;
+  --fig-outline: #4D4D4D;
+  --fig-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fig-font-size: 16px;
+  --fig-axis-font-size: 14px;
+  --fig-title-font-size: 19px;
+  --color-diagnosis-circulatory: #E69F00;
+  --color-diagnosis-respiratory: #56B4E9;
+  --color-diagnosis-digestive: #009E73;
+  --color-diagnosis-diabetes: #F0E442;
+  --color-diagnosis-injury: #0072B2;
+  --color-diagnosis-musculoskeletal: #D55E00;
+  --color-diagnosis-genitourinary: #CC79A7;
+  --color-diagnosis-neoplasms: #000000;
+  --color-diagnosis-other: #C8C8C8;
+  --color-admission-emergency: #2A0F55;
+  --color-admission-urgent: #5E3D9E;
+  --color-admission-elective: #9A80D4;
+  --color-admission-not-recorded: #C8C8C8;
+  --color-discharge-discharged-home: #0072B2;
+  --color-discharge-not-discharged-home: #D55E00;
+  --color-age-0-10: #9DB8DD;
+  --color-age-10-20: #8BA5C9;
+  --color-age-20-30: #7991B5;
+  --color-age-30-40: #687EA2;
+  --color-age-40-50: #576C90;
+  --color-age-50-60: #475A7E;
+  --color-age-60-70: #37496C;
+  --color-age-70-80: #27385B;
+  --color-age-80-90: #17284A;
+  --color-age-90-100: #051939;
+  --color-correlation-low: #2166AC;
+  --color-correlation-mid: #FFFFFF;
+  --color-correlation-high: #B2182B;
+  color-scheme: light;
+}
+
+/* Page */
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fig-background); color: var(--fig-ink); font: var(--fig-font-size)/1.6 var(--fig-font-family); }
+a { color: var(--color-discharge-discharged-home); }
+a:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 3px solid var(--color-discharge-discharged-home); outline-offset: 2px; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--fig-background); padding: .5rem; }
+.layout { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main { max-width: 46rem; min-width: 0; }
+
+/* Title */
+header.title { padding: 3rem 0 1.5rem; border-bottom: 3px solid var(--color-age-80-90); margin-bottom: 1.5rem; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; margin: 0 0 1rem; max-width: 30em; text-wrap: balance; }
+header.title p { margin: .2rem 0; }
+header.title dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; margin: 1rem 0 0; }
+header.title dt { color: var(--fig-ink-muted); }
+header.title dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Headings and text */
+section { margin-bottom: 3rem; }
+h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .75rem; padding-top: .5rem; color: var(--color-age-80-90); }
+h3 { font-size: var(--fig-title-font-size); line-height: 1.3; margin: 2rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: .4rem; }
+.refs p { padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
+.todo { border: 1px dashed var(--color-diagnosis-musculoskeletal); padding: 0 .4rem; font-size: .9em; }
+[data-v] { white-space: nowrap; }
+.missing { background: var(--color-correlation-high); color: #FFFFFF; }
+
+/* Contents */
+nav.toc { font-size: 15px; margin-bottom: 2rem; border: 1px solid var(--fig-grid); padding: .75rem 1rem; }
+nav.toc summary { font-weight: bold; cursor: pointer; padding: .25rem 0; }
+nav.toc ol { list-style: none; padding: 0; margin: .25rem 0 0; }
+nav.toc ol ol { padding-left: 1rem; }
+nav.toc li { margin: 0; }
+nav.toc a { display: block; padding: .3rem 0; line-height: 1.35; text-decoration: none; }
+nav.toc a:hover { text-decoration: underline; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; font-size: var(--fig-axis-font-size); line-height: 1.4; border-top: 2px solid var(--fig-ink); border-bottom: 2px solid var(--fig-ink); }
+caption, figcaption { text-align: left; font-size: 15px; line-height: 1.45; }
+.caption { margin: 1.5rem 0 .5rem; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid var(--fig-grid); }
+thead th { border-bottom: 1px solid var(--fig-ink); vertical-align: bottom; }
+tbody th { font-weight: normal; }
+tbody tr.group th { font-style: italic; padding-top: .8rem; }
+tbody tr.total > * { border-top: 1px solid var(--fig-ink); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+.scroll.wide table { min-width: 60rem; }
+.note { font-size: 14px; color: var(--fig-ink-muted); }
+details.appendix > summary { cursor: pointer; padding: .6rem 0; font-weight: bold; }
+
+/* Equations: each term stays whole and the line wraps between terms */
+.equation { font-size: 15px; background: #FAFAFA; border-left: 4px solid var(--color-age-40-50); padding: .75rem 1rem; margin: 0 0 1.25rem; }
+.equation span { white-space: nowrap; }
+.equation .left { font-weight: bold; }
+
+/* Figures: placeholders until each one is drawn */
+figure { margin: 1.75rem 0; }
+.placeholder { display: grid; place-content: center; text-align: center; min-height: 16rem; padding: 1rem; margin-bottom: .6rem; border: 2px dashed var(--fig-outline); background: #FAFAFA; color: var(--fig-ink-muted); }
+.placeholder strong { color: var(--fig-ink); }
+
+@media (min-width: 64rem) {
+  .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
+  header.title { grid-column: 1 / -1; }
+  nav.toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; border: 0; padding: 0; }
+}
+@media (max-width: 40rem) {
+  header.title { padding-top: 1.5rem; }
+  header.title dl { grid-template-columns: 1fr; gap: 0; }
+  header.title dd { margin-bottom: .5rem; }
+  table { font-size: 13px; }
+  th, td { padding: .35rem .3rem; }
+  nav.toc a { padding: .55rem 0; }
+}
+@media print { nav.toc { display: none; } .scroll { overflow: visible; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the report</a>
+<div class="layout">
+
+<header class="title">
+  <h1>Planning at Admission: Procedure Demand and Non-Home Discharges Among Diabetic Inpatients</h1>
+  <p>Marisa Salazar</p>
+  <p>BUAN 314-370, University of San Diego</p>
+  <p>December 20, 2026</p>
+  <dl>
+    <dt>Repository</dt><dd><a href="https://github.com/marisasalazar-web/buan314-project-salazar">https://github.com/marisasalazar-web/buan314-project-salazar</a></dd>
+    <dt>Recording</dt><dd><span class="todo">add link</span></dd>
+  </dl>
+  <noscript><p><strong>The numbers, tables and figures on this page need JavaScript, which is turned off in this browser.</strong></p></noscript>
+</header>
+
+<nav class="toc" aria-label="Contents">
+<details open>
+<summary>Contents</summary>
+<ol>
+  <li><a href="#summary">Executive summary</a></li>
+  <li><a href="#problem">1. Business problem</a></li>
+  <li><a href="#data">2. Data</a></li>
+  <li><a href="#preparing">3. Preparing the data</a></li>
+  <li><a href="#eda">4. Exploratory analysis</a>
+    <ol>
+      <li><a href="#eda-distribution">4.1 How are the two outcomes distributed?</a></li>
+      <li><a href="#eda-diagnosis">4.2 How do the outcomes differ by diagnosis?</a></li>
+      <li><a href="#eda-type">4.3 How do the outcomes differ by admission type?</a></li>
+      <li><a href="#eda-age">4.4 How do the outcomes change with age?</a></li>
+      <li><a href="#eda-both">4.5 Which incoming groups are above average on both outcomes?</a></li>
+      <li><a href="#eda-together">4.6 Do the two outcomes move together, and with what?</a></li>
+    </ol>
+  </li>
+  <li><a href="#explorer">Explorer</a></li>
+  <li><a href="#models">5. Predictive models</a>
+    <ol>
+      <li><a href="#model-procedures">5.1 Regression problem: number of procedures</a></li>
+      <li><a href="#model-home">5.2 Classification problem: not discharged home</a></li>
+      <li><a href="#model-cases">5.3 Predictions for three patients</a></li>
+    </ol>
+  </li>
+  <li><a href="#findings">6. Findings and recommendations</a></li>
+  <li><a href="#limits">7. Limitations</a></li>
+  <li><a href="#next">8. Next steps</a></li>
+  <li><a href="#references">References</a></li>
+  <li><a href="#codebook">A. Codebook</a></li>
+  <li><a href="#log">B. Wrangling log</a></li>
+  <li><a href="#ai">C. AI-use statement</a></li>
+</ol>
+</details>
+</nav>
+
+<main id="main">
+
+<section id="summary">
+<h2>Executive summary</h2>
+<p>Hospital care coordinators need to know at admission which patients will need help leaving. This report studies <span data-v="n"></span> diabetic patients' first stays at 130 US hospitals, 1999–2008 (UCI Machine Learning Repository). On average, patients had <span data-v="mean"></span> non-lab procedures, and <span data-v="yes.pct"></span>% were not discharged home, counting home health care as not home.</p>
+<p><strong>Three findings.</strong></p>
+<ol>
+<li>Diagnosis matters: <span data-v="dx.injury.yes"></span>% of injury and <span data-v="dx.musculoskeletal.yes"></span>% of musculoskeletal patients did not go home, against <span data-v="dx.digestive.yes"></span>% of digestive patients.</li>
+<li>Age matters more: the share rises from <span data-v="age.40.yes"></span>% at ages 40–49 to <span data-v="age.90.yes"></span>% at 90 and over.</li>
+<li>Procedures follow a different pattern. Elective circulatory stays averaged <span data-v="dt.circulatory.elective.mean"></span>, emergency ones <span data-v="dt.circulatory.emergency.mean"></span>, and procedures barely correlate with not going home (<em>r</em> = <span data-v="cor.proc.home"></span>).</li>
+</ol>
+<p><strong>The models</strong> rank groups but do not settle individual cases. They explain <span data-v="p.r2.pct"></span>% of the variation in procedures and <span data-v="h.r2.pct"></span>% in not going home. The yes-or-no model is right for <span data-v="right.pct"></span>% of patients, against <span data-v="home.pct"></span>% for always guessing home, and misses <span data-v="missed"></span>% of those who did not go home. Both were judged on the rows they were fitted to.</p>
+<p><strong>Recommendation.</strong> Review discharge plans at admission for everyone aged 80 or over and for injury and musculoskeletal patients aged 60–79. In these data that is <span data-v="rule.pct"></span>% of patients and <span data-v="rule.found"></span>% of those not discharged home. Plan procedure capacity separately.</p>
+</section>
+
+<section id="problem">
+<h2>1. Business problem</h2>
+<p>A care-coordination director decides which arriving patients get early attention from a limited team of case managers. A patient who will need a nursing facility, a rehabilitation unit or home health care needs arrangements that one who goes home unaided does not, so the useful moment to find out is admission. The director also needs to know which stays will involve many procedures, because those need more coordination while the patient is in the hospital.</p>
+<p>The project set out three problem statements.</p>
+<p><strong>Descriptive.</strong> For the care-coordination director, across diabetic patients' first hospital stays at 130 US hospitals from 1999 to 2008, how do the average number of non-lab procedures per stay and the share of patients not discharged home (where home health counts as not home) vary by primary diagnosis group, admission type, and age band? Knowing which incoming groups have both heavier procedure volume and higher non-home discharge rates lets the director decide which patients require discharge-planning review at admission.</p>
+<p><strong>Predictive.</strong> At admission, for each diabetic patient's first hospital stay at 130 US hospitals from 1999 to 2008, the care-coordination director needs two estimates built from age band, gender, admission type, admission source, prior-year outpatient, emergency, and inpatient visit counts, and primary diagnosis group (with race reserved for descriptive comparisons only): the number of non-lab procedures during the stay, and the likelihood of not being discharged home (counting home health services as not home). Receiving both estimates at arrival lets the director flag complex stays needing extra coordination and prioritize early discharge-planning referrals for patients least likely to return home independently.</p>
+<p><strong>Prescriptive.</strong> Given each incoming diabetic patient's predicted likelihood of not being discharged home, which patients should the care-coordination director assign to early discharge-planning referrals at admission to maximize the number of referred patients who ultimately leave to a non-home setting, subject to a fixed daily cap on case-manager referral slots?</p>
+<p><strong>This report takes up the first two</strong>, the descriptive statement in <a href="#eda">Section 4</a> and the predictive statement in <a href="#models">Section 5</a>. The prescriptive statement returns in <a href="#next">Section 8</a> as future work.</p>
+</section>
+
+<section id="data">
+<h2>2. Data</h2>
+<p>The data are <em>Diabetes 130-US Hospitals for Years 1999–2008</em>, published by the UCI Machine Learning Repository (<a href="#references">Clore et al., 2014</a>) under a CC BY 4.0 license. They were extracted from the Health Facts database of the Cerner Corporation and first released with a study of blood-sugar testing and readmission (<a href="#references">Strack et al., 2014</a>). I downloaded them from UCI on <span data-v="download.date"></span>. The repository holds the unchanged raw files, their checksums and the full provenance record.</p>
+<p>In the raw file, one row is one inpatient encounter of a patient with diabetes: <span data-v="raw.rows"></span> rows and <span data-v="raw.cols"></span> columns. The source includes only stays of <span data-v="stay.min"></span> to <span data-v="stay.max"></span> days in which lab tests and medications were given. <strong>In the analysis file, one row is one patient's first recorded stay</strong>: <span data-v="n"></span> rows and <span data-v="cols"></span> columns. It has no dates and no hospital or region, so the report cannot show change over time or compare hospitals. <a href="#tab-vars">Table 1</a> lists the key variables; <a href="#codebook">Appendix A</a> has all <span data-v="cols"></span> (<a href="#tab-codebook">Table 9</a>).</p>
+<p class="caption" id="tab-vars"><strong>Table 1:</strong> Key variables (<span data-v="n"></span> rows)</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-vars">
+<table>
+<thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th><th scope="col">Values</th></tr></thead>
+<tbody>
+<tr><th scope="row">Procedures</th><td>Procedures other than lab tests during the stay. <em>Numeric target</em></td><td><span data-v="proc.min"></span> to <span data-v="proc.max"></span>; mean <span data-v="mean"></span></td></tr>
+<tr><th scope="row">Not home</th><td>1 if discharged anywhere other than home, 0 if home. <em>Yes-or-no target</em></td><td><span data-v="yes.pct"></span>% are 1</td></tr>
+<tr><th scope="row">Diagnosis group</th><td>Primary diagnosis, grouped as in Strack et al.</td><td><span data-v="dx.count"></span> groups</td></tr>
+<tr><th scope="row">Admission type</th><td>How the patient was admitted</td><td>Emergency, Urgent, Elective, Not recorded</td></tr>
+<tr><th scope="row">Age band</th><td>Age in 10-year bands</td><td><span data-v="age.count"></span> bands, 0–9 to 90 and over</td></tr>
+<tr><th scope="row">Prior-year visits</th><td>Inpatient, outpatient and emergency visits in the year before the stay (three counts)</td><td><span data-v="inpatient.min"></span> to <span data-v="inpatient.max"></span>, <span data-v="outpatient.min"></span> to <span data-v="outpatient.max"></span>, <span data-v="emergency.min"></span> to <span data-v="emergency.max"></span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="preparing">
+<h2>3. Preparing the data</h2>
+<p><a href="#tab-clean">Table 2</a> gives the decisions that shaped the results. <a href="#log">Appendix B</a> logs all <span data-v="steps"></span> steps (<a href="#tab-log">Table 10</a>).</p>
+<p class="caption" id="tab-clean"><strong>Table 2:</strong> Cleaning decisions that matter, and their effect on the row count</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-clean">
+<table>
+<thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col" class="num">Removed</th><th scope="col" class="num">Rows left</th></tr></thead>
+<tbody>
+<tr><th scope="row">Raw file</th><td></td><td class="num"></td><td class="num"><span data-v="raw.rows"></span></td></tr>
+<tr><th scope="row">Keep each patient's first encounter</th><td>Each patient counts once, and the question is about first stays</td><td class="num"><span data-v="step.1.removed"></span></td><td class="num"><span data-v="step.1.after"></span></td></tr>
+<tr><th scope="row">Drop stays that ended in death</th><td>Discharge destination does not apply</td><td class="num"><span data-v="step.3.removed"></span></td><td class="num"><span data-v="step.3.after"></span></td></tr>
+<tr><th scope="row">Drop unknown discharge destinations</th><td>The yes-or-no target cannot be worked out</td><td class="num"><span data-v="step.4.removed"></span></td><td class="num"><span data-v="step.4.after"></span></td></tr>
+<tr><th scope="row">Count home health as not home</th><td>These patients need services arranged before they leave</td><td class="num"><span data-v="step.5.removed"></span></td><td class="num"><span data-v="step.5.after"></span></td></tr>
+<tr><th scope="row">Keep procedure counts of <span data-v="proc.max"></span> as recorded</th><td><span data-v="at.max.n"></span> patients sit at the maximum; dropping them would remove the busiest stays</td><td class="num"><span data-v="step.7.removed"></span></td><td class="num"><span data-v="step.7.after"></span></td></tr>
+<tr><th scope="row">Drop unknown gender</th><td>Would have been skipped silently had gender been a predictor</td><td class="num"><span data-v="step.10.removed"></span></td><td class="num"><span data-v="step.10.after"></span></td></tr>
+<tr><th scope="row">Drop missing primary diagnosis</th><td>Any value filled in would be a guess</td><td class="num"><span data-v="step.11.removed"></span></td><td class="num"><span data-v="step.11.after"></span></td></tr>
+<tr><th scope="row">Keep <span data-v="type.not-recorded.n"></span> admissions of unrecorded type as “Not recorded”</th><td>Dropping them would lose one patient in nine</td><td class="num"><span data-v="step.13.removed"></span></td><td class="num"><span data-v="step.13.after"></span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Two choices deserve comment. First stays were chosen <em>before</em> deaths were removed; in the other order, five patients would have come back in through an encounter numbered after their own death. And “first” means the lowest encounter number. The source does not document that numbers follow time.</p>
+</section>
+
+<section id="eda">
+<h2>4. Exploratory analysis</h2>
+<p>Each part below answers one or more of the sub-questions planned before the data were summarized. “Average” means the mean, and every comparison uses the all-patient figures of <span data-v="mean"></span> procedures and <span data-v="yes.pct"></span>% not discharged home.</p>
+
+<h3 id="eda-distribution">4.1 How are the two outcomes distributed?</h3>
+<p>Most stays involve few procedures: <span data-v="proc.0.pct"></span>% of patients had none and <span data-v="proc.1.pct"></span>% had one (<a href="#tab-dist">Table 3</a>). The median is <span data-v="median"></span> and the standard deviation, <span data-v="sd"></span>, is larger than the mean. Counts fall steadily to <span data-v="before.max"></span> and then rise at <span data-v="proc.max"></span>. That bump suggests that <span data-v="proc.max"></span> may mean “<span data-v="proc.max"></span> or more”, although the source does not say so.</p>
+<p class="caption" id="tab-dist"><strong>Table 3:</strong> Patients by number of procedures (<span data-v="n"></span> rows)</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-dist" data-table="procedures_distribution"></div>
+<p>Of the <span data-v="n"></span> patients, <span data-v="yes.n"></span> (<span data-v="yes.pct"></span>%) were not discharged home. The two largest destinations were skilled nursing facilities (<span data-v="snf.n"></span> patients) and home with home health care (<span data-v="hh.n"></span>). The definition matters: if home health counted as home, the share would be <span data-v="hh.as.home.pct"></span>%.</p>
+
+<h3 id="eda-diagnosis">4.2 How do the outcomes differ by diagnosis?</h3>
+<figure id="fig-procdx">
+<div class="placeholder" data-view="figure_4"><p><strong>Placeholder: Figure 1</strong><br>Average procedures by diagnosis group<br>(Figure 4 in the plan; static)</p></div>
+<figcaption><strong>Figure 1:</strong> Average procedures per stay by primary diagnosis group, with the all-patient average (dashed).</figcaption>
+</figure>
+<p><a href="#fig-procdx">Figure 1</a> shows two diagnosis groups well above the rest: neoplasms (<span data-v="dx.neoplasms.mean"></span> procedures, n = <span data-v="dx.neoplasms.n"></span>) and circulatory conditions (<span data-v="dx.circulatory.mean"></span>, n = <span data-v="dx.circulatory.n"></span>). Respiratory (<span data-v="dx.respiratory.mean"></span>) and diabetes (<span data-v="dx.diabetes.mean"></span>) stays average fewer than one. Because circulatory patients are <span data-v="dx.circulatory.of.all"></span>% of the data, they account for most of the procedure volume above the average. The averages hide a wide spread: the circulatory median is only <span data-v="dx.circulatory.median"></span>, while a quarter of circulatory patients had <span data-v="dx.circulatory.uq"></span> or more.</p>
+<figure id="fig-homedx">
+<div class="placeholder" data-view="figure_5"><p><strong>Placeholder: Figure 2</strong><br>Share not home by diagnosis group<br>(Figure 5 in the plan; static)</p></div>
+<figcaption><strong>Figure 2:</strong> Share of patients not discharged home by primary diagnosis group, with the all-patient share (dashed).</figcaption>
+</figure>
+<p><a href="#fig-homedx">Figure 2</a> ranks the groups differently. Injury (<span data-v="dx.injury.yes"></span>%, n = <span data-v="dx.injury.n"></span>) and musculoskeletal patients (<span data-v="dx.musculoskeletal.yes"></span>%, n = <span data-v="dx.musculoskeletal.n"></span>) stand about <span data-v="dx.injury.over"></span> percentage points above the all-patient share. The other seven groups lie between <span data-v="dx.digestive.yes"></span>% (digestive) and <span data-v="dx.genitourinary.yes"></span>% (genitourinary). The two groups with the most procedures, neoplasms and circulatory, are both slightly <em>below</em> average on not going home.</p>
+
+<h3 id="eda-type">4.3 How do the outcomes differ by admission type?</h3>
+<p class="caption" id="tab-type"><strong>Table 4:</strong> Both outcomes by admission type</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-type" data-table="admission_type"></div>
+<p>Elective patients average about twice as many procedures as emergency patients (<a href="#tab-type">Table 4</a>). The gap in not going home is much smaller: <span data-v="type.gap"></span> points separate the three recorded types. Patients whose type was not recorded have the highest share, <span data-v="type.not-recorded.yes"></span>%, and the data cannot say why.</p>
+<figure id="fig-proctype">
+<div class="placeholder" data-view="figure_11"><p><strong>Placeholder: Figure 3</strong><br>Average procedures by diagnosis group and admission type<br>(Figure 11 in the plan; interactive)</p></div>
+<figcaption><strong>Figure 3:</strong> Average procedures per stay by diagnosis group and admission type. Dot size shows the number of patients.</figcaption>
+</figure>
+<p><a href="#fig-proctype">Figure 3</a> checks whether that difference holds inside each diagnosis group. It does, in all nine, but its size varies widely. Among circulatory patients, elective stays average <span data-v="dt.circulatory.elective.mean"></span> procedures (n = <span data-v="dt.circulatory.elective.n"></span>) and emergency stays <span data-v="dt.circulatory.emergency.mean"></span> (n = <span data-v="dt.circulatory.emergency.n"></span>), a gap of <span data-v="gap.circulatory"></span>. Among respiratory patients the gap is only <span data-v="gap.respiratory"></span> (<span data-v="dt.respiratory.elective.mean"></span> against <span data-v="dt.respiratory.emergency.mean"></span>). Elective circulatory stays are the heaviest of all <span data-v="combos"></span> combinations. The smallest dot stands for <span data-v="smallest.combo"></span> patients, so none of these averages rests on a handful of stays.</p>
+
+<h3 id="eda-age">4.4 How do the outcomes change with age?</h3>
+<p>Procedures rise and then fall with age. The average climbs from <span data-v="age.0.mean"></span> under age 10 to a peak of <span data-v="age.60.mean"></span> at ages 60–69, then drops to <span data-v="age.80.mean"></span> at 80–89 and <span data-v="age.90.mean"></span> at 90 and over.</p>
+<figure id="fig-age">
+<div class="placeholder" data-view="figure_8"><p><strong>Placeholder: Figure 4</strong><br>Share not home by age band<br>(Figure 8 in the plan; static)</p></div>
+<figcaption><strong>Figure 4:</strong> Share of patients not discharged home by age band, with the number of patients under each band.</figcaption>
+</figure>
+<p>Not going home only rises (<a href="#fig-age">Figure 4</a>). The share passes the all-patient level in the 70s (<span data-v="age.70.yes"></span>%), and the largest single step, <span data-v="age.step.80"></span> percentage points, comes between the 70s and the 80s. By age 90 and over it is <span data-v="age.90.yes"></span>% (<span data-v="age.90.yes.n"></span> of <span data-v="age.90.n"></span> patients). The two youngest points rest on only <span data-v="age.0.n"></span> and <span data-v="age.10.n"></span> patients.</p>
+<figure id="fig-agedx">
+<div class="placeholder" data-view="figure_10"><p><strong>Placeholder: Figure 5</strong><br>Share not home by age, one panel per diagnosis group<br>(Figure 10 in the plan; interactive)</p></div>
+<figcaption><strong>Figure 5:</strong> Share of patients not discharged home by age band within each diagnosis group. Cells with fewer than <span data-v="min.cell"></span> patients are not drawn.</figcaption>
+</figure>
+<p><a href="#fig-agedx">Figure 5</a> shows that the age pattern is not produced by older patients having different diagnoses: from the 40s upward the share climbs in every group. What differs is where each group starts. Injury patients go from <span data-v="da.injury.40.yes"></span>% in their 40s to <span data-v="da.injury.90.yes"></span>% at 90 and over; digestive patients go from <span data-v="da.digestive.40.yes"></span>% to <span data-v="da.digestive.90.yes"></span>%. As a result, the groups cross the <span data-v="yes.pct"></span>% line at different ages: injury and musculoskeletal patients in their 50s, diabetes patients in their 60s, respiratory and digestive patients only in their 80s. Hollow points have <span data-v="min.cell"></span> to 99 patients and are less certain.</p>
+
+<h3 id="eda-both">4.5 Which incoming groups are above average on both outcomes?</h3>
+<figure id="fig-both">
+<div class="placeholder" data-view="figure_12"><p><strong>Placeholder: Figure 6</strong><br>Both outcomes, diagnosis group by admission type<br>(Figure 12 in the plan; interactive)</p></div>
+<figcaption><strong>Figure 6:</strong> Average procedures against share not discharged home for the <span data-v="combos"></span> combinations of diagnosis group and admission type. Numbered points are above both averages.</figcaption>
+</figure>
+<p>This is the comparison the descriptive statement asks for. In <a href="#fig-both">Figure 6</a>, <span data-v="both.count"></span> of <span data-v="combos"></span> groups, with <span data-v="both.n"></span> patients (<span data-v="both.pct"></span>%), fall in the upper-right area. Taken by diagnosis alone, only injury (<span data-v="dx.injury.mean"></span> procedures, <span data-v="dx.injury.yes"></span>% not home) and musculoskeletal (<span data-v="dx.musculoskeletal.mean"></span>, <span data-v="dx.musculoskeletal.yes"></span>%) are above both averages.</p>
+<p>The figure also shows why “above both” should not be used as a referral rule by itself:</p>
+<ul>
+<li><strong>It includes borderline groups.</strong> Emergency circulatory patients are <span data-v="dt.circulatory.emergency.n"></span> of the <span data-v="both.n"></span>, yet that group is barely over either line (<span data-v="dt.circulatory.emergency.mean"></span> procedures, <span data-v="dt.circulatory.emergency.yes"></span>%).</li>
+<li><strong>It leaves out a clear one.</strong> Emergency injury patients have the second-highest share not going home of all <span data-v="combos"></span> groups, <span data-v="dt.injury.emergency.yes"></span>% (n = <span data-v="dt.injury.emergency.n"></span>), but average <span data-v="dt.injury.emergency.mean"></span> procedures, just under the line.</li>
+<li><strong>It includes groups the director cannot recognize.</strong> Four of the <span data-v="both.count"></span> are “Not recorded” admissions (<span data-v="both.unrecorded.n"></span> patients).</li>
+</ul>
+<p>Splitting by diagnosis and age band instead also gives <span data-v="both.age.count"></span> groups above both averages (counting only those with at least <span data-v="min.cell"></span> patients). The largest is circulatory patients in their 70s (<span data-v="da.circulatory.70.mean"></span> procedures, <span data-v="da.circulatory.70.yes"></span>%, n = <span data-v="da.circulatory.70.n"></span>). The musculoskeletal and injury groups in their 50s, 60s and 70s all qualify.</p>
+
+<h3 id="eda-together">4.6 Do the two outcomes move together, and with what?</h3>
+<figure id="fig-corr">
+<div class="placeholder" data-view="figure_9"><p><strong>Placeholder: Figure 7</strong><br>Correlation matrix<br>(Figure 9 in the plan; static)</p></div>
+<figcaption><strong>Figure 7:</strong> Correlation matrix of the numeric and 0/1 variables (<span data-v="n"></span> rows).</figcaption>
+</figure>
+<p><a href="#fig-corr">Figure 7</a> closes the exploration. Procedures and not going home are almost unrelated for individual patients (<em>r</em> = <span data-v="cor.proc.home"></span>), so one cannot stand in for the other. The only correlation of <span data-v="cor.floor"></span> or more is between age and not going home (<em>r</em> = <span data-v="cor.age.home"></span>). Prior-year visits are weakly related to both outcomes; the largest of those correlations is <span data-v="cor.inp.home"></span>, between inpatient visits and not going home. A weak correlation can still hide a usable group difference: <span data-v="inp.some.yes"></span>% of patients with at least one prior inpatient stay did not go home (n = <span data-v="inp.some.n"></span>), against <span data-v="inp.none.yes"></span>% of those with none.</p>
+<p>Two cautions apply. Correlation measures only straight-line patterns: procedures and age show <em>r</em> = <span data-v="cor.proc.age"></span> because the average rises and then falls. And diagnosis and admission type have no numeric order, so they are missing from the matrix although they matter most for procedures.</p>
+</section>
+
+<section id="explorer">
+<h2>Explorer</h2>
+<div class="placeholder" data-view="explorer"><p><strong>Placeholder: Explorer</strong><br>Outcomes by age for a chosen incoming group<br>(two controls: diagnosis group and admission type)</p></div>
+</section>
+
+<section id="models">
+<h2>5. Predictive models</h2>
+<p>Both models are ordinary linear regressions fitted to all <span data-v="n"></span> rows; no rows were lost to missing values. I wrote down the predictors, comparison groups and expected directions before fitting either one.</p>
+<p><strong>Predictors.</strong> Both models use diagnosis group, admission type, age band and the three prior-year visit counts. All were chosen from what could be known at admission.</p>
+<p>Diagnosis group, admission type and age band showed the clearest differences in <a href="#eda">Section 4</a>. The visit counts are named in the predictive statement, although their correlations with both outcomes are weak. Length of stay, medications and lab tests are excluded because they are known only later. Two predictors named in the statement were not used. Admission source overlaps heavily with admission type (Cramér's <em>V</em> = <span data-v="cramer.v"></span>). Gender shows modest gaps (<span data-v="gender.male.mean"></span> procedures for men, <span data-v="gender.female.mean"></span> for women; <span data-v="gender.male.yes"></span>% and <span data-v="gender.female.yes"></span>% not home) and is a candidate for a later version.</p>
+<p><strong>Reading the slopes.</strong> Each category is compared with a comparison group. Every slope is the difference in the prediction <em>with the other predictors held fixed</em>. These are associations, not effects: they do not say what would happen if a patient's circumstances changed. With this many rows nearly every slope is statistically distinguishable from zero, so size matters more than significance.</p>
+
+<h3 id="model-procedures">5.1 Regression problem: number of procedures</h3>
+<p><strong>Target:</strong> procedures per stay. <strong>Comparison groups:</strong> Other diagnosis, Emergency admission, ages 40–49. The fitted equation is</p>
+<p class="equation" data-equation="procedures"></p>
+<p>where each name in brackets is 1 for patients in that category and 0 otherwise.</p>
+<p class="caption" id="tab-slopesproc"><strong>Table 5:</strong> Slopes of the procedures model. Intercept <span data-v="p4.int"></span>: the prediction for an emergency patient aged 40–49 with an Other diagnosis and no prior visits.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-slopesproc" data-table="slopes_procedures"></div>
+<p><strong>What the slopes show.</strong> Diagnosis and admission type carry the model (<a href="#tab-slopesproc">Table 5</a>). With the other predictors fixed, circulatory stays are predicted to have <span data-v="p.circulatory"></span> more procedures than Other stays, neoplasms <span data-v="p.neoplasms"></span> more, and elective admissions <span data-v="p.elective"></span> more than emergency ones. Age matters mainly at the ends: <span data-v="p.age.80"></span> fewer procedures at 80–89 and <span data-v="p.age.90"></span> fewer at 90 and over than at 40–49. Each prior visit is linked to a difference of less than <span data-v="p.visit.limit"></span>.</p>
+<p>Holding other things fixed changes one ranking. Musculoskeletal patients average more procedures than injury patients (<span data-v="dx.musculoskeletal.mean"></span> against <span data-v="dx.injury.mean"></span>), but their slope is smaller (<span data-v="p.musculoskeletal"></span> against <span data-v="p.injury"></span>). Most musculoskeletal stays are elective (<span data-v="dt.musculoskeletal.elective.n"></span> of <span data-v="dx.musculoskeletal.n"></span>), and the model credits that part of the difference to admission type.</p>
+<p><strong>Against my expectations.</strong> Most directions were as expected. Three were not: diabetes stays are slightly above Other rather than below (+<span data-v="p.diabetes"></span>); ages 60–69 do not differ from 40–49 (−<span data-v="p.age.60"></span>, <em>p</em> = <span data-v="p.pvalue.60"></span>); and ages 70–79 are <span data-v="p.age.70"></span> lower rather than close to 40–49.</p>
+<p><strong>How well it fits.</strong> <em>R</em><sup>2</sup> = <span data-v="p.r2"></span>: the model explains <span data-v="p.r2.pct"></span>% of the variation in procedures. Its typical error (root mean squared error) is <span data-v="p.rmse"></span> procedures. Predicting the average, <span data-v="mean"></span>, for everyone would give <span data-v="sd"></span>, so the model reduces the typical error by about <span data-v="p.rmse.cut"></span>%.</p>
+<figure id="fig-pva">
+<div class="placeholder" data-view="model_procedures_fit"><p><strong>Placeholder: Figure 8</strong><br>Predicted against actual procedures<br>(procedures model; not in the plan yet)</p></div>
+<figcaption><strong>Figure 8:</strong> Predicted against actual procedures. A perfect model would put every patient on the dashed line.</figcaption>
+</figure>
+<p>In <a href="#fig-pva">Figure 8</a>, predictions stay below <span data-v="p.fit.limit"></span> while actual counts run to <span data-v="proc.max"></span>. The model therefore never identifies a stay with four or more procedures. At every actual count the predictions cover nearly the same range, which is what a low <em>R</em><sup>2</sup> looks like.</p>
+<figure id="fig-resid">
+<div class="placeholder" data-view="model_procedures_errors"><p><strong>Placeholder: Figure 9</strong><br>Prediction errors against predicted procedures<br>(procedures model; not in the plan yet)</p></div>
+<figcaption><strong>Figure 9:</strong> Prediction errors against predicted procedures. Each stripe is one actual count, from <span data-v="proc.min"></span> (lowest) to <span data-v="proc.max"></span> (highest).</figcaption>
+</figure>
+<p><a href="#fig-resid">Figure 9</a> shows stripes because the actual count can only be a whole number. Errors reach further above zero (about +<span data-v="p.err.max"></span>) than below it (about <span data-v="p.err.min"></span>): the model's worst mistakes are heavy stays it predicted to be light. The possible errors also shift with the prediction, and a few predictions fall below zero, which is impossible for a count. A straight-line model is an approximation here, and its standard errors are approximate too.</p>
+
+<h3 id="model-home">5.2 Classification problem: not discharged home</h3>
+<p><strong>Target:</strong> not home (1) or home (0). <strong>Comparison groups:</strong> Circulatory diagnosis, Emergency admission, ages 40–49. This is a linear probability model: the same kind of regression, with the prediction read as a probability. The fitted equation is</p>
+<p class="equation" data-equation="not_home"></p>
+<p class="caption" id="tab-slopeshome"><strong>Table 6:</strong> Slopes of the not-home model. Intercept <span data-v="h4.int"></span>: the predicted probability for an emergency circulatory patient aged 40–49 with no prior visits.</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-slopeshome" data-table="slopes_not_home"></div>
+<p><strong>What the slopes show.</strong> Age dominates (<a href="#tab-slopeshome">Table 6</a>). With the other predictors fixed, the predicted probability is <span data-v="h.age.70"></span> percentage points higher at ages 70–79 than at 40–49, <span data-v="h.age.80"></span> higher at 80–89 and <span data-v="h.age.90"></span> higher at 90 and over. Musculoskeletal (+<span data-v="h.musculoskeletal"></span> points) and injury (+<span data-v="h.injury"></span>) are the largest diagnosis differences from circulatory stays. Admission type moves the prediction by <span data-v="h.type.limit"></span> points at most. Each prior inpatient stay adds <span data-v="h.inpatient"></span> points.</p>
+<p>The model also reveals something the simple shares hide. The share not going home is slightly <em>lower</em> for diabetes patients than for circulatory patients (<span data-v="dx.diabetes.yes"></span>% against <span data-v="dx.circulatory.yes"></span>%), but the model puts diabetes <span data-v="h.diabetes"></span> points <em>higher</em>. Diabetes patients are younger on average; within the same age band from the 40s upward, <a href="#fig-agedx">Figure 5</a> shows their share above the circulatory one.</p>
+<p>All of the directions I had written down in advance held.</p>
+<p><strong>How well it fits.</strong> <em>R</em><sup>2</sup> = <span data-v="h.r2"></span>. <a href="#tab-conf">Table 7</a> predicts “not home” whenever the probability is <span data-v="cutoff"></span> or higher.</p>
+<p class="caption" id="tab-conf"><strong>Table 7:</strong> Classification table at a cutoff of <span data-v="cutoff"></span> (<span data-v="n"></span> patients)</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-conf" data-table="classification"></div>
+<p>The model is right for <span data-v="right.n"></span> patients (<span data-v="right.pct"></span>%). Always guessing “home” would be right for <span data-v="home.pct"></span>%, so the gain is <span data-v="gain"></span> percentage points. The two kinds of error are uneven. When the model predicts “not home” it is right <span data-v="flag.right"></span>% of the time (<span data-v="tp.n"></span> of <span data-v="flag.n"></span>), but it finds only <span data-v="found"></span>% of the patients who did not go home and misses the other <span data-v="missed"></span>% (<span data-v="missed.n"></span> of <span data-v="yes.n"></span>).</p>
+<p><strong>Predictions outside 0 to 1.</strong> The predictions run from <span data-v="prob.min"></span> to <span data-v="prob.max"></span>. Of <span data-v="n"></span>, <span data-v="below.n"></span> (<span data-v="below.pct"></span>%) are below 0 and <span data-v="above.n"></span> (<span data-v="above.pct"></span>%) are above 1, together <span data-v="outside.pct"></span>%. A probability cannot take those values. They are few and do not affect the classification table, but they should be read as “very unlikely” and “very likely”, not as numbers.</p>
+<figure id="fig-prob">
+<div class="placeholder" data-view="model_not_home_probability"><p><strong>Placeholder: Figure 10</strong><br>Predicted probability of not going home<br>(not-home model; not in the plan yet)</p></div>
+<figcaption><strong>Figure 10:</strong> Predicted probability of not going home, for patients who did go home (top) and did not (bottom). Dashed line: cutoff of <span data-v="cutoff"></span>.</figcaption>
+</figure>
+<p><a href="#fig-prob">Figure 10</a> shows why the errors occur. The lower panel sits further to the right, so the model does separate the two outcomes on average, but the panels overlap heavily between 0.2 and 0.6. Many patients who did not go home looked ordinary at admission on these six predictors. A lower cutoff would find more of them, at the price of more false alarms.</p>
+
+<h3 id="model-cases">5.3 Predictions for three patients</h3>
+<p class="caption" id="tab-cases"><strong>Table 8:</strong> Predictions for three cases the director might ask about</p>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-cases" data-table="cases"></div>
+<p class="note">Similar patients: same age band, diagnosis group and admission type. Matching the prior visits as well leaves <span data-v="case.1.same.all"></span>, <span data-v="case.2.same.all"></span> and <span data-v="case.3.same.all"></span>.</p>
+<p><strong>Case 1</strong> is a clear referral with few procedures expected (<a href="#tab-cases">Table 8</a>). For procedures, the arithmetic is <span data-v="p3.int"></span> + <span data-v="p3.injury"></span> − <span data-v="p3.age.80"></span> − <span data-v="p3.inpatient"></span> = <span data-v="case.1.proc"></span>; for not going home, <span data-v="h3.int"></span> + <span data-v="h3.age.80"></span> + <span data-v="h3.injury"></span> + <span data-v="h3.inpatient"></span> = <span data-v="case.1.prob"></span>. The data agree: <span data-v="da.injury.80.yes"></span>% of all injury patients in their 80s did not go home.</p>
+<p><strong>Case 2</strong> is the opposite: heavy on procedures, likely to go home. The procedure figure is probably too low. Elective circulatory patients of all ages actually averaged <span data-v="dt.circulatory.elective.mean"></span>. The model adds the same <span data-v="p.elective"></span> for an elective admission in every diagnosis group, although <a href="#fig-proctype">Figure 3</a> showed that the circulatory gap is nearly twice that.</p>
+<p><strong>Case 3</strong> is below average on both, so it would not be a priority. This is the least certain prediction: only seven patients match on all six predictors. The probability is above the <span data-v="da.respiratory.50.yes"></span>% of all respiratory patients in their 50s who did not go home, partly because the two prior inpatient stays add <span data-v="case.3.visits"></span> points.</p>
+</section>
+
+<section id="findings">
+<h2>6. Findings and recommendations</h2>
+<h3>The answer to the descriptive statement</h3>
+<p>The two outcomes vary along different lines. <strong>Not going home</strong> varies mainly with age (from <span data-v="age.0.yes"></span>% to <span data-v="age.90.yes"></span>%) and with two diagnosis groups, injury and musculoskeletal (both about <span data-v="dx.injury.yes.round"></span>%). <strong>Procedures</strong> vary mainly with diagnosis (<span data-v="dx.respiratory.mean"></span> to <span data-v="dx.neoplasms.mean"></span>) and admission type (<span data-v="type.emergency.mean"></span> emergency, <span data-v="type.elective.mean"></span> elective). Only injury and musculoskeletal patients are above average on both by diagnosis alone. Elective circulatory patients, who have the most procedures (<span data-v="dt.circulatory.elective.mean"></span>), mostly go home (<span data-v="dt.circulatory.elective.home"></span>%).</p>
+<h3>What the models add</h3>
+<ul>
+<li><strong>The main patterns hold with the other predictors fixed.</strong> Age, injury and musculoskeletal conditions keep large differences in not going home, and circulatory conditions, neoplasms and elective admission keep theirs in procedures.</li>
+<li><strong>They combine the factors into one figure per patient</strong>, which gives a way to rank patients rather than sort them into groups.</li>
+<li><strong>They show the limit of admission data.</strong> More than <span data-v="unexplained.floor"></span>% of the variation in each outcome is left unexplained, and most patients who did not go home were missed at the <span data-v="cutoff"></span> cutoff. The models can support a coordinator's judgment but should not replace it.</li>
+</ul>
+<h3>Recommendations for the director</h3>
+<ol>
+<li><strong>Start discharge planning at admission for every patient aged 80 or over, and for injury and musculoskeletal patients aged 60 to 79.</strong> In these data that is <span data-v="rule.n"></span> patients (<span data-v="rule.pct"></span>%), of whom <span data-v="rule.yes.n"></span> (<span data-v="rule.right"></span>%) did not go home. They are <span data-v="rule.found"></span>% of all patients who did not go home. The rule needs no software and does about as well as the model at its <span data-v="cutoff"></span> cutoff, which flags <span data-v="flag.pct"></span>% of patients, is right for <span data-v="flag.right"></span>% of them and finds <span data-v="found"></span>%.</li>
+<li><strong>Refer on the likelihood of not going home, not on “above both averages”.</strong> Requiring many procedures as well would leave out emergency injury patients, <span data-v="dt.injury.emergency.yes"></span>% of whom did not go home.</li>
+<li><strong>Plan for procedures separately.</strong> Expect the heaviest stays among elective circulatory patients (<span data-v="dt.circulatory.elective.mean"></span> procedures), followed by urgent circulatory (<span data-v="dt.circulatory.urgent.mean"></span>) and elective neoplasm patients (<span data-v="dt.neoplasms.elective.mean"></span>).</li>
+<li><strong>Look next at two gaps.</strong> Find out why admission type is missing for <span data-v="type.not-recorded.of.all"></span>% of patients, since <span data-v="type.not-recorded.yes"></span>% of them did not go home. And separate home health from facility discharges (<span data-v="hh.n"></span> and <span data-v="not.hh.n"></span> patients, the second including all other destinations), because they need different arrangements.</li>
+</ol>
+<p>The rule in the first recommendation was chosen after looking at these data. It should be checked against the hospital's own recent discharges before it is adopted.</p>
+</section>
+
+<section id="limits">
+<h2>7. Limitations</h2>
+<p><strong>Coverage.</strong> The data end in 2008, and discharge practice has changed since. They cover hospitals that used one records vendor's database, not a random sample, and there is no hospital identifier, so differences between hospitals cannot be separated from differences between patients.</p>
+<p><strong>Who is missing.</strong> Patients without diabetes, stays longer than <span data-v="stay.max"></span> days and stays without lab tests or medications were never in the file. I removed <span data-v="step.3.removed"></span> first stays that ended in death and <span data-v="step.4.removed"></span> with an unknown destination (<span data-v="unknown.pct"></span>% of the first stays that did not end in death); if those patients differ, the true share is not <span data-v="yes.pct"></span>%. Later stays are left out, so the results do not describe returning patients. Children and young adults are few: <span data-v="under30.n"></span> patients are under 30. Race is missing for <span data-v="race.missing"></span> patients, and this report makes no comparisons by race.</p>
+<p><strong>Measurement.</strong></p>
+<ul>
+<li><em>Primary diagnosis</em> is recorded at discharge. Treating it as known at admission is an approximation, and it probably makes the models look better than they would at the front desk.</li>
+<li><em>Procedures</em> may be capped at <span data-v="proc.max"></span>, which would make averages too low for the busiest groups. The count also treats a minor and a major procedure alike.</li>
+<li><em>Not home</em> combines very different destinations, including <span data-v="ama.n"></span> patients who left against medical advice and <span data-v="hospice.n"></span> discharged to hospice care.</li>
+<li><em>First stay</em> relies on encounter numbers following time, which is undocumented. For <span data-v="order.signs"></span> patients there are signs that they do not.</li>
+</ul>
+<p><strong>What description cannot establish.</strong> Every comparison here is an association. The data do not show that being elective <em>causes</em> more procedures, or that early planning would change where a patient goes. Living arrangements, family support, ability to function and insurance could explain part of any difference, and none of them is in the analysis.</p>
+<p><strong>How the models were judged.</strong> Both models were fitted to and evaluated on the same <span data-v="n"></span> rows. Their fit describes these patients, and accuracy for new patients may be lower. The models also assume that each predictor adds the same amount whatever the others are. That is not always true: among musculoskeletal patients, the share not going home was <em>higher</em> for elective than for emergency admissions (<span data-v="dt.musculoskeletal.elective.yes"></span>% against <span data-v="dt.musculoskeletal.emergency.yes"></span>%), while the model subtracts <span data-v="h.elective"></span> points for every elective admission.</p>
+</section>
+
+<section id="next">
+<h2>8. Next steps</h2>
+<p><strong>Testing the predictions (BUAN 381).</strong></p>
+<p>First, fit the models on part of the patients and measure them on the rest, reporting the same figures: typical error, share correct, share of not-home patients found. Test the simple age-and-diagnosis rule in the same way. If the model cannot beat it on new patients, the rule is the better tool.</p>
+<p><strong>Improving them.</strong> Three changes follow from what went wrong here:</p>
+<ul>
+<li>a method that keeps probabilities between 0 and 1, such as logistic regression, and one designed for counts;</li>
+<li>letting the admission-type difference vary by diagnosis group, which Figures <a href="#fig-proctype">3</a> and <a href="#fig-both">6</a> call for;</li>
+<li>trying gender, and choosing the cutoff from the cost of a missed patient against that of an unneeded referral, instead of <span data-v="cutoff"></span>.</li>
+</ul>
+<p><strong>The prescriptive statement.</strong> Given each patient's predicted likelihood of not going home, which patients should be referred at admission?</p>
+<ul>
+<li><em>Decision:</em> refer or do not refer each arriving patient.</li>
+<li><em>Objective:</em> maximize the number of referred patients who ultimately leave to a non-home setting.</li>
+<li><em>Constraint:</em> a fixed daily cap on case-manager referral slots.</li>
+</ul>
+<p>With one kind of slot and a known list of the day's arrivals, the solution is simple: refer the highest predicted probabilities until the slots run out. The result is only as good as the ranking, so testing comes first. The problem needs data this file lacks: admission dates and times (to know who arrives on the same day), the number of slots per day, the case-manager time each type of patient takes, and what happened to patients who were and were not referred. Only that last item could show whether a referral helps, which is a different goal from finding patients who will not go home.</p>
+</section>
+
+<section id="references" class="refs">
+<h2>References</h2>
+<p>Clore, J., Cios, K., DeShazo, J., and Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999–2008. [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5230J">https://doi.org/10.24432/C5230J</a>.</p>
+<p>R Core Team (2026). R: A language and environment for statistical computing. Version <span data-v="r.version"></span>. R Foundation for Statistical Computing. <a href="https://www.R-project.org/">https://www.R-project.org/</a>.</p>
+<p>Strack, B., DeShazo, J. P., Gennings, C., Olmo, J. L., Ventura, S., Cios, K. J., and Clore, J. N. (2014). Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records. <em>BioMed Research International</em>, 2014. Article 781670. <a href="https://doi.org/10.1155/2014/781670">https://doi.org/10.1155/2014/781670</a>.</p>
+<p>Wickham, H. (2016). <em>ggplot2: Elegant graphics for data analysis</em>. Springer. Package version <span data-v="ggplot2.version"></span> used.</p>
+</section>
+
+<section id="codebook">
+<h2>A. Codebook</h2>
+<p>Variables in <code>data/processed/diabetes_first_stays.csv</code> (<span data-v="n"></span> rows, <span data-v="cols"></span> columns). “Paper” is <a href="#references">Strack et al. (2014)</a>. UNDOCUMENTED marks what the source does not explain.</p>
+<p class="note">The two columns that number patients and encounters are left out of this table.</p>
+<details class="appendix">
+<summary id="tab-codebook">Table 9: Codebook</summary>
+<div class="scroll wide" tabindex="0" role="region" aria-labelledby="tab-codebook" data-table="codebook"></div>
+</details>
+</section>
+
+<section id="log">
+<h2>B. Wrangling log</h2>
+<p>All steps were carried out by <code>scripts/03_clean_data.R</code>.</p>
+<details class="appendix">
+<summary id="tab-log">Table 10: Wrangling log</summary>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="tab-log" data-table="wrangling_log"></div>
+</details>
+</section>
+
+<section id="ai">
+<h2>C. AI-use statement</h2>
+<p>I used Claude (Anthropic), in the Claude desktop app, throughout this project. The prompt log (<code>prompt_log.md</code> in the <code>documentation</code> folder) lists the prompts, what the assistant did and which files changed.</p>
+<p><strong>What the assistant did.</strong> It profiled candidate datasets, critiqued drafts of the problem statements, wrote and ran the R scripts, audited the raw data, proposed cleaning options, drew the figures, fitted the models I specified, and set up the repository and its documentation. It also drafted the text of this report from the project's saved tables and from my written findings and model interpretation.</p>
+<p><strong>What I did.</strong> I chose the dataset after the assistant compared two candidates, along with the decision-maker and both targets; wrote the problem statements; approved each cleaning step; wrote my expectations before the summaries and models were run; wrote the findings in the exploration plan and the first interpretation of the models; and chose the predictors, comparison groups, figure titles and three cases.</p>
+<p><strong>How the work was checked.</strong> Automated tests compare the processed data with the codebook and wrangling log. Model results were recomputed from the saved estimates in a second language, Python. A fresh copy of the repository reproduced all outputs. <span class="todo">Marisa: confirm this statement is accurate, and add in your own words how you checked and changed the drafted report text.</span></p>
+</section>
+
+</main>
+</div>
+
+<!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->
+<script id="page-data" type="application/json">
+{"source":"Diabetes 130-US Hospitals for Years 1999-2008, UCI Machine Learning Repository (Clore et al., 2014). First stay of each patient.","labels":{"diagnosis_group":"Primary diagnosis, grouped","admission_type":"Admission type, grouped","age_band":"Age, grouped in 10-year intervals","procedures":"Number of procedures (other than lab tests) performed during the encounter","not_home":"Whether the patient was not discharged home","patients":"Patients (rows)","median_procedures":"Median: Number of procedures (other than lab tests) performed during the encounter","above_both":"Above the all-patient figure on both outcomes"},"levels":{"diagnosis_group":["Circulatory","Respiratory","Digestive","Diabetes","Injury","Musculoskeletal","Genitourinary","Neoplasms","Other"],"admission_type":["Emergency","Urgent","Elective","Not recorded"],"age_band":["[0-10)","[10-20)","[20-30)","[30-40)","[40-50)","[50-60)","[60-70)","[70-80)","[80-90)","[90-100)"]},"all_patients":{"patients":67169,"procedures":94632,"not_home":22857},"limits":{"not_drawn_below":30,"small_group_below":100},"views":{
+"figure_4":{"columns":["diagnosis_group","patients","procedures"],"rows":[["Neoplasms",2542,5531],
+["Circulatory",20227,42464],
+["Musculoskeletal",3863,6464],
+["Injury",4525,7059],
+["Digestive",6273,8955],
+["Genitourinary",3361,3548],
+["Other",11717,9912],
+["Diabetes",5504,4588],
+["Respiratory",9157,6111],
+["All patients",67169,94632]]},
+"figure_5":{"columns":["diagnosis_group","patients","not_home"],"rows":[["Injury",4525,2543],
+["Musculoskeletal",3863,2163],
+["Genitourinary",3361,1187],
+["Other",11717,4069],
+["Neoplasms",2542,820],
+["Circulatory",20227,6421],
+["Diabetes",5504,1696],
+["Respiratory",9157,2607],
+["Digestive",6273,1351],
+["All patients",67169,22857]]},
+"figure_8":{"columns":["age_band","patients","not_home"],"rows":[["[0-10)",143,5],
+["[10-20)",511,27],
+["[20-30)",1088,122],
+["[30-40)",2572,320],
+["[40-50)",6511,1098],
+["[50-60)",11782,2626],
+["[60-70)",14997,4310],
+["[70-80)",16970,6860],
+["[80-90)",10851,6235],
+["[90-100)",1744,1254],
+["All patients",67169,22857]]},
+"figure_9":{"columns":["Number of procedures (other than lab tests) performed during the encounter","Whether the patient was not discharged home (1 = not home, 0 = home)","Middle of the age band","Number of outpatient visits of the patient in the year preceding the encounter","Number of emergency visits of the patient in the year preceding the encounter","Number of inpatient visits of the patient in the year preceding the encounter","Gender (1 = Male, 0 = Female)"],"rows":[[1,-0.039,-0.026,-0.017,-0.034,-0.023,0.067],
+[-0.039,1,0.303,0.043,0.005,0.047,-0.066],
+[-0.026,0.303,1,0.027,-0.048,0.016,-0.053],
+[-0.017,0.043,0.027,1,0.093,0.067,-0.015],
+[-0.034,0.005,-0.048,0.093,1,0.147,-0.021],
+[-0.023,0.047,0.016,0.067,0.147,1,-0.002],
+[0.067,-0.066,-0.053,-0.015,-0.021,-0.002,1]]},
+"figure_10":{"columns":["diagnosis_group","age_band","patients","not_home"],"rows":[["Circulatory","[0-10)",0,0],
+["Circulatory","[10-20)",6,0],
+["Circulatory","[20-30)",31,3],
+["Circulatory","[30-40)",235,38],
+["Circulatory","[40-50)",1290,207],
+["Circulatory","[50-60)",3573,744],
+["Circulatory","[60-70)",5127,1258],
+["Circulatory","[70-80)",6006,2092],
+["Circulatory","[80-90)",3434,1726],
+["Circulatory","[90-100)",525,353],
+["Respiratory","[0-10)",8,0],
+["Respiratory","[10-20)",23,1],
+["Respiratory","[20-30)",56,8],
+["Respiratory","[30-40)",274,21],
+["Respiratory","[40-50)",944,103],
+["Respiratory","[50-60)",1693,233],
+["Respiratory","[60-70)",1980,397],
+["Respiratory","[70-80)",2283,762],
+["Respiratory","[80-90)",1610,863],
+["Respiratory","[90-100)",286,219],
+["Digestive","[0-10)",3,1],
+["Digestive","[10-20)",11,2],
+["Digestive","[20-30)",69,7],
+["Digestive","[30-40)",261,24],
+["Digestive","[40-50)",752,58],
+["Digestive","[50-60)",1137,114],
+["Digestive","[60-70)",1378,207],
+["Digestive","[70-80)",1526,417],
+["Digestive","[80-90)",979,430],
+["Digestive","[90-100)",157,91],
+["Diabetes","[0-10)",121,3],
+["Diabetes","[10-20)",366,15],
+["Diabetes","[20-30)",379,42],
+["Diabetes","[30-40)",547,75],
+["Diabetes","[40-50)",876,166],
+["Diabetes","[50-60)",935,285],
+["Diabetes","[60-70)",886,335],
+["Diabetes","[70-80)",813,414],
+["Diabetes","[80-90)",491,294],
+["Diabetes","[90-100)",90,67],
+["Injury","[0-10)",0,0],
+["Injury","[10-20)",18,1],
+["Injury","[20-30)",49,14],
+["Injury","[30-40)",127,39],
+["Injury","[40-50)",398,128],
+["Injury","[50-60)",704,276],
+["Injury","[60-70)",959,428],
+["Injury","[70-80)",1160,754],
+["Injury","[80-90)",927,750],
+["Injury","[90-100)",183,153],
+["Musculoskeletal","[0-10)",0,0],
+["Musculoskeletal","[10-20)",3,0],
+["Musculoskeletal","[20-30)",14,2],
+["Musculoskeletal","[30-40)",86,18],
+["Musculoskeletal","[40-50)",332,105],
+["Musculoskeletal","[50-60)",729,312],
+["Musculoskeletal","[60-70)",1095,626],
+["Musculoskeletal","[70-80)",1128,730],
+["Musculoskeletal","[80-90)",449,352],
+["Musculoskeletal","[90-100)",27,18],
+["Genitourinary","[0-10)",1,0],
+["Genitourinary","[10-20)",8,1],
+["Genitourinary","[20-30)",47,7],
+["Genitourinary","[30-40)",136,12],
+["Genitourinary","[40-50)",322,48],
+["Genitourinary","[50-60)",501,78],
+["Genitourinary","[60-70)",691,159],
+["Genitourinary","[70-80)",848,321],
+["Genitourinary","[80-90)",670,454],
+["Genitourinary","[90-100)",137,107],
+["Neoplasms","[0-10)",0,0],
+["Neoplasms","[10-20)",3,1],
+["Neoplasms","[20-30)",6,1],
+["Neoplasms","[30-40)",33,3],
+["Neoplasms","[40-50)",193,22],
+["Neoplasms","[50-60)",423,82],
+["Neoplasms","[60-70)",732,205],
+["Neoplasms","[70-80)",728,275],
+["Neoplasms","[80-90)",388,206],
+["Neoplasms","[90-100)",36,25],
+["Other","[0-10)",10,1],
+["Other","[10-20)",73,6],
+["Other","[20-30)",437,38],
+["Other","[30-40)",873,90],
+["Other","[40-50)",1404,261],
+["Other","[50-60)",2087,502],
+["Other","[60-70)",2149,695],
+["Other","[70-80)",2478,1095],
+["Other","[80-90)",1903,1160],
+["Other","[90-100)",303,221]]},
+"figure_11":{"columns":["diagnosis_group","admission_type","patients","procedures","median_procedures"],"rows":[["Circulatory","Emergency",10186,15793,0],
+["Circulatory","Urgent",4063,9820,2],
+["Circulatory","Elective",4010,13326,3],
+["Circulatory","Not recorded",1968,3525,1],
+["Respiratory","Emergency",5881,3548,0],
+["Respiratory","Urgent",1484,1044,0],
+["Respiratory","Elective",708,592,0],
+["Respiratory","Not recorded",1084,927,0],
+["Digestive","Emergency",3739,4901,1],
+["Digestive","Urgent",1085,1679,1],
+["Digestive","Elective",718,1229,1],
+["Digestive","Not recorded",731,1146,1],
+["Diabetes","Emergency",3313,1999,0],
+["Diabetes","Urgent",1063,1259,1],
+["Diabetes","Elective",627,865,1],
+["Diabetes","Not recorded",501,465,0],
+["Injury","Emergency",2547,3470,1],
+["Injury","Urgent",760,1277,1],
+["Injury","Elective",764,1600,2],
+["Injury","Not recorded",454,712,1],
+["Musculoskeletal","Emergency",602,624,0],
+["Musculoskeletal","Urgent",503,844,1],
+["Musculoskeletal","Elective",2246,4155,1],
+["Musculoskeletal","Not recorded",512,841,1],
+["Genitourinary","Emergency",1855,1343,0],
+["Genitourinary","Urgent",525,563,0],
+["Genitourinary","Elective",652,1240,2],
+["Genitourinary","Not recorded",329,402,1],
+["Neoplasms","Emergency",594,1085,1],
+["Neoplasms","Urgent",497,1056,2],
+["Neoplasms","Elective",1211,2913,2],
+["Neoplasms","Not recorded",240,477,2],
+["Other","Emergency",5717,3617,0],
+["Other","Urgent",2484,2361,0],
+["Other","Elective",2152,2378,1],
+["Other","Not recorded",1364,1556,1]]},
+"figure_12":{"columns":["diagnosis_group","admission_type","patients","procedures","not_home","above_both"],"rows":[["Circulatory","Emergency",10186,15793,3625,1],
+["Circulatory","Urgent",4063,9820,1088,0],
+["Circulatory","Elective",4010,13326,927,0],
+["Circulatory","Not recorded",1968,3525,781,1],
+["Respiratory","Emergency",5881,3548,1672,0],
+["Respiratory","Urgent",1484,1044,343,0],
+["Respiratory","Elective",708,592,160,0],
+["Respiratory","Not recorded",1084,927,432,0],
+["Digestive","Emergency",3739,4901,838,0],
+["Digestive","Urgent",1085,1679,210,0],
+["Digestive","Elective",718,1229,109,0],
+["Digestive","Not recorded",731,1146,194,0],
+["Diabetes","Emergency",3313,1999,920,0],
+["Diabetes","Urgent",1063,1259,338,0],
+["Diabetes","Elective",627,865,237,0],
+["Diabetes","Not recorded",501,465,201,0],
+["Injury","Emergency",2547,3470,1530,0],
+["Injury","Urgent",760,1277,403,1],
+["Injury","Elective",764,1600,341,1],
+["Injury","Not recorded",454,712,269,1],
+["Musculoskeletal","Emergency",602,624,278,0],
+["Musculoskeletal","Urgent",503,844,223,1],
+["Musculoskeletal","Elective",2246,4155,1373,1],
+["Musculoskeletal","Not recorded",512,841,289,1],
+["Genitourinary","Emergency",1855,1343,807,0],
+["Genitourinary","Urgent",525,563,150,0],
+["Genitourinary","Elective",652,1240,98,0],
+["Genitourinary","Not recorded",329,402,132,0],
+["Neoplasms","Emergency",594,1085,283,1],
+["Neoplasms","Urgent",497,1056,174,1],
+["Neoplasms","Elective",1211,2913,269,0],
+["Neoplasms","Not recorded",240,477,94,1],
+["Other","Emergency",5717,3617,2090,0],
+["Other","Urgent",2484,2361,810,0],
+["Other","Elective",2152,2378,620,0],
+["Other","Not recorded",1364,1556,549,0]]},
+"explorer":{"columns":["diagnosis_group","admission_type","age_band","patients","not_home","patients_with_0","patients_with_1","patients_with_2","patients_with_3","patients_with_4","patients_with_5","patients_with_6"],"rows":[["Circulatory","Emergency","[10-20)",4,0,3,1,0,0,0,0,0],
+["Circulatory","Emergency","[20-30)",19,2,12,2,1,2,0,0,2],
+["Circulatory","Emergency","[30-40)",136,24,68,17,7,18,3,9,14],
+["Circulatory","Emergency","[40-50)",686,114,298,58,27,108,37,47,111],
+["Circulatory","Emergency","[50-60)",1755,403,800,180,116,220,77,117,245],
+["Circulatory","Emergency","[60-70)",2400,678,1138,269,142,277,137,137,300],
+["Circulatory","Emergency","[70-80)",2925,1155,1594,334,224,262,124,134,253],
+["Circulatory","Emergency","[80-90)",1931,1017,1246,235,158,118,54,42,78],
+["Circulatory","Emergency","[90-100)",330,232,253,36,23,9,1,5,3],
+["Circulatory","Urgent","[20-30)",9,1,3,1,2,2,1,0,0],
+["Circulatory","Urgent","[30-40)",42,5,9,2,9,12,1,4,5],
+["Circulatory","Urgent","[40-50)",262,36,67,18,27,52,12,37,49],
+["Circulatory","Urgent","[50-60)",754,148,171,79,64,142,53,104,141],
+["Circulatory","Urgent","[60-70)",1070,221,256,111,112,210,76,116,189],
+["Circulatory","Urgent","[70-80)",1174,313,368,167,160,172,84,86,137],
+["Circulatory","Urgent","[80-90)",664,312,281,96,88,89,34,31,45],
+["Circulatory","Urgent","[90-100)",88,52,61,7,16,1,2,1,0],
+["Circulatory","Elective","[10-20)",2,0,1,0,0,1,0,0,0],
+["Circulatory","Elective","[20-30)",1,0,1,0,0,0,0,0,0],
+["Circulatory","Elective","[30-40)",37,6,5,6,4,5,3,1,13],
+["Circulatory","Elective","[40-50)",227,30,28,21,16,41,24,30,67],
+["Circulatory","Elective","[50-60)",749,123,66,82,82,107,91,101,220],
+["Circulatory","Elective","[60-70)",1187,215,151,141,152,168,128,108,339],
+["Circulatory","Elective","[70-80)",1279,339,172,159,177,175,109,119,368],
+["Circulatory","Elective","[80-90)",485,190,113,76,89,48,35,28,96],
+["Circulatory","Elective","[90-100)",43,24,17,11,9,2,3,0,1],
+["Circulatory","Not recorded","[20-30)",2,0,0,1,0,0,0,1,0],
+["Circulatory","Not recorded","[30-40)",20,3,8,3,3,2,0,0,4],
+["Circulatory","Not recorded","[40-50)",115,27,43,12,4,16,3,21,16],
+["Circulatory","Not recorded","[50-60)",315,70,111,30,26,45,25,39,39],
+["Circulatory","Not recorded","[60-70)",470,144,159,72,46,71,27,45,50],
+["Circulatory","Not recorded","[70-80)",628,285,276,89,79,74,33,38,39],
+["Circulatory","Not recorded","[80-90)",354,207,193,55,39,35,17,11,4],
+["Circulatory","Not recorded","[90-100)",64,45,45,10,6,2,0,1,0],
+["Respiratory","Emergency","[0-10)",6,0,6,0,0,0,0,0,0],
+["Respiratory","Emergency","[10-20)",11,1,8,2,1,0,0,0,0],
+["Respiratory","Emergency","[20-30)",37,7,29,5,1,0,2,0,0],
+["Respiratory","Emergency","[30-40)",179,16,127,23,7,13,4,1,4],
+["Respiratory","Emergency","[40-50)",610,62,431,57,25,65,15,9,8],
+["Respiratory","Emergency","[50-60)",1099,152,765,113,60,108,31,14,8],
+["Respiratory","Emergency","[60-70)",1267,259,894,146,99,88,25,8,7],
+["Respiratory","Emergency","[70-80)",1450,478,1084,158,81,85,23,10,9],
+["Respiratory","Emergency","[80-90)",1025,546,764,125,65,42,13,9,7],
+["Respiratory","Emergency","[90-100)",197,151,150,31,11,2,2,0,1],
+["Respiratory","Urgent","[10-20)",5,0,3,1,1,0,0,0,0],
+["Respiratory","Urgent","[20-30)",9,0,7,1,1,0,0,0,0],
+["Respiratory","Urgent","[30-40)",43,3,30,7,1,3,1,1,0],
+["Respiratory","Urgent","[40-50)",159,18,111,17,11,12,3,4,1],
+["Respiratory","Urgent","[50-60)",268,30,179,29,13,27,12,4,4],
+["Respiratory","Urgent","[60-70)",329,41,208,47,24,34,13,1,2],
+["Respiratory","Urgent","[70-80)",370,101,242,64,19,25,11,5,4],
+["Respiratory","Urgent","[80-90)",264,119,196,39,14,12,1,0,2],
+["Respiratory","Urgent","[90-100)",37,31,27,6,3,1,0,0,0],
+["Respiratory","Elective","[10-20)",6,0,4,0,2,0,0,0,0],
+["Respiratory","Elective","[20-30)",6,0,3,3,0,0,0,0,0],
+["Respiratory","Elective","[30-40)",17,1,12,1,1,1,1,0,1],
+["Respiratory","Elective","[40-50)",67,6,41,7,6,6,3,1,3],
+["Respiratory","Elective","[50-60)",137,9,79,17,8,20,10,2,1],
+["Respiratory","Elective","[60-70)",172,29,103,34,14,9,5,5,2],
+["Respiratory","Elective","[70-80)",170,45,104,27,16,15,6,1,1],
+["Respiratory","Elective","[80-90)",121,66,92,13,6,9,0,0,1],
+["Respiratory","Elective","[90-100)",12,4,10,0,1,1,0,0,0],
+["Respiratory","Not recorded","[0-10)",2,0,2,0,0,0,0,0,0],
+["Respiratory","Not recorded","[10-20)",1,0,1,0,0,0,0,0,0],
+["Respiratory","Not recorded","[20-30)",4,1,3,0,0,0,0,0,1],
+["Respiratory","Not recorded","[30-40)",35,1,24,4,2,0,2,2,1],
+["Respiratory","Not recorded","[40-50)",108,17,65,12,7,17,4,1,2],
+["Respiratory","Not recorded","[50-60)",189,42,120,24,10,16,5,8,6],
+["Respiratory","Not recorded","[60-70)",212,68,131,30,13,17,9,3,9],
+["Respiratory","Not recorded","[70-80)",293,138,179,52,23,22,8,6,3],
+["Respiratory","Not recorded","[80-90)",200,132,149,24,11,9,3,1,3],
+["Respiratory","Not recorded","[90-100)",40,33,26,9,1,2,1,0,1],
+["Digestive","Emergency","[0-10)",3,1,1,2,0,0,0,0,0],
+["Digestive","Emergency","[10-20)",7,1,0,5,1,1,0,0,0],
+["Digestive","Emergency","[20-30)",45,4,21,16,6,2,0,0,0],
+["Digestive","Emergency","[30-40)",148,15,63,41,29,11,4,0,0],
+["Digestive","Emergency","[40-50)",463,38,194,131,74,37,15,9,3],
+["Digestive","Emergency","[50-60)",652,73,230,200,113,70,21,9,9],
+["Digestive","Emergency","[60-70)",796,128,260,205,177,92,30,19,13],
+["Digestive","Emergency","[70-80)",911,248,280,260,200,106,32,20,13],
+["Digestive","Emergency","[80-90)",609,271,203,163,119,81,25,12,6],
+["Digestive","Emergency","[90-100)",105,59,41,31,18,9,2,3,1],
+["Digestive","Urgent","[20-30)",13,1,2,5,5,1,0,0,0],
+["Digestive","Urgent","[30-40)",45,4,15,11,9,4,3,0,3],
+["Digestive","Urgent","[40-50)",145,7,46,48,20,21,7,3,0],
+["Digestive","Urgent","[50-60)",201,17,52,64,44,23,10,5,3],
+["Digestive","Urgent","[60-70)",252,30,74,74,54,22,18,7,3],
+["Digestive","Urgent","[70-80)",244,74,64,65,53,33,12,9,8],
+["Digestive","Urgent","[80-90)",161,65,40,45,33,26,6,8,3],
+["Digestive","Urgent","[90-100)",24,12,8,8,2,3,1,0,2],
+["Digestive","Elective","[10-20)",2,0,0,1,1,0,0,0,0],
+["Digestive","Elective","[20-30)",3,1,0,2,1,0,0,0,0],
+["Digestive","Elective","[30-40)",39,4,6,13,13,4,1,2,0],
+["Digestive","Elective","[40-50)",65,4,16,25,12,7,2,3,0],
+["Digestive","Elective","[50-60)",143,10,25,46,32,26,5,6,3],
+["Digestive","Elective","[60-70)",173,23,28,61,40,29,8,4,3],
+["Digestive","Elective","[70-80)",195,32,28,73,47,27,10,6,4],
+["Digestive","Elective","[80-90)",88,28,17,25,26,9,7,1,3],
+["Digestive","Elective","[90-100)",10,7,3,4,1,1,1,0,0],
+["Digestive","Not recorded","[10-20)",2,1,1,0,0,0,0,0,1],
+["Digestive","Not recorded","[20-30)",8,1,6,1,1,0,0,0,0],
+["Digestive","Not recorded","[30-40)",29,1,10,10,2,3,1,0,3],
+["Digestive","Not recorded","[40-50)",79,9,29,17,16,10,2,1,4],
+["Digestive","Not recorded","[50-60)",141,14,47,32,31,12,6,6,7],
+["Digestive","Not recorded","[60-70)",157,26,47,39,36,19,6,6,4],
+["Digestive","Not recorded","[70-80)",176,63,39,54,43,22,6,3,9],
+["Digestive","Not recorded","[80-90)",121,66,39,32,20,17,6,5,2],
+["Digestive","Not recorded","[90-100)",18,13,6,4,7,1,0,0,0],
+["Diabetes","Emergency","[0-10)",85,3,74,11,0,0,0,0,0],
+["Diabetes","Emergency","[10-20)",257,9,230,20,4,2,0,0,1],
+["Diabetes","Emergency","[20-30)",282,31,237,28,10,3,2,0,2],
+["Diabetes","Emergency","[30-40)",402,51,283,58,32,22,3,2,2],
+["Diabetes","Emergency","[40-50)",540,94,372,79,48,20,12,6,3],
+["Diabetes","Emergency","[50-60)",542,156,301,122,56,37,8,9,9],
+["Diabetes","Emergency","[60-70)",443,155,264,84,45,27,12,6,5],
+["Diabetes","Emergency","[70-80)",433,217,283,72,35,18,7,10,8],
+["Diabetes","Emergency","[80-90)",273,163,207,29,20,6,6,4,1],
+["Diabetes","Emergency","[90-100)",56,41,45,5,3,3,0,0,0],
+["Diabetes","Urgent","[0-10)",23,0,21,2,0,0,0,0,0],
+["Diabetes","Urgent","[10-20)",58,4,57,1,0,0,0,0,0],
+["Diabetes","Urgent","[20-30)",41,3,31,4,3,2,1,0,0],
+["Diabetes","Urgent","[30-40)",59,7,34,8,8,4,4,1,0],
+["Diabetes","Urgent","[40-50)",156,36,76,31,24,13,5,4,3],
+["Diabetes","Urgent","[50-60)",195,55,76,41,30,23,12,7,6],
+["Diabetes","Urgent","[60-70)",230,87,86,54,39,25,9,11,6],
+["Diabetes","Urgent","[70-80)",190,83,84,42,30,12,6,9,7],
+["Diabetes","Urgent","[80-90)",95,51,45,23,10,7,4,5,1],
+["Diabetes","Urgent","[90-100)",16,12,7,3,3,2,0,1,0],
+["Diabetes","Elective","[0-10)",11,0,10,1,0,0,0,0,0],
+["Diabetes","Elective","[10-20)",33,0,31,2,0,0,0,0,0],
+["Diabetes","Elective","[20-30)",23,2,16,4,2,0,1,0,0],
+["Diabetes","Elective","[30-40)",39,7,21,4,4,7,1,0,2],
+["Diabetes","Elective","[40-50)",94,23,39,29,19,5,1,0,1],
+["Diabetes","Elective","[50-60)",125,45,38,30,28,15,7,6,1],
+["Diabetes","Elective","[60-70)",134,54,31,42,27,19,7,2,6],
+["Diabetes","Elective","[70-80)",94,56,20,27,15,13,11,3,5],
+["Diabetes","Elective","[80-90)",65,42,26,15,10,8,2,1,3],
+["Diabetes","Elective","[90-100)",9,8,2,3,3,1,0,0,0],
+["Diabetes","Not recorded","[0-10)",2,0,2,0,0,0,0,0,0],
+["Diabetes","Not recorded","[10-20)",18,2,16,1,0,0,1,0,0],
+["Diabetes","Not recorded","[20-30)",33,6,26,3,1,1,0,1,1],
+["Diabetes","Not recorded","[30-40)",47,10,30,7,3,6,1,0,0],
+["Diabetes","Not recorded","[40-50)",86,13,47,16,10,6,3,1,3],
+["Diabetes","Not recorded","[50-60)",73,29,31,17,11,7,4,0,3],
+["Diabetes","Not recorded","[60-70)",79,39,41,17,11,4,1,1,4],
+["Diabetes","Not recorded","[70-80)",96,58,48,24,9,10,1,1,3],
+["Diabetes","Not recorded","[80-90)",58,38,37,13,5,3,0,0,0],
+["Diabetes","Not recorded","[90-100)",9,6,5,1,2,1,0,0,0],
+["Injury","Emergency","[10-20)",16,1,6,4,0,2,0,2,2],
+["Injury","Emergency","[20-30)",41,11,16,13,4,5,2,1,0],
+["Injury","Emergency","[30-40)",76,24,35,13,14,8,3,2,1],
+["Injury","Emergency","[40-50)",216,65,74,56,42,26,11,3,4],
+["Injury","Emergency","[50-60)",372,154,101,108,75,42,19,9,18],
+["Injury","Emergency","[60-70)",488,233,143,161,91,53,20,10,10],
+["Injury","Emergency","[70-80)",608,426,172,219,124,41,25,13,14],
+["Injury","Emergency","[80-90)",597,504,178,238,105,51,17,5,3],
+["Injury","Emergency","[90-100)",133,112,49,46,24,11,3,0,0],
+["Injury","Urgent","[10-20)",2,0,1,0,1,0,0,0,0],
+["Injury","Urgent","[20-30)",5,3,4,1,0,0,0,0,0],
+["Injury","Urgent","[30-40)",22,4,5,4,7,4,1,1,0],
+["Injury","Urgent","[40-50)",80,29,22,20,16,12,4,2,4],
+["Injury","Urgent","[50-60)",116,40,26,32,22,19,6,7,4],
+["Injury","Urgent","[60-70)",175,81,43,60,28,16,13,4,11],
+["Injury","Urgent","[70-80)",198,118,43,63,52,19,10,5,6],
+["Injury","Urgent","[80-90)",137,104,42,35,29,17,4,3,7],
+["Injury","Urgent","[90-100)",25,24,4,10,6,5,0,0,0],
+["Injury","Elective","[20-30)",3,0,0,1,1,0,0,1,0],
+["Injury","Elective","[30-40)",18,6,1,8,5,2,1,0,1],
+["Injury","Elective","[40-50)",64,19,4,20,15,9,11,3,2],
+["Injury","Elective","[50-60)",150,55,15,59,33,23,7,4,9],
+["Injury","Elective","[60-70)",203,69,14,70,42,39,13,9,16],
+["Injury","Elective","[70-80)",207,112,20,76,40,25,19,15,12],
+["Injury","Elective","[80-90)",104,70,10,47,31,9,4,2,1],
+["Injury","Elective","[90-100)",15,10,2,2,7,4,0,0,0],
+["Injury","Not recorded","[30-40)",11,5,3,4,2,2,0,0,0],
+["Injury","Not recorded","[40-50)",38,15,14,14,5,3,2,0,0],
+["Injury","Not recorded","[50-60)",66,27,13,23,14,10,3,2,1],
+["Injury","Not recorded","[60-70)",93,45,16,36,13,18,7,1,2],
+["Injury","Not recorded","[70-80)",147,98,29,56,30,17,5,3,7],
+["Injury","Not recorded","[80-90)",89,72,14,38,24,10,1,0,2],
+["Injury","Not recorded","[90-100)",10,7,3,3,4,0,0,0,0],
+["Musculoskeletal","Emergency","[20-30)",4,0,2,1,1,0,0,0,0],
+["Musculoskeletal","Emergency","[30-40)",22,6,7,10,3,2,0,0,0],
+["Musculoskeletal","Emergency","[40-50)",66,16,29,16,10,5,5,0,1],
+["Musculoskeletal","Emergency","[50-60)",110,35,48,25,14,13,4,3,3],
+["Musculoskeletal","Emergency","[60-70)",107,44,47,22,18,16,2,0,2],
+["Musculoskeletal","Emergency","[70-80)",146,73,81,20,26,10,5,3,1],
+["Musculoskeletal","Emergency","[80-90)",132,97,80,23,18,4,3,3,1],
+["Musculoskeletal","Emergency","[90-100)",15,7,10,2,3,0,0,0,0],
+["Musculoskeletal","Urgent","[20-30)",1,0,0,0,1,0,0,0,0],
+["Musculoskeletal","Urgent","[30-40)",16,1,4,8,2,1,0,1,0],
+["Musculoskeletal","Urgent","[40-50)",51,14,10,11,8,11,5,2,4],
+["Musculoskeletal","Urgent","[50-60)",96,25,13,37,22,14,6,2,2],
+["Musculoskeletal","Urgent","[60-70)",123,56,16,47,29,17,9,3,2],
+["Musculoskeletal","Urgent","[70-80)",142,66,26,57,34,19,4,1,1],
+["Musculoskeletal","Urgent","[80-90)",71,58,20,25,12,5,3,2,4],
+["Musculoskeletal","Urgent","[90-100)",3,3,2,1,0,0,0,0,0],
+["Musculoskeletal","Elective","[10-20)",1,0,0,0,0,0,0,1,0],
+["Musculoskeletal","Elective","[20-30)",8,2,0,2,1,2,2,1,0],
+["Musculoskeletal","Elective","[30-40)",37,7,2,18,3,8,4,1,1],
+["Musculoskeletal","Elective","[40-50)",177,61,6,74,48,23,12,3,11],
+["Musculoskeletal","Elective","[50-60)",441,214,6,222,89,62,35,13,14],
+["Musculoskeletal","Elective","[60-70)",735,461,20,378,175,98,34,17,13],
+["Musculoskeletal","Elective","[70-80)",651,470,10,339,169,82,30,13,8],
+["Musculoskeletal","Elective","[80-90)",191,154,10,104,43,18,7,4,5],
+["Musculoskeletal","Elective","[90-100)",5,4,0,1,3,1,0,0,0],
+["Musculoskeletal","Not recorded","[10-20)",2,0,0,2,0,0,0,0,0],
+["Musculoskeletal","Not recorded","[20-30)",1,0,1,0,0,0,0,0,0],
+["Musculoskeletal","Not recorded","[30-40)",11,4,0,2,5,3,1,0,0],
+["Musculoskeletal","Not recorded","[40-50)",38,14,4,16,4,6,1,1,6],
+["Musculoskeletal","Not recorded","[50-60)",82,38,1,57,12,6,2,3,1],
+["Musculoskeletal","Not recorded","[60-70)",130,65,8,69,27,19,4,1,2],
+["Musculoskeletal","Not recorded","[70-80)",189,121,13,99,44,22,4,6,1],
+["Musculoskeletal","Not recorded","[80-90)",55,43,10,24,13,6,2,0,0],
+["Musculoskeletal","Not recorded","[90-100)",4,4,3,0,0,0,0,1,0],
+["Genitourinary","Emergency","[0-10)",1,0,1,0,0,0,0,0,0],
+["Genitourinary","Emergency","[10-20)",6,1,6,0,0,0,0,0,0],
+["Genitourinary","Emergency","[20-30)",29,4,19,7,1,1,0,0,1],
+["Genitourinary","Emergency","[30-40)",61,8,35,8,8,5,4,1,0],
+["Genitourinary","Emergency","[40-50)",145,30,72,28,22,11,4,5,3],
+["Genitourinary","Emergency","[50-60)",260,53,145,36,46,20,6,3,4],
+["Genitourinary","Emergency","[60-70)",369,116,217,56,43,27,11,6,9],
+["Genitourinary","Emergency","[70-80)",468,222,324,55,50,28,8,3,0],
+["Genitourinary","Emergency","[80-90)",420,296,312,65,24,12,4,2,1],
+["Genitourinary","Emergency","[90-100)",96,77,76,14,3,1,1,1,0],
+["Genitourinary","Urgent","[10-20)",1,0,0,1,0,0,0,0,0],
+["Genitourinary","Urgent","[20-30)",4,1,0,2,2,0,0,0,0],
+["Genitourinary","Urgent","[30-40)",23,1,13,5,2,1,1,0,1],
+["Genitourinary","Urgent","[40-50)",47,6,23,5,10,4,2,2,1],
+["Genitourinary","Urgent","[50-60)",80,8,36,15,13,9,2,4,1],
+["Genitourinary","Urgent","[60-70)",115,16,53,32,17,6,5,2,0],
+["Genitourinary","Urgent","[70-80)",124,29,65,21,19,12,1,3,3],
+["Genitourinary","Urgent","[80-90)",115,78,64,23,11,5,6,3,3],
+["Genitourinary","Urgent","[90-100)",16,11,11,4,0,0,1,0,0],
+["Genitourinary","Elective","[10-20)",1,0,0,0,1,0,0,0,0],
+["Genitourinary","Elective","[20-30)",9,1,1,3,2,1,2,0,0],
+["Genitourinary","Elective","[30-40)",39,2,4,14,9,7,2,2,1],
+["Genitourinary","Elective","[40-50)",92,7,6,23,29,17,8,4,5],
+["Genitourinary","Elective","[50-60)",118,8,22,31,33,21,7,2,2],
+["Genitourinary","Elective","[60-70)",143,13,27,37,26,27,19,4,3],
+["Genitourinary","Elective","[70-80)",170,29,27,50,41,27,16,9,0],
+["Genitourinary","Elective","[80-90)",69,31,25,16,12,7,5,3,1],
+["Genitourinary","Elective","[90-100)",11,7,5,3,2,0,1,0,0],
+["Genitourinary","Not recorded","[20-30)",5,1,4,1,0,0,0,0,0],
+["Genitourinary","Not recorded","[30-40)",13,1,2,5,2,4,0,0,0],
+["Genitourinary","Not recorded","[40-50)",38,5,11,10,8,3,5,0,1],
+["Genitourinary","Not recorded","[50-60)",43,9,14,10,7,4,1,2,5],
+["Genitourinary","Not recorded","[60-70)",64,14,18,18,10,9,1,3,5],
+["Genitourinary","Not recorded","[70-80)",86,41,43,24,9,4,4,2,0],
+["Genitourinary","Not recorded","[80-90)",66,49,42,15,4,5,0,0,0],
+["Genitourinary","Not recorded","[90-100)",14,12,10,2,1,1,0,0,0],
+["Neoplasms","Emergency","[10-20)",1,1,0,1,0,0,0,0,0],
+["Neoplasms","Emergency","[20-30)",1,1,1,0,0,0,0,0,0],
+["Neoplasms","Emergency","[30-40)",3,0,1,1,0,1,0,0,0],
+["Neoplasms","Emergency","[40-50)",30,7,12,8,7,2,1,0,0],
+["Neoplasms","Emergency","[50-60)",86,22,15,28,16,12,10,2,3],
+["Neoplasms","Emergency","[60-70)",157,74,37,41,29,25,13,7,5],
+["Neoplasms","Emergency","[70-80)",185,94,36,57,40,21,15,7,9],
+["Neoplasms","Emergency","[80-90)",114,71,25,32,19,16,12,3,7],
+["Neoplasms","Emergency","[90-100)",17,13,6,4,5,1,1,0,0],
+["Neoplasms","Urgent","[10-20)",1,0,0,0,0,0,1,0,0],
+["Neoplasms","Urgent","[20-30)",1,0,0,1,0,0,0,0,0],
+["Neoplasms","Urgent","[30-40)",5,1,2,2,1,0,0,0,0],
+["Neoplasms","Urgent","[40-50)",30,8,1,6,8,7,4,2,2],
+["Neoplasms","Urgent","[50-60)",63,17,11,13,15,14,4,3,3],
+["Neoplasms","Urgent","[60-70)",148,35,15,46,46,21,7,8,5],
+["Neoplasms","Urgent","[70-80)",145,57,15,47,27,27,14,7,8],
+["Neoplasms","Urgent","[80-90)",97,51,11,32,21,17,7,4,5],
+["Neoplasms","Urgent","[90-100)",7,5,1,4,1,1,0,0,0],
+["Neoplasms","Elective","[10-20)",1,0,0,1,0,0,0,0,0],
+["Neoplasms","Elective","[20-30)",4,0,0,2,1,1,0,0,0],
+["Neoplasms","Elective","[30-40)",22,1,0,7,12,2,1,0,0],
+["Neoplasms","Elective","[40-50)",114,5,3,33,41,23,10,3,1],
+["Neoplasms","Elective","[50-60)",230,35,3,61,87,42,21,11,5],
+["Neoplasms","Elective","[60-70)",371,77,5,97,104,71,50,11,33],
+["Neoplasms","Elective","[70-80)",322,88,14,90,100,54,28,19,17],
+["Neoplasms","Elective","[80-90)",139,59,7,35,46,19,10,13,9],
+["Neoplasms","Elective","[90-100)",8,4,0,3,4,1,0,0,0],
+["Neoplasms","Not recorded","[30-40)",3,1,1,1,0,1,0,0,0],
+["Neoplasms","Not recorded","[40-50)",19,2,1,8,3,6,0,0,1],
+["Neoplasms","Not recorded","[50-60)",44,8,1,17,15,7,3,0,1],
+["Neoplasms","Not recorded","[60-70)",56,19,1,25,10,14,4,1,1],
+["Neoplasms","Not recorded","[70-80)",76,36,5,34,14,15,5,1,2],
+["Neoplasms","Not recorded","[80-90)",38,25,4,14,8,6,1,2,3],
+["Neoplasms","Not recorded","[90-100)",4,3,1,1,0,0,1,0,1],
+["Other","Emergency","[0-10)",5,0,3,2,0,0,0,0,0],
+["Other","Emergency","[10-20)",32,4,25,4,2,1,0,0,0],
+["Other","Emergency","[20-30)",114,15,62,34,8,5,4,1,0],
+["Other","Emergency","[30-40)",327,48,183,88,32,11,5,4,4],
+["Other","Emergency","[40-50)",682,136,394,163,71,30,12,11,1],
+["Other","Emergency","[50-60)",1016,234,619,214,91,55,19,9,9],
+["Other","Emergency","[60-70)",1044,334,647,222,94,54,13,6,8],
+["Other","Emergency","[70-80)",1298,579,881,239,95,59,13,6,5],
+["Other","Emergency","[80-90)",1015,607,702,183,69,38,13,4,6],
+["Other","Emergency","[90-100)",184,133,144,27,5,5,1,2,0],
+["Other","Urgent","[0-10)",1,1,0,1,0,0,0,0,0],
+["Other","Urgent","[10-20)",22,1,14,5,1,2,0,0,0],
+["Other","Urgent","[20-30)",119,9,54,27,17,10,6,4,1],
+["Other","Urgent","[30-40)",172,17,74,39,29,18,10,1,1],
+["Other","Urgent","[40-50)",296,41,150,74,39,25,2,4,2],
+["Other","Urgent","[50-60)",456,106,226,117,50,37,13,8,5],
+["Other","Urgent","[60-70)",475,156,231,118,69,28,18,6,5],
+["Other","Urgent","[70-80)",500,210,275,102,63,40,9,3,8],
+["Other","Urgent","[80-90)",388,227,208,89,48,23,15,5,0],
+["Other","Urgent","[90-100)",55,42,39,8,4,3,1,0,0],
+["Other","Elective","[0-10)",4,0,2,0,0,2,0,0,0],
+["Other","Elective","[10-20)",18,1,13,1,3,0,1,0,0],
+["Other","Elective","[20-30)",177,7,40,63,43,22,5,3,1],
+["Other","Elective","[30-40)",274,13,58,85,71,43,11,3,3],
+["Other","Elective","[40-50)",221,39,101,59,31,23,2,1,4],
+["Other","Elective","[50-60)",354,88,157,94,55,29,13,5,1],
+["Other","Elective","[60-70)",399,115,182,95,68,35,14,2,3],
+["Other","Elective","[70-80)",406,169,218,78,61,28,11,3,7],
+["Other","Elective","[80-90)",266,165,136,57,45,17,6,5,0],
+["Other","Elective","[90-100)",33,23,22,6,2,3,0,0,0],
+["Other","Not recorded","[10-20)",1,0,0,0,1,0,0,0,0],
+["Other","Not recorded","[20-30)",27,7,10,5,3,7,2,0,0],
+["Other","Not recorded","[30-40)",100,12,33,17,18,24,5,2,1],
+["Other","Not recorded","[40-50)",205,45,75,40,31,35,12,7,5],
+["Other","Not recorded","[50-60)",261,74,108,63,32,39,11,1,7],
+["Other","Not recorded","[60-70)",231,90,120,43,42,18,4,3,1],
+["Other","Not recorded","[70-80)",274,137,143,47,52,17,8,3,4],
+["Other","Not recorded","[80-90)",234,161,135,37,42,18,1,0,1],
+["Other","Not recorded","[90-100)",31,23,17,7,6,1,0,0,0]]}},
+"numbers":{"above.n":"8","above.pct":"0.01","age.0.mean":"0.17","age.0.n":"143","age.0.yes":"3.5","age.10.n":"511","age.40.yes":"16.9","age.60.mean":"1.65","age.70.yes":"40.4","age.80.mean":"1.07","age.90.mean":"0.66","age.90.n":"1,744","age.90.yes":"71.9","age.90.yes.n":"1,254","age.count":"10","age.step.80":"17.0","ama.n":"408","at.max.n":"3,600","before.max":"5","below.n":"558","below.pct":"0.83","both.age.count":"11","both.count":"11","both.n":"18,724","both.pct":"27.9","both.unrecorded.n":"3,174","case.1.prob":"0.80","case.1.proc":"0.99","case.1.same.all":"28","case.2.same.all":"947","case.3.same.all":"7","case.3.visits":"5.7","cols":"18","combos":"36","cor.age.home":"0.30","cor.floor":"0.2","cor.inp.home":"0.05","cor.proc.age":"−0.03","cor.proc.home":"−0.04","cramer.v":"0.585","cutoff":"0.5","da.circulatory.70.mean":"2.02","da.circulatory.70.n":"6,006","da.circulatory.70.yes":"34.8","da.digestive.40.yes":"7.7","da.digestive.90.yes":"58.0","da.injury.40.yes":"32.2","da.injury.80.yes":"80.9","da.injury.90.yes":"83.6","da.respiratory.50.yes":"13.8","download.date":"December 19, 2026","dt.circulatory.elective.home":"76.9","dt.circulatory.elective.mean":"3.32","dt.circulatory.elective.n":"4,010","dt.circulatory.emergency.mean":"1.55","dt.circulatory.emergency.n":"10,186","dt.circulatory.emergency.yes":"35.6","dt.circulatory.urgent.mean":"2.42","dt.injury.emergency.mean":"1.36","dt.injury.emergency.n":"2,547","dt.injury.emergency.yes":"60.1","dt.musculoskeletal.elective.n":"2,246","dt.musculoskeletal.elective.yes":"61.1","dt.musculoskeletal.emergency.yes":"46.2","dt.neoplasms.elective.mean":"2.41","dt.respiratory.elective.mean":"0.84","dt.respiratory.emergency.mean":"0.60","dx.circulatory.mean":"2.10","dx.circulatory.median":"1","dx.circulatory.n":"20,227","dx.circulatory.of.all":"30.1","dx.circulatory.uq":"4","dx.circulatory.yes":"31.7","dx.count":"9","dx.diabetes.mean":"0.83","dx.diabetes.yes":"30.8","dx.digestive.yes":"21.5","dx.genitourinary.yes":"35.3","dx.injury.mean":"1.56","dx.injury.n":"4,525","dx.injury.over":"22","dx.injury.yes":"56.2","dx.injury.yes.round":"56","dx.musculoskeletal.mean":"1.67","dx.musculoskeletal.n":"3,863","dx.musculoskeletal.yes":"56.0","dx.neoplasms.mean":"2.18","dx.neoplasms.n":"2,542","dx.respiratory.mean":"0.67","emergency.max":"42","emergency.min":"0","flag.n":"13,880","flag.pct":"20.7","flag.right":"62.1","found":"37.7","gain":"5.0","gap.circulatory":"1.77","gap.respiratory":"0.24","gender.female.mean":"1.30","gender.female.yes":"37.0","gender.male.mean":"1.53","gender.male.yes":"30.7","ggplot2.version":"4.0.3","h.age.70":"23.9","h.age.80":"40.8","h.age.90":"55.3","h.diabetes":"9.4","h.elective":"5.8","h.injury":"23.6","h.inpatient":"2.8","h.musculoskeletal":"29.1","h.r2":"0.147","h.r2.pct":"14.7","h.type.limit":"6","h3.age.80":"0.408","h3.injury":"0.236","h3.inpatient":"0.028","h3.int":"0.131","h4.int":"0.1306","hh.as.home.pct":"21.7","hh.n":"8,288","home.pct":"66.0","hospice.n":"460","inp.none.yes":"33.1","inp.some.n":"8,126","inp.some.yes":"41.0","inpatient.max":"12","inpatient.min":"0","mean":"1.41","median":"1","min.cell":"30","missed":"62.3","missed.n":"14,240","n":"67,169","not.hh.n":"14,569","order.signs":"25","outpatient.max":"42","outpatient.min":"0","outside.pct":"0.84","p.age.60":"0.01","p.age.70":"0.19","p.age.80":"0.46","p.age.90":"0.77","p.circulatory":"1.24","p.diabetes":"0.09","p.elective":"0.94","p.err.max":"6","p.err.min":"−3","p.fit.limit":"3","p.injury":"0.78","p.musculoskeletal":"0.44","p.neoplasms":"1.04","p.pvalue.60":"0.73","p.r2":"0.168","p.r2.pct":"16.8","p.rmse":"1.59","p.rmse.cut":"9","p.visit.limit":"0.05","p3.age.80":"0.457","p3.injury":"0.777","p3.inpatient":"0.029","p3.int":"0.698","p4.int":"0.6979","prob.max":"1.078","prob.min":"−0.166","proc.0.pct":"44.3","proc.1.pct":"20.1","proc.max":"6","proc.min":"0","r.version":"4.6.1","race.missing":"1,886","raw.cols":"50","raw.rows":"101,766","right.n":"47,666","right.pct":"71.0","rule.found":"43.9","rule.n":"16,937","rule.pct":"25.2","rule.right":"59.2","rule.yes.n":"10,027","sd":"1.75","smallest.combo":"240","snf.n":"8,782","stay.max":"14","stay.min":"1","step.1.after":"71,518","step.1.removed":"30,248","step.10.after":"67,179","step.10.removed":"3","step.11.after":"67,169","step.11.removed":"10","step.13.after":"67,169","step.13.removed":"0","step.3.after":"70,434","step.3.removed":"1,084","step.4.after":"67,182","step.4.removed":"3,252","step.5.after":"67,182","step.5.removed":"0","step.7.after":"67,182","step.7.removed":"0","steps":"21","tp.n":"8,617","type.elective.mean":"2.16","type.emergency.mean":"1.06","type.gap":"5.0","type.not-recorded.n":"7,183","type.not-recorded.of.all":"10.7","type.not-recorded.yes":"40.9","under30.n":"1,742","unexplained.floor":"80","unknown.pct":"4.6","yes.n":"22,857","yes.pct":"34.0"},
+"tables":{"procedures_distribution":{"columns":["Procedures","0","1","2","3","4","5","6"],"rows":[["Patients","29,777","13,491","8,595","6,694","2,791","2,221","3,600"],
+["Share","44.3%","20.1%","12.8%","10.0%","4.2%","3.3%","5.4%"]]},"admission_type":{"columns":["Admission type","Patients","Average procedures","Not home (count)","Not home (share)"],"rows":[["Emergency","34,434","1.06","12,043","35.0%"],
+["Urgent","12,464","1.60","3,739","30.0%"],
+["Elective","13,088","2.16","4,134","31.6%"],
+["Not recorded","7,183","1.40","2,941","40.9%"],
+["All patients","67,169","1.41","22,857","34.0%"]]},"slopes_procedures":{"columns":["Predictor","Slope","Std. error","Meaning, other predictors held fixed"],"rows":[["Diagnosis group, compared with Other"],
+["Circulatory","1.2443","0.0188","1.24 more procedures than Other"],
+["Respiratory","−0.0579","0.0224","0.06 fewer procedures than Other"],
+["Digestive","0.6498","0.0250","0.65 more procedures than Other"],
+["Diabetes","0.0895","0.0267","0.09 more procedures than Other"],
+["Injury","0.7766","0.0280","0.78 more procedures than Other"],
+["Musculoskeletal","0.4384","0.0305","0.44 more procedures than Other"],
+["Genitourinary","0.2543","0.0313","0.25 more procedures than Other"],
+["Neoplasms","1.0435","0.0354","1.04 more procedures than Other"],
+["Admission type, compared with Emergency"],
+["Urgent","0.4733","0.0167","0.47 more procedures than Emergency"],
+["Elective","0.9436","0.0173","0.94 more procedures than Emergency"],
+["Not recorded","0.3398","0.0208","0.34 more procedures than Emergency"],
+["Age band, compared with 40–49"],
+["0–9","−0.7957","0.1357","0.80 fewer procedures than 40–49"],
+["10–19","−0.7016","0.0745","0.70 fewer procedures than 40–49"],
+["20–29","−0.3144","0.0526","0.31 fewer procedures than 40–49"],
+["30–39","−0.0976","0.0372","0.10 fewer procedures than 40–49"],
+["50–59","0.0616","0.0247","0.06 more procedures than 40–49"],
+["60–69","−0.0081","0.0238","No clear difference from 40–49"],
+["70–79","−0.1863","0.0234","0.19 fewer procedures than 40–49"],
+["80–89","−0.4573","0.0251","0.46 fewer procedures than 40–49"],
+["90 and over","−0.7701","0.0431","0.77 fewer procedures than 40–49"],
+["Prior-year visits, per additional visit"],
+["Inpatient visits","−0.0295","0.0102","0.03 fewer procedures per visit"],
+["Outpatient visits","−0.0126","0.0057","0.01 fewer procedures per visit"],
+["Emergency visits","−0.0439","0.0120","0.04 fewer procedures per visit"]]},"slopes_not_home":{"columns":["Predictor","Slope","Std. error","Meaning, other predictors held fixed"],"rows":[["Age band, compared with 40–49"],
+["0–9","−0.1647","0.0373","16.5 points lower than 40–49"],
+["10–19","−0.1548","0.0205","15.5 points lower than 40–49"],
+["20–29","−0.0782","0.0144","7.8 points lower than 40–49"],
+["30–39","−0.0535","0.0102","5.3 points lower than 40–49"],
+["50–59","0.0598","0.0068","6.0 points higher than 40–49"],
+["60–69","0.1244","0.0065","12.4 points higher than 40–49"],
+["70–79","0.2392","0.0064","23.9 points higher than 40–49"],
+["80–89","0.4076","0.0069","40.8 points higher than 40–49"],
+["90 and over","0.5529","0.0118","55.3 points higher than 40–49"],
+["Diagnosis group, compared with Circulatory"],
+["Respiratory","−0.0310","0.0056","3.1 points lower than Circulatory"],
+["Digestive","−0.0839","0.0064","8.4 points lower than Circulatory"],
+["Diabetes","0.0938","0.0070","9.4 points higher than Circulatory"],
+["Injury","0.2359","0.0072","23.6 points higher than Circulatory"],
+["Musculoskeletal","0.2908","0.0079","29.1 points higher than Circulatory"],
+["Genitourinary","0.0332","0.0082","3.3 points higher than Circulatory"],
+["Neoplasms","0.0343","0.0093","3.4 points higher than Circulatory"],
+["Other","0.0652","0.0052","6.5 points higher than Circulatory"],
+["Admission type, compared with Emergency"],
+["Urgent","−0.0502","0.0046","5.0 points lower than Emergency"],
+["Elective","−0.0579","0.0048","5.8 points lower than Emergency"],
+["Not recorded","0.0384","0.0057","3.8 points higher than Emergency"],
+["Prior-year visits, per additional visit"],
+["Inpatient visits","0.0284","0.0028","2.8 points higher per visit"],
+["Outpatient visits","0.0121","0.0016","1.2 points higher per visit"],
+["Emergency visits","0.0075","0.0033","0.8 points higher per visit"]]},"classification":{"columns":["","Actually home","Actually not home","Total"],"rows":[["Predicted home","39,049","14,240","53,289"],
+["Predicted not home","5,263","8,617","13,880"],
+["Total","44,312","22,857","67,169"]]},"cases":{"columns":["Case","Procedures","P(not home)","Similar patients"],"rows":[["1. Injury, emergency, aged 80–89, one prior inpatient stay","0.99","0.80","597"],
+["2. Circulatory, elective, aged 60–69, no prior visits","2.88","0.20","1,187"],
+["3. Respiratory, emergency, aged 50–59, two prior inpatient stays and one emergency visit","0.60","0.22","1,099"]]},"codebook":{"columns":["Name","Label","Type","Units","Allowed values","Missing","Source column and change","Notes"],"rows":[["`procedures`","Number of procedures (other than lab tests) performed during the encounter","Whole number","Procedures","0 to 6 in this file","0.00% (0)","`num_procedures`. Renamed (step 20)","Definition: paper, Table 1. Numeric target. Rows pile up at 6; whether the count was capped is UNDOCUMENTED."],
+["`not_home`","Whether the patient was not discharged home","Whole number, 0 or 1","none","0 = discharged to home (code 1); 1 = any other destination","0.00% (0)","`discharge_disposition_id`. Created (step 5)","Yes/no target, defined by this project. Stored as 1 = not discharged home, 0 = discharged home, and used that way in the correlation matrix. Home with home health (code 6) counts as 1."],
+["`age_band`","Age, grouped in 10-year intervals","Ordered category","Years","[0-10), [10-20), ... [90-100)","0.00% (0)","`age`. Renamed and ordered (steps 18, 20)","Definition: paper, Table 1. “[70-80)” means 70 up to but not including 80."],
+["`age_midpoint`","Middle of the age band","Whole number","Years","5, 15, ... 95","0.00% (0)","`age`. Created (step 18)","Approximation defined by this project; exact ages are not in the file."],
+["`gender`","Gender","Category","none","Female, Male","0.00% (0)","`gender`. Rows with Unknown/Invalid dropped (step 10)","Definition: paper, Table 1. Value recorded on the first stay. Stored as words; for the correlation matrix (`scripts/05_explore.R`, table q09e) it is coded 1 = Male, 0 = Female."],
+["`race`","Race","Category","none","African American, Asian, Caucasian, Hispanic, Other","2.81% (1,886)","`race`. `?` changed to missing (step 8); one label respaced (step 21)","Definition: paper, Table 1. Description only, not a model predictor. Value recorded on the first stay."],
+["`admission_type`","Admission type, grouped","Category","none","Emergency, Urgent, Elective, Not recorded","0.00% (0)","`admission_type_id`. Created (steps 13, 14)","Emergency includes Trauma Center. Not recorded covers codes 4 (Newborn), 5, 6 and 8. Meanings: `IDS_mapping.csv`."],
+["`admission_source`","Admission source, grouped","Category","none","Emergency room, Referral, Transfer, Not recorded or other","0.00% (0)","`admission_source_id`. Created (steps 15, 16)","Referral: codes 1 to 3. Transfer: 4, 5, 6, 10, 18, 22, 25, 26. Last group: unknown, birth and court or police codes. Meanings: `IDS_mapping.csv`."],
+["`diagnosis_group`","Primary diagnosis, grouped","Category","none","Circulatory, Respiratory, Digestive, Diabetes, Injury, Musculoskeletal, Genitourinary, Neoplasms, Other","0.00% (0)","`diag_1`. Created (step 12)","Groups: paper, Table 2. ICD-9: Circulatory 390-459, 785; Respiratory 460-519, 786; Digestive 520-579, 787; Diabetes 250.xx; Injury 800-999; Musculoskeletal 710-739; Genitourinary 580-629, 788; Neoplasms 140-239; Other, all else."],
+["`prior_outpatient_visits`","Number of outpatient visits of the patient in the year preceding the encounter","Whole number","Visits","0 to 42 in this file","0.00% (0)","`number_outpatient`. Renamed (step 20)","Definition: paper, Table 1."],
+["`prior_emergency_visits`","Number of emergency visits of the patient in the year preceding the encounter","Whole number","Visits","0 to 42 in this file","0.00% (0)","`number_emergency`. Renamed (step 20)","Definition: paper, Table 1."],
+["`prior_inpatient_visits`","Number of inpatient visits of the patient in the year preceding the encounter","Whole number","Visits","0 to 12 in this file","0.00% (0)","`number_inpatient`. Renamed (step 20)","Definition: paper, Table 1."],
+["`admission_type_code`","Admission type, original code","Text","none","Codes 1 to 8","0.00% (0)","`admission_type_id`. Renamed (step 20)","Definition: paper, Table 1. Meanings: `IDS_mapping.csv`. Kept for checking."],
+["`admission_source_code`","Admission source, original code","Text","none","Codes listed in `IDS_mapping.csv`","0.00% (0)","`admission_source_id`. Renamed (step 20)","Definition: paper, Table 1. Meanings: `IDS_mapping.csv`. Kept for checking."],
+["`discharge_code`","Discharge disposition, original code","Text","none","Codes listed in `IDS_mapping.csv`, except 11, 18, 19, 20, 21, 25, 26","0.00% (0)","`discharge_disposition_id`. Renamed (step 20)","Definition: paper, Table 1. Meanings: `IDS_mapping.csv`. Kept for checking."],
+["`primary_diagnosis_code`","Primary diagnosis, ICD-9 code","Text","none","ICD-9 codes","0.00% (0)","`diag_1`. Renamed (step 20)","Definition: paper, Table 1. Leading zeros are missing in the source, so `8` stands for 008. Diabetes codes have decimals, although the dictionary says three digits."]]},"wrangling_log":{"columns":["Step","What changed","Why","Rows before","Rows after"],"rows":[["1","Kept each patient's lowest encounter number","The problem statement is about first stays; each patient counts once. That lower numbers are earlier is UNDOCUMENTED.","101,766","71,518"],
+["2","No change: kept patients whose encounter numbers may not follow time (25 remain after step 4)","The file has no dates to show which record is wrong. Limitation to report.","71,518","71,518"],
+["3","Dropped first stays that ended in death (codes 11, 19, 20, 21)","Discharge destination does not apply. Done after step 1 so nobody returns through an encounter numbered after their death.","71,518","70,434"],
+["4","Dropped stays with an unknown discharge destination (codes 18, 25, 26)","The yes/no target cannot be worked out.","70,434","67,182"],
+["5","Created `not_home`: 0 if the discharge code is 1, otherwise 1 (22,865 not home, 44,317 home)","Project rule. Home with home health (code 6) counts as not home.","67,182","67,182"],
+["6","No change: 6 patients aged 10 or over with the newborn discharge code 10 stay, counted as not home","The code means a move to another hospital.","67,182","67,182"],
+["7","No change: kept `num_procedures` as recorded (3,600 rows at the maximum, 6)","Whether the count was capped is UNDOCUMENTED. Limitation to report.","67,182","67,182"],
+["8","Changed `?` to missing: 1,889 values in `race` and 10 in `diag_1`","`?` is the file's own missing marker.","67,182","67,182"],
+["9","No change: 1,889 rows with missing race stay, marked missing; race is the value on the first stay","Race is for description only, so it costs the models nothing. To be shown as “Not recorded” in tables.","67,182","67,182"],
+["10","Dropped rows with gender `Unknown/Invalid`; gender is the value on the first stay","Gender is a predictor, and `lm` would silently skip a missing one.","67,182","67,179"],
+["11","Dropped rows with no primary diagnosis","The diagnosis group is a predictor, and any other value would be a guess.","67,179","67,169"],
+["12","Created `diagnosis_group` from `diag_1`: Circulatory 20,227, Respiratory 9,157, Digestive 6,273, Diabetes 5,504, Injury 4,525, Musculoskeletal 3,863, Genitourinary 3,361, Neoplasms 2,542, Other 11,717","Nine groups from Table 2 of the introductory paper. The original code is kept.","67,169","67,169"],
+["13","Created `admission_type`; codes 5, 6 and 8 became “Not recorded” (7,174 values)","Keeps these patients in the models and shows that the type is unknown.","67,169","67,169"],
+["14","In `admission_type`, Newborn became “Not recorded” (9) and Trauma Center joined Emergency (18)","Too few rows to compare. Eight of the 9 newborn codes counted in the plan are for patients aged 10 or over.","67,169","67,169"],
+["15","Created `admission_source`; codes 9, 17 and 20 became “Not recorded or other” (4,867 values)","Same reason as step 13.","67,169","67,169"],
+["16","Grouped `admission_source`: Emergency room 36,046, Referral 21,830, Transfer 4,411, Not recorded or other 4,882","Many codes were too small to compare. Birth codes (11 to 14) and court or police (8) are in the last group.","67,169","67,169"],
+["17","No change: kept high prior-year visit counts as recorded","High counts are possible, and nothing shows they are errors.","67,169","67,169"],
+["18","Made the age band an ordered category and created `age_midpoint` (5, 15, ... 95 years)","Bands serve the description; the midpoint can serve the models. Exact ages are not in the file.","67,169","67,169"],
+["19","Left out 37 of the 50 raw columns","Not used by the analysis, mostly empty (`weight`, `medical_specialty`, `payer_code`), or known only after admission.","67,169","67,169"],
+["20","Renamed 10 columns (old and new names are in the codebook)","Clearer names.","67,169","67,169"],
+["21","Set column types; wrote `AfricanAmerican` as “African American” (11,990 values)","Prevents averaging of codes, and tables read properly.","67,169","67,169"]]}},
+"equations":{"procedures":{"left":"Predicted procedures","terms":["0.6979","+ 1.2443 [Circulatory]","− 0.0579 [Respiratory]","+ 0.6498 [Digestive]","+ 0.0895 [Diabetes]","+ 0.7766 [Injury]","+ 0.4384 [Musculoskeletal]","+ 0.2543 [Genitourinary]","+ 1.0435 [Neoplasms]","+ 0.4733 [Urgent]","+ 0.9436 [Elective]","+ 0.3398 [Not recorded]","− 0.7957 [Age 0–9]","− 0.7016 [Age 10–19]","− 0.3144 [Age 20–29]","− 0.0976 [Age 30–39]","+ 0.0616 [Age 50–59]","− 0.0081 [Age 60–69]","− 0.1863 [Age 70–79]","− 0.4573 [Age 80–89]","− 0.7701 [Age 90 and over]","− 0.0295 prior inpatient visits","− 0.0126 prior outpatient visits","− 0.0439 prior emergency visits"]},"not_home":{"left":"Predicted P(not home)","terms":["0.1306","− 0.1647 [Age 0–9]","− 0.1548 [Age 10–19]","− 0.0782 [Age 20–29]","− 0.0535 [Age 30–39]","+ 0.0598 [Age 50–59]","+ 0.1244 [Age 60–69]","+ 0.2392 [Age 70–79]","+ 0.4076 [Age 80–89]","+ 0.5529 [Age 90 and over]","− 0.0310 [Respiratory]","− 0.0839 [Digestive]","+ 0.0938 [Diabetes]","+ 0.2359 [Injury]","+ 0.2908 [Musculoskeletal]","+ 0.0332 [Genitourinary]","+ 0.0343 [Neoplasms]","+ 0.0652 [Other]","− 0.0502 [Urgent]","− 0.0579 [Elective]","+ 0.0384 [Not recorded]","+ 0.0284 prior inpatient visits","+ 0.0121 prior outpatient visits","+ 0.0075 prior emergency visits"]}}}
+</script>
+<!-- END PAGE DATA -->
+
+<script>
+"use strict";
+(function () {
+  var page = JSON.parse(document.getElementById("page-data").textContent);
+
+  // Every number in the text is a named value from the page data.
+  document.querySelectorAll("[data-v]").forEach(function (spot) {
+    var value = page.numbers[spot.dataset.v];
+    if (value === undefined) { value = "missing: " + spot.dataset.v; spot.className = "missing"; }
+    spot.textContent = value;
+  });
+
+  // Text in `backticks` is a file, column or raw value name.
+  function put(cell, text) {
+    text.split("`").forEach(function (part, i) {
+      if (!part) return;
+      if (i % 2) { var code = document.createElement("code"); code.textContent = part; cell.append(code); }
+      else cell.append(part);
+    });
+    return cell;
+  }
+  function isNumber(text) { return /^[−+]?[\d.,]+%?$/.test(text); }
+
+  document.querySelectorAll("[data-table]").forEach(function (box) {
+    var data = page.tables[box.dataset.table];
+    var body = data.rows.filter(function (r) { return r.length > 1; });
+    var right = data.columns.map(function (_, i) { return i > 0 && body.every(function (r) { return isNumber(r[i]); }); });
+    var table = document.createElement("table");
+    var head = table.createTHead().insertRow();
+    data.columns.forEach(function (name, i) {
+      var th = put(document.createElement("th"), name);
+      th.scope = "col"; if (right[i]) th.className = "num"; head.append(th);
+    });
+    var tbody = table.createTBody();
+    data.rows.forEach(function (r) {
+      var tr = tbody.insertRow();
+      if (r.length === 1) {                       // heading for the rows below it
+        var g = put(document.createElement("th"), r[0]);
+        g.colSpan = data.columns.length; g.scope = "rowgroup"; tr.className = "group"; tr.append(g); return;
+      }
+      if (/^(Total|All patients)$/.test(r[0])) tr.className = "total";
+      r.forEach(function (text, i) {
+        var cell = put(document.createElement(i ? "td" : "th"), text);
+        if (!i) cell.scope = "row";
+        if (right[i]) cell.className = "num";
+        tr.append(cell);
+      });
+    });
+    box.append(table);
+  });
+
+  document.querySelectorAll("[data-equation]").forEach(function (box) {
+    var eq = page.equations[box.dataset.equation];
+    [eq.left + " ="].concat(eq.terms).forEach(function (term, i) {
+      var span = document.createElement("span");
+      span.textContent = term; if (!i) span.className = "left";
+      box.append(span, " ");
+    });
+  });
+
+  // A link to a table inside a closed appendix opens it.
+  function openTarget() {
+    var target = document.getElementById(location.hash.slice(1));
+    var closed = target && target.closest("details:not([open])");
+    if (closed) { closed.open = true; target.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+
+  // On a phone the contents list starts closed.
+  if (window.matchMedia("(max-width: 63.99rem)").matches) document.querySelector("nav.toc details").open = false;
+})();
+</script>
+</body>
+</html>

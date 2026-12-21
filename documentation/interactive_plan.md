@@ -1,6 +1,8 @@
 # Interactive report plan (docs/index.html)
 
-Plan only: nothing here is built yet. Written 2026-12-20.
+Written 2026-12-20. Status: `docs/index.html` has the text, the tables and an empty, labeled placeholder for every view; no figure is drawn yet.
+
+Figure numbers here are the exploration plan's. Both reports number figures in order of appearance: plan Figure 4 = report Figure 1, 5 = 2, 11 = 3, 8 = 4, 10 = 5, 12 = 6, 9 = 7. Report Figures 8, 9 and 10 (the model figures) have placeholders in the page but no row in this plan and no data in the page yet.
 
 The page rebuilds each report figure in its own CSS and JavaScript (no image files, no libraries from the web), with the project's colors from `output/figure_style.css`. Every view reads summary tables only. No view uses `patient_id` or `encounter_id`, and no table listed here contains them.
 

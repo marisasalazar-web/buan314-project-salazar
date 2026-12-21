@@ -1,7 +1,15 @@
 # 13_interactive_data.R
 # Builds, from the processed data, the data the interactive report needs and saves
-# it as one file: docs/page_data.json. The views are those listed in
-# documentation/interactive_plan.md: Figures 4, 5, 8, 9, 10, 11 and 12, and the explorer.
+# it in two places:
+#   docs/index.html       the marked block between BEGIN PAGE DATA and END PAGE DATA
+#   docs/page_data.json   the same data as a separate file (the page does not read it)
+# The views are those listed in documentation/interactive_plan.md: Figures 4, 5, 8, 9,
+# 10, 11 and 12, and the explorer.
+#
+# The block also carries what the page's text needs: every number named in the page,
+# and the result tables and equations. They are read from the files script 12 writes for
+# the LaTeX report, so both reports show the same figures. The script stops if the page
+# names a number or table that does not exist. Nothing else in index.html is touched.
 #
 # Only group totals are saved: no row of the file is a patient, and no identifier or
 # code column is read into it. Totals are whole numbers (patients, procedures, patients
@@ -16,6 +24,8 @@
 
 d <- readRDS(file.path("data", "processed", "diabetes_first_stays.rds"))
 out_file <- file.path("docs", "page_data.json")
+page_file <- file.path("docs", "index.html")
+static_dir <- file.path("report", "static")
 log_file <- file.path("documentation", "wrangling_log.md")
 not_drawn_below   <- 30    # groups smaller than this are left out of the age charts
 small_group_below <- 100   # drawn, but marked as small
@@ -85,7 +95,81 @@ stopifnot(sum(fig10$patients) == nrow(d), sum(fig11$patients) == nrow(d), sum(fi
           sum(explorer$not_home) == all_row$not_home, all(rowSums(count_cols) == explorer$patients),
           sum(count_cols %*% k_values) == all_row$procedures)
 
-# ---- Write the file -------------------------------------------------------------------------
+# ---- Numbers, tables and equations named in the page -----------------------------------------
+begin <- "<!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->"
+end   <- "<!-- END PAGE DATA -->"
+html <- readLines(page_file, encoding = "UTF-8", warn = FALSE)
+b <- which(html == begin); e <- which(html == end)
+if (length(b) != 1 || length(e) != 1 || b > e) stop("The page-data markers in docs/index.html are missing or damaged.")
+top <- html[seq_len(b)]; bottom <- html[seq(e, length(html))]
+named <- function(attribute) {
+  m <- regmatches(top, gregexpr(paste0(attribute, '="[^"]*"'), top))
+  unique(sub('.*="(.*)"', "\\1", unlist(m)))
+}
+minus <- "\u2212"; dash <- "\u2013"
+plain <- function(x) {          # LaTeX in the generated files to plain text
+  x <- gsub("\\\\emph\\{([^}]*)\\}|\\\\text\\{([^}]*)\\}", "\\1\\2", x)
+  x <- gsub("\\\\quad ?|\\\\,", " ", x)
+  x <- gsub("$-", minus, x, fixed = TRUE); x <- gsub("$", "", x, fixed = TRUE)
+  x <- gsub("--", dash, x, fixed = TRUE); x <- gsub("\\%", "%", x, fixed = TRUE)
+  x <- trimws(gsub(" +", " ", x))
+  if (any(grepl("[\\\\{}$]", x))) stop("Formatting left in: ", x[grepl("[\\\\{}$]", x)][1])
+  x
+}
+
+tex <- grep("^\\\\defval", readLines(file.path(static_dir, "numbers.tex"), encoding = "UTF-8"), value = TRUE)
+numbers <- setNames(plain(sub("^\\\\defval\\{[^}]*\\}\\{([^}]*)\\}.*", "\\1", tex)),
+                    sub("^\\\\defval\\{([^}]*)\\}.*", "\\1", tex))
+numbers <- sub("^-", minus, numbers)
+wanted <- sort(named("data-v"))
+if (length(setdiff(wanted, names(numbers)))) stop("The page names numbers that do not exist: ", paste(setdiff(wanted, names(numbers)), collapse = ", "))
+numbers <- as.list(numbers[wanted])
+
+read_table <- function(name) {  # a generated tabular: column names, then rows (one cell = a group heading)
+  x <- paste(readLines(file.path(static_dir, "tables", paste0(name, ".tex")), encoding = "UTF-8")[-1], collapse = " ")
+  x <- sub("^.*?\\\\toprule", "", x, perl = TRUE); x <- sub("\\\\\\\\\\\\bottomrule.*$", "", x)
+  x <- gsub("\\\\midrule|\\\\multicolumn\\{[0-9]+\\}\\{@\\{\\}l\\}", "", x)
+  rows <- lapply(strsplit(x, "\\\\", fixed = TRUE)[[1]], function(r) {
+    r <- trimws(r); if (grepl("^\\{", r)) r <- sub("^\\{(.*)\\}$", "\\1", r)
+    plain(strsplit(r, " *& *")[[1]])
+  })
+  k <- length(rows[[1]])
+  stopifnot(all(lengths(rows) %in% c(1, k)))
+  list(columns = as.list(rows[[1]]), rows = lapply(rows[-1], as.list))
+}
+read_md <- function(file, first) {   # a table in a documentation file, as rows of cells
+  x <- readLines(file.path("documentation", file), encoding = "UTF-8", warn = FALSE)
+  i <- grep(paste0("^\\| ", first, " \\|"), x)[1] + 2
+  last <- i; while (last < length(x) && grepl("^\\|", x[last + 1])) last <- last + 1
+  strsplit(gsub("^\\| | \\|$", "", x[i:last]), " | ", fixed = TRUE)
+}
+quotes <- function(x) gsub('"([^"]*)"', "\u201c\\1\u201d", x)
+# Codebook: without the two identifier columns, whose names must not be in the page.
+cb <- Filter(function(r) !r[1] %in% c("`encounter_id`", "`patient_id`"), read_md("codebook.md", "Name"))
+stopifnot(length(cb) == as.integer(numbers$cols) - 2, all(lengths(cb) == 9))
+cb <- lapply(cb, function(r) as.list(quotes(c(r[1:6], if (r[8] == "None") paste0(r[7], ", unchanged") else paste0(r[7], ". ", r[8]), r[9]))))
+# Wrangling log: the cleaning steps; the identifier's name is replaced by what it is.
+wl <- read_md("wrangling_log.md", "Step")
+stopifnot(length(wl) == as.integer(numbers$steps), all(lengths(wl) == 6))
+wl <- lapply(wl, function(r) as.list(quotes(gsub("`encounter_id`", "encounter number", r[1:5], fixed = TRUE))))
+results <- c("procedures_distribution", "admission_type", "slopes_procedures", "slopes_not_home", "classification", "cases")
+tables <- c(setNames(lapply(results, read_table), results), list(
+  codebook = list(columns = as.list(c("Name", "Label", "Type", "Units", "Allowed values", "Missing", "Source column and change", "Notes")), rows = cb),
+  wrangling_log = list(columns = as.list(c("Step", "What changed", "Why", "Rows before", "Rows after")), rows = wl)))
+if (!setequal(named("data-table"), names(tables))) stop("The tables named in the page are not the tables built here.")
+
+read_equation <- function(name, left) {
+  x <- readLines(file.path(static_dir, "tables", paste0("equation_", name, ".tex")), encoding = "UTF-8")
+  x <- paste(sub("^.*=\\{\\}&|^&", "", sub("\\\\\\\\$", "", grep("&", x, value = TRUE))), collapse = "")
+  x <- plain(gsub("--", dash, x, fixed = TRUE))
+  terms <- strsplit(gsub("([+-])([0-9])", "|\\1 \\2", x), "|", fixed = TRUE)[[1]]
+  list(left = left, terms = as.list(trimws(sub("^-", minus, terms))))
+}
+equations <- list(procedures = read_equation("procedures", "Predicted procedures"),
+                  not_home = read_equation("not_home", "Predicted P(not home)"))
+stopifnot(setequal(named("data-equation"), names(equations)))
+
+# ---- Write the data -------------------------------------------------------------------------
 view <- function(x) list(columns = names(x), rows = unname(lapply(seq_len(nrow(x)), function(i) unname(as.list(x[i, ])))))
 page <- list(
   source = "Diabetes 130-US Hospitals for Years 1999-2008, UCI Machine Learning Repository (Clore et al., 2014). First stay of each patient.",
@@ -98,22 +182,25 @@ page <- list(
   views = list(
     figure_4 = view(fig4), figure_5 = view(fig5), figure_8 = view(fig8),
     figure_9 = list(columns = m_labels, rows = lapply(seq_along(m_labels), function(i) as.list(fig9[i, ]))),
-    figure_10 = view(fig10), figure_11 = view(fig11), figure_12 = view(fig12), explorer = view(explorer)))
+    figure_10 = view(fig10), figure_11 = view(fig11), figure_12 = view(fig12), explorer = view(explorer)),
+  numbers = numbers, tables = tables, equations = equations)
 json <- as.character(jsonlite::toJSON(page, auto_unbox = TRUE, digits = NA, na = "null"))
-if (grepl("encounter_id|patient_id|_code\"", json)) stop("An identifier or code column reached the page data.")
+if (grepl("_code\"", json)) stop("A code column reached the page data.")
+if (any(grepl("encounter_id|patient_id|patient_nbr", c(json, top, bottom)))) stop("An identifier's name is in the page.")
+json <- gsub("</", "<\\/", json, fixed = TRUE)                # nothing in the data can end the block early
 json <- gsub('],[', '],\n[', json, fixed = TRUE)            # one record per line, easier to read
-json <- gsub('("figure_|"explorer")', "\n\\1", json)
-con <- file(out_file, open = "wb"); writeLines(enc2utf8(json), con, sep = "\n", useBytes = TRUE); close(con)
+json <- gsub('("figure_|"explorer"|"numbers":|"tables":|"equations":)', "\n\\1", json)
+save_text <- function(x, f) { con <- file(f, open = "wb"); writeLines(enc2utf8(x), con, sep = "\n", useBytes = TRUE); close(con) }
+save_text(json, out_file)
+save_text(c(top, '<script id="page-data" type="application/json">', json, "</script>", bottom), page_file)
 
 # ---- Record the summarizing and rounding in the wrangling log --------------------------------
 int <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 drawn <- fig10$patients >= not_drawn_below
 one <- sum(explorer$patients == 1); under <- explorer$patients < not_drawn_below
 entry <- function(...) paste0("| ", paste(c(...), collapse = " | "), " |")
-begin <- "<!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->"
-end   <- "<!-- END PAGE DATA -->"
 block <- c(begin, "## Data for the interactive report", "",
-  sprintf("Written to `docs/page_data.json` by scripts/13_interactive_data.R from the %s processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all %s patients. No identifier or code column is included.", int(nrow(d)), int(nrow(d))), "",
+  sprintf("Written into the marked block of `docs/index.html`, and to `docs/page_data.json`, by scripts/13_interactive_data.R from the %s processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all %s patients. No identifier or code column is included. The numbers, result tables and equations in the page's text are copied from the files script 12 writes for the LaTeX report, with the same rounding.", int(nrow(d)), int(nrow(d))), "",
   "| View | How it was summarized | Rounding | Rows used | Records saved |", "|---|---|---|---:|---:|",
   entry("Figure 4", "Patients and total procedures per `diagnosis_group`, ranked by average, plus all patients", "None: whole-number totals", int(nrow(d)), nrow(fig4)),
   entry("Figure 5", "Patients and patients not home per `diagnosis_group`, ranked by share, plus all patients", "None: whole-number totals", int(nrow(d)), nrow(fig5)),
@@ -131,8 +218,9 @@ if (length(b) == 1 && length(e) == 1 && b < e) {
 } else if (length(b) == 0 && length(e) == 0) {
   log <- c(log, "", block)
 } else stop("The page-data markers in the wrangling log are damaged.")
-con <- file(log_file, open = "wb"); writeLines(enc2utf8(log), con, sep = "\n", useBytes = TRUE); close(con)
+save_text(log, log_file)
 
 records <- vapply(page$views, function(v) length(v$rows), 1L)
 cat(sprintf("%-10s %4d records\n", names(records), records), sep = "")
-cat(sprintf("%s: %s bytes\n", out_file, int(file.size(out_file))))
+cat(sprintf("%d numbers, %d tables, %d equations for the text\n", length(numbers), length(tables), length(equations)))
+cat(sprintf("%s: %s bytes\n", c(out_file, page_file), int(file.size(c(out_file, page_file)))), sep = "")

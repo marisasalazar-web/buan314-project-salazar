@@ -33,7 +33,7 @@ Step numbers match [cleaning_plan.md](cleaning_plan.md). The plan counted steps 
 <!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->
 ## Data for the interactive report
 
-Written to `docs/page_data.json` by scripts/13_interactive_data.R from the 67,169 processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all 67,169 patients. No identifier or code column is included.
+Written into the marked block of `docs/index.html`, and to `docs/page_data.json`, by scripts/13_interactive_data.R from the 67,169 processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all 67,169 patients. No identifier or code column is included. The numbers, result tables and equations in the page's text are copied from the files script 12 writes for the LaTeX report, with the same rounding.
 
 | View | How it was summarized | Rounding | Rows used | Records saved |
 |---|---|---|---:|---:|
