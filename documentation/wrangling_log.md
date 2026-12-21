@@ -40,10 +40,12 @@ Written into the marked block of `docs/index.html` by scripts/13_interactive_dat
 | Figure 4 | Patients and total procedures per `diagnosis_group`, ranked by average, plus all patients | None: whole-number totals | 67,169 | 10 |
 | Figure 5 | Patients and patients not home per `diagnosis_group`, ranked by share, plus all patients | None: whole-number totals | 67,169 | 10 |
 | Figure 8 | Patients and patients not home per `age_band`, plus all patients | None: whole-number totals | 67,169 | 11 |
-| Figure 9 | Correlations between 7 variables; `gender` coded 1 = Male, 0 = Female for this view only | Correlations rounded to 3 decimals | 67,169 | 7 |
+| Figure 9 | Correlations between 7 variables; `gender` coded 1 = Male, 0 = Female for this view only | Correlations rounded to 6 decimals | 67,169 | 7 |
 | Figure 10 | Patients and patients not home per `diagnosis_group` and `age_band`; 4 empty combinations kept with 0 patients. The page does not draw the 14 combinations with 1 to 29 patients (141 patients) | None: whole-number totals | 67,169 | 90 |
 | Figure 11 | Patients, total and median procedures per `diagnosis_group` and `admission_type` | None: totals are whole numbers and medians are exact | 67,169 | 36 |
 | Figure 12 | Patients, total procedures and patients not home per `diagnosis_group` and `admission_type`; above-both mark set from unrounded figures | None: whole-number totals | 67,169 | 36 |
+| Report Figures 8 and 9 (procedures model) | Patients per number of procedures and predicted value; the planned regression refitted and matched to its saved estimates. Steps with no patients are left out | Predictions grouped into steps of 0.02 | 67,169 | 1009 |
+| Report Figure 10 (not-home model) | Patients who went home and who did not, per predicted probability; the planned regression refitted and matched to its saved estimates | Predictions grouped into steps of 0.02, the bars of the static figure | 67,169 | 63 |
 | Explorer | Patients, patients not home and patients with 0 to 6 procedures per `diagnosis_group`, `admission_type` and `age_band`; 36 of 360 combinations have no patients and are left out. 95 combinations have fewer than 30 patients (894 patients), 15 of them only 1 | None: whole-number counts | 67,169 | 324 |
 
 The page works out averages, shares and differences from these totals and rounds them only when it shows them.

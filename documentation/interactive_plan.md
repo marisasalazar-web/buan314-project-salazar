@@ -1,8 +1,8 @@
 # Interactive report plan (docs/index.html)
 
-Written 2026-12-20. Status: `docs/index.html` has the text, the tables and an empty, labeled placeholder for every view; no figure is drawn yet.
+Written 2026-12-20. Status: every view below is drawn in `docs/index.html`.
 
-Figure numbers here are the exploration plan's. Both reports number figures in order of appearance: plan Figure 4 = report Figure 1, 5 = 2, 11 = 3, 8 = 4, 10 = 5, 12 = 6, 9 = 7. Report Figures 8, 9 and 10 (the model figures) have placeholders in the page but no row in this plan and no data in the page yet.
+Figure numbers here are the exploration plan's. Both reports number figures in order of appearance: plan Figure 4 = report Figure 1, 5 = 2, 11 = 3, 8 = 4, 10 = 5, 12 = 6, 9 = 7. Report Figures 8, 9 and 10 (the model figures) were added after this plan and are static: they answer no numbered sub-question, and their data are patients counted by predicted value in steps of 0.02 (1,009 and 63 records). On a phone and with a keyboard, the hover views also work by tap and arrow keys.
 
 The page rebuilds each report figure in its own CSS and JavaScript (no image files, no libraries from the web), with the project's colors from `output/figure_style.css`. Every view reads summary tables only. No view uses `patient_id` or `encounter_id`, and no table listed here contains them.
 

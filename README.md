@@ -5,7 +5,7 @@
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | *[ADD LINK to the compiled PDF]* LaTeX source: `report/static/main.tex` |
-| Interactive report | *[ADD LINK: not yet published. `docs/index.html` has the text and tables; its figures are still placeholders. Once GitHub Pages is on, it will be at https://marisasalazar-web.github.io/buan314-project-salazar/]* |
+| Interactive report | *[ADD LINK: not yet published. `docs/index.html` is complete with its figures and explorer. Once GitHub Pages is on, it will be at https://marisasalazar-web.github.io/buan314-project-salazar/]* |
 | Recording | *[ADD LINK]* |
 | Proposal | [documentation/proposal.md](documentation/proposal.md) |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
@@ -91,7 +91,7 @@ Times are from one run of `run_all.R` on 2026-12-20.
 | `10_classification_not_home.R` | Linear probability model of not going home, all rows; checks the target's coding; cutoff 0.5 | `data/processed/diabetes_first_stays.rds` | `output/tables/c01_not_home_estimates.csv`, `c02_not_home_fit.csv`, `c03_not_home_confusion.csv`, `c04_not_home_equation.txt`; `output/figures/c01` | 2.5 s |
 | `11_case_predictions.R` | Refits both models, checks them against the saved estimates, and predicts three example cases | `data/processed/diabetes_first_stays.rds`, `output/tables/r01_…`, `c01_…` | `output/tables/p01_case_predictions.csv` | 1.2 s |
 | `12_report_inputs.R` | Writes every number, equation and results table the LaTeX report uses, the codebook and wrangling-log appendix tables, and the figure copies; refits both models only to settle rounding; stops if a statement in the report does not match the results | `output/tables`, `output/figures`, `data/processed/diabetes_first_stays.rds`, `documentation` (codebook, wrangling log, provenance, proposal), `renv.lock`, `report/static/sections`, `references.bib` | `report/static/numbers.tex`, `report/static/tables`, `report/static/figures` | 1.5 s |
-| `13_interactive_data.R` | Builds the group totals each view of the interactive report needs and writes them, with the numbers and tables its text uses, into the marked block of the page; records how in the wrangling log | `data/processed/diabetes_first_stays.rds`, `documentation/codebook.md`, `report/static/numbers.tex`, `report/static/tables` | the data block of `docs/index.html`; page-data block of `documentation/wrangling_log.md` | 1.4 s |
+| `13_interactive_data.R` | Builds the group totals each view of the interactive report needs (refitting both planned models to count predictions) and writes them, with the numbers and tables its text uses, into the marked block of the page; records how in the wrangling log | `data/processed/diabetes_first_stays.rds`, `documentation/codebook.md`, `report/static/numbers.tex`, `report/static/tables`, saved model estimates in `output/tables` | the data block of `docs/index.html`; page-data block of `documentation/wrangling_log.md` | 1.4 s |
 | `figure_style.R` | Shared figure colors, theme and save function; loaded by scripts 05, 06, 07, 09 and 10, not run on its own | none | `output/figure_style.css` | — |
 
 ## AI-use statement

@@ -2,7 +2,7 @@
 # Builds, from the processed data, the data the interactive report needs and saves
 # it inside docs/index.html, in the marked block between BEGIN PAGE DATA and END PAGE DATA.
 # The views are those listed in documentation/interactive_plan.md: Figures 4, 5, 8, 9,
-# 10, 11 and 12, and the explorer.
+# 10, 11 and 12, the three model figures, and the explorer.
 #
 # The block also carries what the page's text needs: every number named in the page,
 # and the result tables and equations. They are read from the files script 12 writes for
@@ -26,7 +26,7 @@ static_dir <- file.path("report", "static")
 log_file <- file.path("documentation", "wrangling_log.md")
 not_drawn_below   <- 30    # groups smaller than this are left out of the age charts
 small_group_below <- 100   # drawn, but marked as small
-cor_digits <- 3            # same as output/tables/q09e
+cor_digits <- 6            # the page shows 2; fewer here would round some values twice
 
 # ---- Only the columns the views need ------------------------------------------
 needed <- c("diagnosis_group", "admission_type", "age_band", "age_midpoint", "gender", "procedures", "not_home",
@@ -84,6 +84,36 @@ for (k in k_values) explorer[[paste0("patients_with_", k)]] <- as.integer(counts
 possible <- nrow(explorer)
 explorer <- explorer[explorer$patients > 0, c("diagnosis_group", "admission_type", "age_band", "patients", "not_home",
                                               paste0("patients_with_", k_values))]
+
+# Model figures: patients counted by predicted value in steps of 0.02. The two planned
+# regressions (scripts 09 and 10) are refitted to get the predictions; the script stops
+# if the refit does not match the saved estimates. A step holds values above its lower
+# end, up to and including its upper end, as in the static report's histogram.
+bin_width <- 0.02
+planned <- function(target, reference, saved) {
+  m <- d
+  for (v in names(reference)) m[[v]] <- relevel(factor(as.character(m[[v]]), levels = levels(d[[v]])), ref = reference[[v]])
+  fit <- lm(reformulate(c("diagnosis_group", "admission_type", "age_band", "prior_inpatient_visits",
+                          "prior_outpatient_visits", "prior_emergency_visits"), target), data = m)
+  e <- read.csv(file.path("output", "tables", saved)); b <- coef(fit)
+  stopifnot(nobs(fit) == nrow(d), setequal(e$term, names(b)), all(abs(round(b[e$term], 4) - e$estimate) < 1e-9))
+  unname(fitted(fit))
+}
+step_of <- function(x) as.integer(ceiling(x / bin_width - 1e-7)) - 1L      # 0 = the step from 0 to 0.02
+p_proc <- planned("procedures", c(diagnosis_group = "Other", admission_type = "Emergency", age_band = "[40-50)"), "r01_procedures_estimates.csv")
+p_home <- planned("not_home", c(diagnosis_group = "Circulatory", admission_type = "Emergency", age_band = "[40-50)"), "c01_not_home_estimates.csv")
+model_proc <- as.data.frame(table(step = step_of(p_proc), procedures = d$procedures), responseName = "patients", stringsAsFactors = FALSE)
+model_proc <- model_proc[model_proc$patients > 0, ]
+model_proc[] <- lapply(model_proc, as.integer)
+model_proc <- model_proc[order(model_proc$procedures, model_proc$step), ]
+steps <- seq(min(step_of(p_home)), max(step_of(p_home)))
+model_home <- data.frame(step = steps,
+                         home = as.integer(table(factor(step_of(p_home[d$not_home == 0]), levels = steps))),
+                         not_home = as.integer(table(factor(step_of(p_home[d$not_home == 1]), levels = steps))))
+confusion <- read.csv(file.path("output", "tables", "c03_not_home_confusion.csv"))
+stopifnot(sum(model_proc$patients) == nrow(d), sum(model_proc$patients * model_proc$procedures) == all_row$procedures,
+          sum(model_home$home, model_home$not_home) == nrow(d),
+          sum(model_home$home[steps >= 25]) == confusion[2, 2], sum(model_home$not_home[steps >= 25]) == confusion[2, 3])
 
 # ---- Stop if a view does not add up to the whole data ----------------------------------
 count_cols <- as.matrix(explorer[paste0("patients_with_", k_values)])
@@ -175,18 +205,19 @@ page <- list(
                   above_both = "Above the all-patient figure on both outcomes")),
   levels = lapply(d[c("diagnosis_group", "admission_type", "age_band")], levels),
   all_patients = all_row,
-  limits = list(not_drawn_below = not_drawn_below, small_group_below = small_group_below),
+  limits = list(not_drawn_below = not_drawn_below, small_group_below = small_group_below, bin_width = bin_width, cutoff = 0.5),
   views = list(
     figure_4 = view(fig4), figure_5 = view(fig5), figure_8 = view(fig8),
     figure_9 = list(columns = m_labels, rows = lapply(seq_along(m_labels), function(i) as.list(fig9[i, ]))),
-    figure_10 = view(fig10), figure_11 = view(fig11), figure_12 = view(fig12), explorer = view(explorer)),
+    figure_10 = view(fig10), figure_11 = view(fig11), figure_12 = view(fig12),
+    model_procedures = view(model_proc), model_not_home = view(model_home), explorer = view(explorer)),
   numbers = numbers, tables = tables, equations = equations)
 json <- as.character(jsonlite::toJSON(page, auto_unbox = TRUE, digits = NA, na = "null"))
 if (grepl("_code\"", json)) stop("A code column reached the page data.")
 if (any(grepl("encounter_id|patient_id|patient_nbr", c(json, top, bottom)))) stop("An identifier's name is in the page.")
 json <- gsub("</", "<\\/", json, fixed = TRUE)                # nothing in the data can end the block early
 json <- gsub('],[', '],\n[', json, fixed = TRUE)            # one record per line, easier to read
-json <- gsub('("figure_|"explorer"|"numbers":|"tables":|"equations":)', "\n\\1", json)
+json <- gsub('("figure_|"model_|"explorer"|"numbers":|"tables":|"equations":)', "\n\\1", json)
 save_text <- function(x, f) { con <- file(f, open = "wb"); writeLines(enc2utf8(x), con, sep = "\n", useBytes = TRUE); close(con) }
 save_text(c(top, '<script id="page-data" type="application/json">', json, "</script>", bottom), page_file)
 
@@ -205,6 +236,8 @@ block <- c(begin, "## Data for the interactive report", "",
   entry("Figure 10", sprintf("Patients and patients not home per `diagnosis_group` and `age_band`; %d empty combinations kept with 0 patients. The page does not draw the %d combinations with 1 to %d patients (%d patients)", sum(fig10$patients == 0), sum(!drawn & fig10$patients > 0), not_drawn_below - 1, sum(fig10$patients[!drawn])), "None: whole-number totals", int(nrow(d)), nrow(fig10)),
   entry("Figure 11", "Patients, total and median procedures per `diagnosis_group` and `admission_type`", "None: totals are whole numbers and medians are exact", int(nrow(d)), nrow(fig11)),
   entry("Figure 12", "Patients, total procedures and patients not home per `diagnosis_group` and `admission_type`; above-both mark set from unrounded figures", "None: whole-number totals", int(nrow(d)), nrow(fig12)),
+  entry("Report Figures 8 and 9 (procedures model)", "Patients per number of procedures and predicted value; the planned regression refitted and matched to its saved estimates. Steps with no patients are left out", sprintf("Predictions grouped into steps of %.2f", bin_width), int(nrow(d)), nrow(model_proc)),
+  entry("Report Figure 10 (not-home model)", "Patients who went home and who did not, per predicted probability; the planned regression refitted and matched to its saved estimates", sprintf("Predictions grouped into steps of %.2f, the bars of the static figure", bin_width), int(nrow(d)), nrow(model_home)),
   entry("Explorer", sprintf("Patients, patients not home and patients with 0 to %d procedures per `diagnosis_group`, `admission_type` and `age_band`; %d of %d combinations have no patients and are left out. %d combinations have fewer than %d patients (%d patients), %d of them only 1", max(k_values), possible - nrow(explorer), possible, sum(under), not_drawn_below, sum(explorer$patients[under]), one), "None: whole-number counts", int(nrow(d)), nrow(explorer)),
   "", "The page works out averages, shares and differences from these totals and rounds them only when it shows them.", end)
 log <- readLines(log_file, encoding = "UTF-8", warn = FALSE)
@@ -217,6 +250,6 @@ if (length(b) == 1 && length(e) == 1 && b < e) {
 save_text(log, log_file)
 
 records <- vapply(page$views, function(v) length(v$rows), 1L)
-cat(sprintf("%-10s %4d records\n", names(records), records), sep = "")
+cat(sprintf("%-17s %4d records\n", names(records), records), sep = "")
 cat(sprintf("%d numbers, %d tables, %d equations for the text\n", length(numbers), length(tables), length(equations)))
 cat(sprintf("%s: %s bytes\n", page_file, int(file.size(page_file))))

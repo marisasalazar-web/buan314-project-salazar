@@ -121,10 +121,38 @@ details.appendix > summary { color: var(--heading); cursor: pointer; padding: .6
 .equation span { white-space: nowrap; }
 .equation .left { font-weight: bold; }
 
-/* Figures: placeholders until each one is drawn */
-figure { margin: 1.75rem 0; }
-.placeholder { display: grid; place-content: center; text-align: center; min-height: 16rem; padding: 1rem; margin-bottom: .6rem; border: 2px dashed var(--accent); border-radius: 12px; background: var(--panel); color: var(--fig-ink-muted); }
-.placeholder strong { color: var(--fig-ink); }
+/* Figures: white panels, so the project colors read as they do in the static report */
+figure, .explorer { margin: 1.75rem 0; padding: 1rem; background: var(--fig-background); border: 1px solid var(--line); border-radius: 12px; }
+.fig-title { font-size: 17px; font-weight: bold; line-height: 1.35; margin: 0 0 .6rem; }
+.fig-note { font-size: 13px; line-height: 1.45; color: var(--fig-ink-muted); margin: .5rem 0 0; }
+.hint { font-size: 14px; color: var(--link); margin: 0 0 .6rem; }
+figcaption { margin-top: .75rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.plot { position: relative; }
+.plot svg { display: block; }
+.plot > svg:focus { outline: none; }
+.plot > svg:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.tip { position: absolute; z-index: 1; width: max-content; max-width: 240px; padding: .5rem .7rem; background: var(--fig-background); border: 1px solid var(--heading); border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); font-size: 13px; line-height: 1.4; pointer-events: none; }
+.tip dl { display: grid; grid-template-columns: auto auto; gap: 0 .75rem; margin: .2rem 0 0; }
+.tip dt { color: var(--fig-ink-muted); }
+.tip dd { margin: 0; text-align: right; }
+.tip p { margin: .2rem 0 0; font-style: italic; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .9rem; font-size: 13px; margin: .35rem 0; }
+.legend-title { font-weight: bold; }
+.key { display: inline-flex; align-items: center; gap: .3rem; }
+.numbered { font-size: 13px; margin: .5rem 0 .75rem; }
+.numbered ol { columns: 15rem; margin: .25rem 0 0; }
+.numbered li { margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 1rem; }
+.controls label { font-weight: bold; font-size: 14px; color: var(--heading); }
+.controls select { display: block; margin-top: .25rem; min-height: 44px; min-width: 13rem; padding: 0 .6rem; font: inherit; font-size: 16px; font-weight: normal; color: var(--fig-ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 8px; }
+.controls select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .6rem; margin-bottom: 1.25rem; }
+.tile { background: var(--panel); border-radius: 8px; padding: .6rem .8rem; }
+.tile span { display: block; font-size: 13px; line-height: 1.35; }
+.tile strong { display: block; font-size: 1.5rem; line-height: 1.3; color: var(--heading); }
+.explorer .scroll { margin: 1rem 0 0; }
+#explorer-rows th { white-space: nowrap; }
+tr.few > * { color: var(--fig-ink-muted); font-style: italic; }
 
 @media (min-width: 64rem) {
   .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
@@ -133,6 +161,9 @@ figure { margin: 1.75rem 0; }
 }
 @media (max-width: 40rem) {
   header.title { padding: 1.5rem 1.25rem 1rem; }
+  figure, .explorer { padding: .75rem .6rem; }
+  .controls select { min-width: 0; width: 100%; }
+  .controls label { flex: 1 1 100%; }
   header.title dl { grid-template-columns: 1fr; gap: 0; }
   header.title dd { margin-bottom: .5rem; }
   table { font-size: 13px; }
@@ -274,12 +305,16 @@ figure { margin: 1.75rem 0; }
 
 <h3 id="eda-diagnosis">4.2 How do the outcomes differ by diagnosis?</h3>
 <figure id="fig-procdx">
-<div class="placeholder" data-view="figure_4"><p><strong>Placeholder: Figure 1</strong><br>Average procedures by diagnosis group<br>(Figure 4 in the plan; static)</p></div>
+<p class="fig-title">Neoplasm and circulatory patients average about two procedures per stay; respiratory and diabetes patients fewer than one</p>
+<div class="plot" data-view="figure_4"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows. In brackets: difference from the all-patient average.</p>
 <figcaption><strong>Figure 1:</strong> Average procedures per stay by primary diagnosis group, with the all-patient average (dashed).</figcaption>
 </figure>
 <p><a href="#fig-procdx">Figure 1</a> shows two diagnosis groups well above the rest: neoplasms (<span data-v="dx.neoplasms.mean"></span> procedures, n = <span data-v="dx.neoplasms.n"></span>) and circulatory conditions (<span data-v="dx.circulatory.mean"></span>, n = <span data-v="dx.circulatory.n"></span>). Respiratory (<span data-v="dx.respiratory.mean"></span>) and diabetes (<span data-v="dx.diabetes.mean"></span>) stays average fewer than one. Because circulatory patients are <span data-v="dx.circulatory.of.all"></span>% of the data, they account for most of the procedure volume above the average. The averages hide a wide spread: the circulatory median is only <span data-v="dx.circulatory.median"></span>, while a quarter of circulatory patients had <span data-v="dx.circulatory.uq"></span> or more.</p>
 <figure id="fig-homedx">
-<div class="placeholder" data-view="figure_5"><p><strong>Placeholder: Figure 2</strong><br>Share not home by diagnosis group<br>(Figure 5 in the plan; static)</p></div>
+<p class="fig-title">More than half of injury and musculoskeletal patients do not go home after discharge</p>
+<div class="plot" data-view="figure_5"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows.</p>
 <figcaption><strong>Figure 2:</strong> Share of patients not discharged home by primary diagnosis group, with the all-patient share (dashed).</figcaption>
 </figure>
 <p><a href="#fig-homedx">Figure 2</a> ranks the groups differently. Injury (<span data-v="dx.injury.yes"></span>%, n = <span data-v="dx.injury.n"></span>) and musculoskeletal patients (<span data-v="dx.musculoskeletal.yes"></span>%, n = <span data-v="dx.musculoskeletal.n"></span>) stand about <span data-v="dx.injury.over"></span> percentage points above the all-patient share. The other seven groups lie between <span data-v="dx.digestive.yes"></span>% (digestive) and <span data-v="dx.genitourinary.yes"></span>% (genitourinary). The two groups with the most procedures, neoplasms and circulatory, are both slightly <em>below</em> average on not going home.</p>
@@ -289,7 +324,10 @@ figure { margin: 1.75rem 0; }
 <div class="scroll" tabindex="0" role="region" aria-labelledby="tab-type" data-table="admission_type"></div>
 <p>Elective patients average about twice as many procedures as emergency patients (<a href="#tab-type">Table 4</a>). The gap in not going home is much smaller: <span data-v="type.gap"></span> points separate the three recorded types. Patients whose type was not recorded have the highest share, <span data-v="type.not-recorded.yes"></span>%, and the data cannot say why.</p>
 <figure id="fig-proctype">
-<div class="placeholder" data-view="figure_11"><p><strong>Placeholder: Figure 3</strong><br>Average procedures by diagnosis group and admission type<br>(Figure 11 in the plan; interactive)</p></div>
+<p class="fig-title">Elective admissions have more procedures than emergency admissions in every diagnosis group</p>
+<p class="hint">Hover over or tap a dot for its exact values.</p>
+<div class="plot" data-view="figure_11"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows. Within each row the admission types always sit in the same order, top to bottom: Emergency, Urgent, Elective, Not recorded; height within a row has no other meaning. Larger dots have more patients (<span data-f="smallestDot"></span> to <span data-f="largestDot"></span>).</p>
 <figcaption><strong>Figure 3:</strong> Average procedures per stay by diagnosis group and admission type. Dot size shows the number of patients.</figcaption>
 </figure>
 <p><a href="#fig-proctype">Figure 3</a> checks whether that difference holds inside each diagnosis group. It does, in all nine, but its size varies widely. Among circulatory patients, elective stays average <span data-v="dt.circulatory.elective.mean"></span> procedures (n = <span data-v="dt.circulatory.elective.n"></span>) and emergency stays <span data-v="dt.circulatory.emergency.mean"></span> (n = <span data-v="dt.circulatory.emergency.n"></span>), a gap of <span data-v="gap.circulatory"></span>. Among respiratory patients the gap is only <span data-v="gap.respiratory"></span> (<span data-v="dt.respiratory.elective.mean"></span> against <span data-v="dt.respiratory.emergency.mean"></span>). Elective circulatory stays are the heaviest of all <span data-v="combos"></span> combinations. The smallest dot stands for <span data-v="smallest.combo"></span> patients, so none of these averages rests on a handful of stays.</p>
@@ -297,19 +335,27 @@ figure { margin: 1.75rem 0; }
 <h3 id="eda-age">4.4 How do the outcomes change with age?</h3>
 <p>Procedures rise and then fall with age. The average climbs from <span data-v="age.0.mean"></span> under age 10 to a peak of <span data-v="age.60.mean"></span> at ages 60–69, then drops to <span data-v="age.80.mean"></span> at 80–89 and <span data-v="age.90.mean"></span> at 90 and over.</p>
 <figure id="fig-age">
-<div class="placeholder" data-view="figure_8"><p><strong>Placeholder: Figure 4</strong><br>Share not home by age band<br>(Figure 8 in the plan; static)</p></div>
+<p class="fig-title">The share not discharged home rises in every age band, from <span data-v="age.0.yes"></span>% under age 10 to <span data-v="age.90.yes"></span>% at 90 and over</p>
+<div class="plot" data-view="figure_8"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows. Number under each band: its patients. The two youngest bands are small (<span data-f="youngest"></span> and <span data-f="second"></span> patients).</p>
 <figcaption><strong>Figure 4:</strong> Share of patients not discharged home by age band, with the number of patients under each band.</figcaption>
 </figure>
 <p>Not going home only rises (<a href="#fig-age">Figure 4</a>). The share passes the all-patient level in the 70s (<span data-v="age.70.yes"></span>%), and the largest single step, <span data-v="age.step.80"></span> percentage points, comes between the 70s and the 80s. By age 90 and over it is <span data-v="age.90.yes"></span>% (<span data-v="age.90.yes.n"></span> of <span data-v="age.90.n"></span> patients). The two youngest points rest on only <span data-v="age.0.n"></span> and <span data-v="age.10.n"></span> patients.</p>
 <figure id="fig-agedx">
-<div class="placeholder" data-view="figure_10"><p><strong>Placeholder: Figure 5</strong><br>Share not home by age, one panel per diagnosis group<br>(Figure 10 in the plan; interactive)</p></div>
+<p class="fig-title">From age 40–50 upward, the share not discharged home climbs in every diagnosis group, reaching <span data-f="oldestLow"></span>% to <span data-f="oldestHigh"></span>% in the oldest group</p>
+<p class="hint">Hover over or tap a point for its number of patients.</p>
+<div class="plot" data-view="figure_10"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows. Dashed line: all patients, <span data-v="yes.pct"></span>%. Age bands with fewer than <span data-v="min.cell"></span> patients in a diagnosis group are not drawn (<span data-f="hiddenCells"></span> of <span data-f="usedCells"></span> cells with patients, <span data-f="hiddenPatients"></span> patients); <span data-f="emptyCells"></span> more have no patients. <span data-f="shownPatients"></span> patients are shown. Hollow points: <span data-v="min.cell"></span> to 99 patients (<span data-f="hollow"></span> points). The oldest group is 90 and over, except <span data-f="not90Group"></span> (<span data-f="not90Age"></span>; its 90 and over band has <span data-f="not90Patients"></span> patients).</p>
 <figcaption><strong>Figure 5:</strong> Share of patients not discharged home by age band within each diagnosis group. Cells with fewer than <span data-v="min.cell"></span> patients are not drawn.</figcaption>
 </figure>
 <p><a href="#fig-agedx">Figure 5</a> shows that the age pattern is not produced by older patients having different diagnoses: from the 40s upward the share climbs in every group. What differs is where each group starts. Injury patients go from <span data-v="da.injury.40.yes"></span>% in their 40s to <span data-v="da.injury.90.yes"></span>% at 90 and over; digestive patients go from <span data-v="da.digestive.40.yes"></span>% to <span data-v="da.digestive.90.yes"></span>%. As a result, the groups cross the <span data-v="yes.pct"></span>% line at different ages: injury and musculoskeletal patients in their 50s, diabetes patients in their 60s, respiratory and digestive patients only in their 80s. Hollow points have <span data-v="min.cell"></span> to 99 patients and are less certain.</p>
 
 <h3 id="eda-both">4.5 Which incoming groups are above average on both outcomes?</h3>
 <figure id="fig-both">
-<div class="placeholder" data-view="figure_12"><p><strong>Placeholder: Figure 6</strong><br>Both outcomes, diagnosis group by admission type<br>(Figure 12 in the plan; interactive)</p></div>
+<p class="fig-title"><span data-v="both.count"></span> of <span data-v="combos"></span> diagnosis and admission-type groups, <span data-v="both.n"></span> patients, are above average on both procedures and non-home discharge</p>
+<p class="hint">Hover over or tap a point to see which group it is.</p>
+<div class="plot" data-view="figure_12"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows. Each point is one diagnosis group and admission type (<span data-v="combos"></span> points); dashed lines are the averages for all patients. Numbered points are above both averages and are named in the key.</p>
 <figcaption><strong>Figure 6:</strong> Average procedures against share not discharged home for the <span data-v="combos"></span> combinations of diagnosis group and admission type. Numbered points are above both averages.</figcaption>
 </figure>
 <p>This is the comparison the descriptive statement asks for. In <a href="#fig-both">Figure 6</a>, <span data-v="both.count"></span> of <span data-v="combos"></span> groups, with <span data-v="both.n"></span> patients (<span data-v="both.pct"></span>%), fall in the upper-right area. Taken by diagnosis alone, only injury (<span data-v="dx.injury.mean"></span> procedures, <span data-v="dx.injury.yes"></span>% not home) and musculoskeletal (<span data-v="dx.musculoskeletal.mean"></span>, <span data-v="dx.musculoskeletal.yes"></span>%) are above both averages.</p>
@@ -323,7 +369,9 @@ figure { margin: 1.75rem 0; }
 
 <h3 id="eda-together">4.6 Do the two outcomes move together, and with what?</h3>
 <figure id="fig-corr">
-<div class="placeholder" data-view="figure_9"><p><strong>Placeholder: Figure 7</strong><br>Correlation matrix<br>(Figure 9 in the plan; static)</p></div>
+<p class="fig-title">Correlations between numeric and 0/1 variables</p>
+<div class="plot" data-view="figure_9"></div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows.</p>
 <figcaption><strong>Figure 7:</strong> Correlation matrix of the numeric and 0/1 variables (<span data-v="n"></span> rows).</figcaption>
 </figure>
 <p><a href="#fig-corr">Figure 7</a> closes the exploration. Procedures and not going home are almost unrelated for individual patients (<em>r</em> = <span data-v="cor.proc.home"></span>), so one cannot stand in for the other. The only correlation of <span data-v="cor.floor"></span> or more is between age and not going home (<em>r</em> = <span data-v="cor.age.home"></span>). Prior-year visits are weakly related to both outcomes; the largest of those correlations is <span data-v="cor.inp.home"></span>, between inpatient visits and not going home. A weak correlation can still hide a usable group difference: <span data-v="inp.some.yes"></span>% of patients with at least one prior inpatient stay did not go home (n = <span data-v="inp.some.n"></span>), against <span data-v="inp.none.yes"></span>% of those with none.</p>
@@ -332,7 +380,24 @@ figure { margin: 1.75rem 0; }
 
 <section id="explorer">
 <h2>Explorer</h2>
-<div class="placeholder" data-view="explorer"><p><strong>Placeholder: Explorer</strong><br>Outcomes by age for a chosen incoming group<br>(two controls: diagnosis group and admission type)</p></div>
+<p class="hint">Choose a diagnosis group and an admission type. The numbers, the chart and the table below change with your choice.</p>
+<div class="explorer">
+<div class="controls">
+<label>Diagnosis group <select id="pick-diagnosis"><option value="">All groups</option></select></label>
+<label>Admission type <select id="pick-type"><option value="">All types</option></select></label>
+</div>
+<div id="explorer-summary" class="tiles" aria-live="polite"></div>
+<p class="fig-title">Share not discharged home by age band</p>
+<div class="plot" data-view="explorer"></div>
+<p class="fig-note" id="explorer-note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table for the chosen group">
+<table>
+<thead><tr><th scope="col">Age</th><th scope="col" class="num">Patients</th><th scope="col" class="num">Average procedures</th><th scope="col" class="num">Not home (count)</th><th scope="col" class="num">Not home (share)</th><th scope="col" class="num">Fewer than <span data-v="min.cell"></span> patients</th></tr></thead>
+<tbody id="explorer-rows"></tbody>
+</table>
+</div>
+<p class="fig-note"><span data-f="source"></span> <span data-f="all"></span> rows.</p>
+</div>
 </section>
 
 <section id="models">
@@ -353,12 +418,16 @@ figure { margin: 1.75rem 0; }
 <p><strong>Against my expectations.</strong> Most directions were as expected. Three were not: diabetes stays are slightly above Other rather than below (+<span data-v="p.diabetes"></span>); ages 60–69 do not differ from 40–49 (−<span data-v="p.age.60"></span>, <em>p</em> = <span data-v="p.pvalue.60"></span>); and ages 70–79 are <span data-v="p.age.70"></span> lower rather than close to 40–49.</p>
 <p><strong>How well it fits.</strong> <em>R</em><sup>2</sup> = <span data-v="p.r2"></span>: the model explains <span data-v="p.r2.pct"></span>% of the variation in procedures. Its typical error (root mean squared error) is <span data-v="p.rmse"></span> procedures. Predicting the average, <span data-v="mean"></span>, for everyone would give <span data-v="sd"></span>, so the model reduces the typical error by about <span data-v="p.rmse.cut"></span>%.</p>
 <figure id="fig-pva">
-<div class="placeholder" data-view="model_procedures_fit"><p><strong>Placeholder: Figure 8</strong><br>Predicted against actual procedures<br>(procedures model; not in the plan yet)</p></div>
+<p class="fig-title">Predicted against actual procedures per stay</p>
+<div class="plot" data-view="model_procedures_fit"></div>
+<p class="fig-note"><span data-f="source"></span> Linear regression on all <span data-f="all"></span> rows. Each mark covers predictions <span data-f="bin"></span> procedures wide; darker marks hold more patients. Dashed line: predicted = actual.</p>
 <figcaption><strong>Figure 8:</strong> Predicted against actual procedures. A perfect model would put every patient on the dashed line.</figcaption>
 </figure>
 <p>In <a href="#fig-pva">Figure 8</a>, predictions stay below <span data-v="p.fit.limit"></span> while actual counts run to <span data-v="proc.max"></span>. The model therefore never identifies a stay with four or more procedures. At every actual count the predictions cover nearly the same range, which is what a low <em>R</em><sup>2</sup> looks like.</p>
 <figure id="fig-resid">
-<div class="placeholder" data-view="model_procedures_errors"><p><strong>Placeholder: Figure 9</strong><br>Prediction errors against predicted procedures<br>(procedures model; not in the plan yet)</p></div>
+<p class="fig-title">Prediction errors against predicted procedures per stay</p>
+<div class="plot" data-view="model_procedures_errors"></div>
+<p class="fig-note"><span data-f="source"></span> Linear regression on all <span data-f="all"></span> rows. Each mark covers predictions <span data-f="bin"></span> procedures wide; darker marks hold more patients. Dashed line: no error.</p>
 <figcaption><strong>Figure 9:</strong> Prediction errors against predicted procedures. Each stripe is one actual count, from <span data-v="proc.min"></span> (lowest) to <span data-v="proc.max"></span> (highest).</figcaption>
 </figure>
 <p><a href="#fig-resid">Figure 9</a> shows stripes because the actual count can only be a whole number. Errors reach further above zero (about +<span data-v="p.err.max"></span>) than below it (about <span data-v="p.err.min"></span>): the model's worst mistakes are heavy stays it predicted to be light. The possible errors also shift with the prediction, and a few predictions fall below zero, which is impossible for a count. A straight-line model is an approximation here, and its standard errors are approximate too.</p>
@@ -377,7 +446,9 @@ figure { margin: 1.75rem 0; }
 <p>The model is right for <span data-v="right.n"></span> patients (<span data-v="right.pct"></span>%). Always guessing “home” would be right for <span data-v="home.pct"></span>%, so the gain is <span data-v="gain"></span> percentage points. The two kinds of error are uneven. When the model predicts “not home” it is right <span data-v="flag.right"></span>% of the time (<span data-v="tp.n"></span> of <span data-v="flag.n"></span>), but it finds only <span data-v="found"></span>% of the patients who did not go home and misses the other <span data-v="missed"></span>% (<span data-v="missed.n"></span> of <span data-v="yes.n"></span>).</p>
 <p><strong>Predictions outside 0 to 1.</strong> The predictions run from <span data-v="prob.min"></span> to <span data-v="prob.max"></span>. Of <span data-v="n"></span>, <span data-v="below.n"></span> (<span data-v="below.pct"></span>%) are below 0 and <span data-v="above.n"></span> (<span data-v="above.pct"></span>%) are above 1, together <span data-v="outside.pct"></span>%. A probability cannot take those values. They are few and do not affect the classification table, but they should be read as “very unlikely” and “very likely”, not as numbers.</p>
 <figure id="fig-prob">
-<div class="placeholder" data-view="model_not_home_probability"><p><strong>Placeholder: Figure 10</strong><br>Predicted probability of not going home<br>(not-home model; not in the plan yet)</p></div>
+<p class="fig-title">Predicted probability of not going home, by actual discharge</p>
+<div class="plot" data-view="model_not_home"></div>
+<p class="fig-note"><span data-f="source"></span> Linear regression on all <span data-f="all"></span> rows; predictions are not trimmed or capped. Dashed line: cutoff <span data-f="cutoff"></span> (at or above = predicted not home). Solid lines at 0 and 1.</p>
 <figcaption><strong>Figure 10:</strong> Predicted probability of not going home, for patients who did go home (top) and did not (bottom). Dashed line: cutoff of <span data-v="cutoff"></span>.</figcaption>
 </figure>
 <p><a href="#fig-prob">Figure 10</a> shows why the errors occur. The lower panel sits further to the right, so the model does separate the two outcomes on average, but the panels overlap heavily between 0.2 and 0.6. Many patients who did not go home looked ordinary at admission on these six predictors. A lower cutoff would find more of them, at the price of more false alarms.</p>
@@ -485,7 +556,7 @@ figure { margin: 1.75rem 0; }
 
 <!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->
 <script id="page-data" type="application/json">
-{"source":"Diabetes 130-US Hospitals for Years 1999-2008, UCI Machine Learning Repository (Clore et al., 2014). First stay of each patient.","labels":{"diagnosis_group":"Primary diagnosis, grouped","admission_type":"Admission type, grouped","age_band":"Age, grouped in 10-year intervals","procedures":"Number of procedures (other than lab tests) performed during the encounter","not_home":"Whether the patient was not discharged home","patients":"Patients (rows)","median_procedures":"Median: Number of procedures (other than lab tests) performed during the encounter","above_both":"Above the all-patient figure on both outcomes"},"levels":{"diagnosis_group":["Circulatory","Respiratory","Digestive","Diabetes","Injury","Musculoskeletal","Genitourinary","Neoplasms","Other"],"admission_type":["Emergency","Urgent","Elective","Not recorded"],"age_band":["[0-10)","[10-20)","[20-30)","[30-40)","[40-50)","[50-60)","[60-70)","[70-80)","[80-90)","[90-100)"]},"all_patients":{"patients":67169,"procedures":94632,"not_home":22857},"limits":{"not_drawn_below":30,"small_group_below":100},"views":{
+{"source":"Diabetes 130-US Hospitals for Years 1999-2008, UCI Machine Learning Repository (Clore et al., 2014). First stay of each patient.","labels":{"diagnosis_group":"Primary diagnosis, grouped","admission_type":"Admission type, grouped","age_band":"Age, grouped in 10-year intervals","procedures":"Number of procedures (other than lab tests) performed during the encounter","not_home":"Whether the patient was not discharged home","patients":"Patients (rows)","median_procedures":"Median: Number of procedures (other than lab tests) performed during the encounter","above_both":"Above the all-patient figure on both outcomes"},"levels":{"diagnosis_group":["Circulatory","Respiratory","Digestive","Diabetes","Injury","Musculoskeletal","Genitourinary","Neoplasms","Other"],"admission_type":["Emergency","Urgent","Elective","Not recorded"],"age_band":["[0-10)","[10-20)","[20-30)","[30-40)","[40-50)","[50-60)","[60-70)","[70-80)","[80-90)","[90-100)"]},"all_patients":{"patients":67169,"procedures":94632,"not_home":22857},"limits":{"not_drawn_below":30,"small_group_below":100,"bin_width":0.02,"cutoff":0.5},"views":{
 "figure_4":{"columns":["diagnosis_group","patients","procedures"],"rows":[["Neoplasms",2542,5531],
 ["Circulatory",20227,42464],
 ["Musculoskeletal",3863,6464],
@@ -517,13 +588,13 @@ figure { margin: 1.75rem 0; }
 ["[80-90)",10851,6235],
 ["[90-100)",1744,1254],
 ["All patients",67169,22857]]},
-"figure_9":{"columns":["Number of procedures (other than lab tests) performed during the encounter","Whether the patient was not discharged home (1 = not home, 0 = home)","Middle of the age band","Number of outpatient visits of the patient in the year preceding the encounter","Number of emergency visits of the patient in the year preceding the encounter","Number of inpatient visits of the patient in the year preceding the encounter","Gender (1 = Male, 0 = Female)"],"rows":[[1,-0.039,-0.026,-0.017,-0.034,-0.023,0.067],
-[-0.039,1,0.303,0.043,0.005,0.047,-0.066],
-[-0.026,0.303,1,0.027,-0.048,0.016,-0.053],
-[-0.017,0.043,0.027,1,0.093,0.067,-0.015],
-[-0.034,0.005,-0.048,0.093,1,0.147,-0.021],
-[-0.023,0.047,0.016,0.067,0.147,1,-0.002],
-[0.067,-0.066,-0.053,-0.015,-0.021,-0.002,1]]},
+"figure_9":{"columns":["Number of procedures (other than lab tests) performed during the encounter","Whether the patient was not discharged home (1 = not home, 0 = home)","Middle of the age band","Number of outpatient visits of the patient in the year preceding the encounter","Number of emergency visits of the patient in the year preceding the encounter","Number of inpatient visits of the patient in the year preceding the encounter","Gender (1 = Male, 0 = Female)"],"rows":[[1,-0.03915,-0.02625,-0.016783,-0.034143,-0.022858,0.06682],
+[-0.03915,1,0.302734,0.042846,0.004713,0.047256,-0.066116],
+[-0.02625,0.302734,1,0.026585,-0.048391,0.015937,-0.053364],
+[-0.016783,0.042846,0.026585,1,0.09265,0.066934,-0.014576],
+[-0.034143,0.004713,-0.048391,0.09265,1,0.146873,-0.020676],
+[-0.022858,0.047256,0.015937,0.066934,0.146873,1,-0.002007],
+[0.06682,-0.066116,-0.053364,-0.014576,-0.020676,-0.002007,1]]},
 "figure_10":{"columns":["diagnosis_group","age_band","patients","not_home"],"rows":[["Circulatory","[0-10)",0,0],
 ["Circulatory","[10-20)",6,0],
 ["Circulatory","[20-30)",31,3],
@@ -686,6 +757,1078 @@ figure { margin: 1.75rem 0; }
 ["Other","Urgent",2484,2361,810,0],
 ["Other","Elective",2152,2378,620,0],
 ["Other","Not recorded",1364,1556,549,0]]},
+"model_procedures":{"columns":["step","procedures","patients"],"rows":[[-66,0,1],
+[-17,0,1],
+[-13,0,1],
+[-12,0,4],
+[-11,0,7],
+[-10,0,6],
+[-9,0,7],
+[-8,0,31],
+[-7,0,120],
+[-6,0,26],
+[-5,0,16],
+[-4,0,113],
+[-3,0,7],
+[-2,0,7],
+[-1,0,96],
+[0,0,37],
+[1,0,5],
+[2,0,18],
+[3,0,12],
+[4,0,214],
+[5,0,21],
+[6,0,64],
+[7,0,104],
+[8,0,65],
+[9,0,673],
+[10,0,80],
+[11,0,47],
+[12,0,529],
+[13,0,22],
+[14,0,22],
+[15,0,34],
+[16,0,205],
+[17,0,46],
+[18,0,51],
+[19,0,120],
+[20,0,121],
+[21,0,168],
+[22,0,913],
+[23,0,334],
+[24,0,413],
+[25,0,681],
+[26,0,138],
+[27,0,252],
+[28,0,127],
+[29,0,204],
+[30,0,567],
+[31,0,1128],
+[32,0,335],
+[33,0,303],
+[34,0,1090],
+[35,0,864],
+[36,0,147],
+[37,0,590],
+[38,0,492],
+[39,0,456],
+[40,0,115],
+[41,0,102],
+[42,0,450],
+[43,0,74],
+[44,0,235],
+[45,0,97],
+[46,0,291],
+[47,0,440],
+[48,0,249],
+[49,0,269],
+[50,0,356],
+[51,0,221],
+[52,0,133],
+[53,0,202],
+[54,0,168],
+[55,0,388],
+[56,0,261],
+[57,0,158],
+[58,0,854],
+[59,0,191],
+[60,0,64],
+[61,0,260],
+[62,0,181],
+[63,0,123],
+[64,0,213],
+[65,0,64],
+[66,0,336],
+[67,0,196],
+[68,0,118],
+[69,0,167],
+[70,0,289],
+[71,0,169],
+[72,0,377],
+[73,0,245],
+[74,0,963],
+[75,0,76],
+[76,0,115],
+[77,0,109],
+[78,0,112],
+[79,0,90],
+[80,0,85],
+[81,0,277],
+[82,0,225],
+[83,0,100],
+[84,0,108],
+[85,0,257],
+[86,0,241],
+[87,0,1312],
+[88,0,83],
+[89,0,96],
+[90,0,123],
+[91,0,185],
+[92,0,84],
+[93,0,69],
+[94,0,161],
+[95,0,175],
+[96,0,998],
+[97,0,525],
+[98,0,99],
+[99,0,38],
+[100,0,615],
+[101,0,27],
+[102,0,33],
+[103,0,59],
+[104,0,188],
+[105,0,43],
+[106,0,2],
+[107,0,19],
+[108,0,27],
+[109,0,72],
+[110,0,46],
+[111,0,299],
+[112,0,31],
+[113,0,137],
+[114,0,79],
+[115,0,29],
+[116,0,15],
+[117,0,100],
+[118,0,41],
+[119,0,42],
+[120,0,267],
+[121,0,100],
+[122,0,18],
+[123,0,147],
+[124,0,10],
+[128,0,1],
+[129,0,2],
+[130,0,3],
+[131,0,2],
+[132,0,2],
+[133,0,20],
+[134,0,152],
+[135,0,1],
+[136,0,3],
+[137,0,1],
+[138,0,2],
+[139,0,4],
+[140,0,4],
+[141,0,15],
+[142,0,10],
+[143,0,128],
+[144,0,23],
+[145,0,3],
+[146,0,8],
+[147,0,50],
+[-47,1,1],
+[-12,1,1],
+[-11,1,2],
+[-10,1,1],
+[-9,1,1],
+[-8,1,8],
+[-7,1,20],
+[-6,1,4],
+[-5,1,2],
+[-4,1,24],
+[-2,1,1],
+[-1,1,16],
+[0,1,3],
+[2,1,4],
+[3,1,1],
+[4,1,19],
+[5,1,4],
+[6,1,12],
+[7,1,19],
+[8,1,12],
+[9,1,110],
+[10,1,29],
+[11,1,9],
+[12,1,142],
+[13,1,8],
+[14,1,5],
+[15,1,8],
+[16,1,29],
+[17,1,15],
+[18,1,11],
+[19,1,37],
+[20,1,21],
+[21,1,31],
+[22,1,147],
+[23,1,50],
+[24,1,101],
+[25,1,176],
+[26,1,36],
+[27,1,46],
+[28,1,53],
+[29,1,52],
+[30,1,165],
+[31,1,187],
+[32,1,83],
+[33,1,111],
+[34,1,340],
+[35,1,217],
+[36,1,32],
+[37,1,193],
+[38,1,130],
+[39,1,111],
+[40,1,48],
+[41,1,36],
+[42,1,154],
+[43,1,38],
+[44,1,162],
+[45,1,34],
+[46,1,81],
+[47,1,140],
+[48,1,71],
+[49,1,115],
+[50,1,283],
+[51,1,85],
+[52,1,44],
+[53,1,105],
+[54,1,80],
+[55,1,117],
+[56,1,119],
+[57,1,84],
+[58,1,402],
+[59,1,77],
+[60,1,52],
+[61,1,148],
+[62,1,118],
+[63,1,91],
+[64,1,293],
+[65,1,54],
+[66,1,280],
+[67,1,165],
+[68,1,81],
+[69,1,54],
+[70,1,209],
+[71,1,118],
+[72,1,139],
+[73,1,258],
+[74,1,227],
+[75,1,79],
+[76,1,159],
+[77,1,151],
+[78,1,54],
+[79,1,62],
+[80,1,95],
+[81,1,251],
+[82,1,98],
+[83,1,78],
+[84,1,49],
+[85,1,167],
+[86,1,148],
+[87,1,313],
+[88,1,85],
+[89,1,67],
+[90,1,136],
+[91,1,98],
+[92,1,69],
+[93,1,72],
+[94,1,433],
+[95,1,53],
+[96,1,262],
+[97,1,184],
+[98,1,69],
+[99,1,37],
+[100,1,173],
+[101,1,62],
+[102,1,72],
+[103,1,401],
+[104,1,77],
+[105,1,104],
+[106,1,20],
+[107,1,184],
+[108,1,18],
+[109,1,50],
+[110,1,66],
+[111,1,217],
+[112,1,20],
+[113,1,76],
+[114,1,76],
+[115,1,8],
+[116,1,20],
+[117,1,75],
+[118,1,31],
+[119,1,30],
+[120,1,171],
+[121,1,59],
+[122,1,14],
+[123,1,110],
+[124,1,79],
+[126,1,1],
+[128,1,3],
+[129,1,7],
+[130,1,4],
+[131,1,4],
+[132,1,21],
+[133,1,103],
+[134,1,156],
+[135,1,4],
+[136,1,6],
+[137,1,49],
+[138,1,2],
+[139,1,7],
+[140,1,4],
+[141,1,6],
+[142,1,18],
+[143,1,121],
+[144,1,17],
+[145,1,10],
+[146,1,9],
+[147,1,55],
+[-11,2,1],
+[-10,2,1],
+[-8,2,2],
+[-7,2,9],
+[-5,2,1],
+[-4,2,4],
+[-1,2,4],
+[0,2,2],
+[2,2,1],
+[3,2,2],
+[4,2,5],
+[5,2,5],
+[6,2,4],
+[7,2,8],
+[8,2,7],
+[9,2,53],
+[10,2,9],
+[11,2,4],
+[12,2,49],
+[13,2,5],
+[14,2,7],
+[15,2,2],
+[16,2,13],
+[17,2,3],
+[18,2,7],
+[19,2,12],
+[20,2,13],
+[21,2,19],
+[22,2,64],
+[23,2,26],
+[24,2,42],
+[25,2,63],
+[26,2,19],
+[27,2,32],
+[28,2,27],
+[29,2,31],
+[30,2,80],
+[31,2,102],
+[32,2,25],
+[33,2,56],
+[34,2,166],
+[35,2,117],
+[36,2,22],
+[37,2,84],
+[38,2,83],
+[39,2,63],
+[40,2,21],
+[41,2,35],
+[42,2,95],
+[43,2,24],
+[44,2,104],
+[45,2,23],
+[46,2,43],
+[47,2,102],
+[48,2,50],
+[49,2,68],
+[50,2,167],
+[51,2,55],
+[52,2,27],
+[53,2,76],
+[54,2,36],
+[55,2,73],
+[56,2,68],
+[57,2,59],
+[58,2,260],
+[59,2,59],
+[60,2,27],
+[61,2,80],
+[62,2,88],
+[63,2,58],
+[64,2,166],
+[65,2,38],
+[66,2,205],
+[67,2,83],
+[68,2,59],
+[69,2,49],
+[70,2,125],
+[71,2,84],
+[72,2,77],
+[73,2,146],
+[74,2,169],
+[75,2,61],
+[76,2,87],
+[77,2,98],
+[78,2,30],
+[79,2,38],
+[80,2,72],
+[81,2,159],
+[82,2,64],
+[83,2,66],
+[84,2,30],
+[85,2,104],
+[86,2,95],
+[87,2,227],
+[88,2,66],
+[89,2,43],
+[90,2,72],
+[91,2,77],
+[92,2,32],
+[93,2,38],
+[94,2,246],
+[95,2,34],
+[96,2,145],
+[97,2,147],
+[98,2,48],
+[99,2,14],
+[100,2,105],
+[101,2,37],
+[102,2,44],
+[103,2,193],
+[104,2,68],
+[105,2,57],
+[106,2,7],
+[107,2,98],
+[108,2,12],
+[109,2,47],
+[110,2,67],
+[111,2,196],
+[112,2,15],
+[113,2,47],
+[114,2,45],
+[115,2,25],
+[116,2,10],
+[117,2,51],
+[118,2,28],
+[119,2,28],
+[120,2,149],
+[121,2,63],
+[122,2,16],
+[123,2,83],
+[124,2,84],
+[126,2,1],
+[127,2,1],
+[128,2,2],
+[129,2,12],
+[130,2,5],
+[131,2,7],
+[132,2,21],
+[133,2,120],
+[134,2,168],
+[135,2,4],
+[136,2,8],
+[137,2,71],
+[138,2,2],
+[139,2,7],
+[140,2,6],
+[141,2,13],
+[142,2,19],
+[143,2,121],
+[144,2,11],
+[145,2,16],
+[146,2,8],
+[147,2,51],
+[-10,3,1],
+[-7,3,3],
+[-4,3,4],
+[-1,3,1],
+[0,3,2],
+[3,3,2],
+[4,3,1],
+[5,3,1],
+[6,3,3],
+[7,3,4],
+[8,3,2],
+[9,3,39],
+[10,3,6],
+[12,3,28],
+[13,3,1],
+[14,3,2],
+[16,3,7],
+[17,3,4],
+[18,3,1],
+[19,3,11],
+[20,3,10],
+[21,3,10],
+[22,3,71],
+[23,3,15],
+[24,3,25],
+[25,3,47],
+[26,3,9],
+[27,3,28],
+[28,3,17],
+[29,3,26],
+[30,3,31],
+[31,3,131],
+[32,3,28],
+[33,3,27],
+[34,3,91],
+[35,3,117],
+[36,3,10],
+[37,3,45],
+[38,3,49],
+[39,3,41],
+[40,3,23],
+[41,3,19],
+[42,3,51],
+[43,3,15],
+[44,3,71],
+[45,3,21],
+[46,3,32],
+[47,3,72],
+[48,3,48],
+[49,3,36],
+[50,3,85],
+[51,3,42],
+[52,3,27],
+[53,3,35],
+[54,3,44],
+[55,3,60],
+[56,3,52],
+[57,3,33],
+[58,3,148],
+[59,3,37],
+[60,3,16],
+[61,3,58],
+[62,3,44],
+[63,3,31],
+[64,3,84],
+[65,3,26],
+[66,3,102],
+[67,3,43],
+[68,3,41],
+[69,3,29],
+[70,3,76],
+[71,3,45],
+[72,3,32],
+[73,3,86],
+[74,3,123],
+[75,3,27],
+[76,3,53],
+[77,3,63],
+[78,3,18],
+[79,3,21],
+[80,3,43],
+[81,3,89],
+[82,3,57],
+[83,3,41],
+[84,3,33],
+[85,3,59],
+[86,3,72],
+[87,3,240],
+[88,3,23],
+[89,3,34],
+[90,3,48],
+[91,3,57],
+[92,3,36],
+[93,3,32],
+[94,3,161],
+[95,3,46],
+[96,3,251],
+[97,3,196],
+[98,3,26],
+[99,3,21],
+[100,3,195],
+[101,3,36],
+[102,3,19],
+[103,3,126],
+[104,3,65],
+[105,3,31],
+[106,3,8],
+[107,3,58],
+[108,3,9],
+[109,3,26],
+[110,3,45],
+[111,3,176],
+[112,3,10],
+[113,3,70],
+[114,3,48],
+[115,3,13],
+[116,3,8],
+[117,3,66],
+[118,3,25],
+[119,3,28],
+[120,3,263],
+[121,3,47],
+[122,3,8],
+[123,3,150],
+[124,3,45],
+[129,3,3],
+[130,3,2],
+[131,3,6],
+[132,3,16],
+[133,3,71],
+[134,3,174],
+[135,3,5],
+[136,3,5],
+[137,3,34],
+[139,3,6],
+[140,3,4],
+[141,3,4],
+[142,3,16],
+[143,3,149],
+[144,3,37],
+[145,3,11],
+[146,3,8],
+[147,3,83],
+[-9,4,1],
+[-7,4,1],
+[-4,4,1],
+[3,4,1],
+[6,4,1],
+[7,4,1],
+[9,4,13],
+[10,4,1],
+[12,4,12],
+[13,4,1],
+[14,4,1],
+[15,4,2],
+[16,4,5],
+[17,4,1],
+[18,4,1],
+[19,4,3],
+[20,4,3],
+[21,4,4],
+[22,4,20],
+[23,4,5],
+[24,4,5],
+[25,4,8],
+[26,4,4],
+[27,4,6],
+[28,4,5],
+[29,4,5],
+[30,4,10],
+[31,4,34],
+[32,4,6],
+[33,4,13],
+[34,4,29],
+[35,4,38],
+[36,4,7],
+[37,4,19],
+[38,4,16],
+[39,4,13],
+[40,4,9],
+[41,4,2],
+[42,4,27],
+[43,4,4],
+[44,4,22],
+[45,4,4],
+[46,4,17],
+[47,4,20],
+[48,4,19],
+[49,4,14],
+[50,4,22],
+[51,4,13],
+[52,4,7],
+[53,4,23],
+[54,4,18],
+[55,4,20],
+[56,4,16],
+[57,4,12],
+[58,4,46],
+[59,4,11],
+[60,4,6],
+[61,4,22],
+[62,4,18],
+[63,4,6],
+[64,4,34],
+[65,4,7],
+[66,4,39],
+[67,4,15],
+[68,4,12],
+[69,4,8],
+[70,4,30],
+[71,4,16],
+[72,4,16],
+[73,4,35],
+[74,4,51],
+[75,4,10],
+[76,4,19],
+[77,4,29],
+[78,4,12],
+[79,4,9],
+[80,4,11],
+[81,4,34],
+[82,4,25],
+[83,4,12],
+[84,4,14],
+[85,4,32],
+[86,4,35],
+[87,4,111],
+[88,4,21],
+[89,4,15],
+[90,4,27],
+[91,4,24],
+[92,4,6],
+[93,4,17],
+[94,4,75],
+[95,4,13],
+[96,4,129],
+[97,4,71],
+[98,4,18],
+[99,4,6],
+[100,4,67],
+[101,4,10],
+[102,4,9],
+[103,4,47],
+[104,4,24],
+[105,4,18],
+[106,4,3],
+[107,4,34],
+[108,4,3],
+[109,4,11],
+[110,4,22],
+[111,4,91],
+[112,4,6],
+[113,4,24],
+[114,4,14],
+[115,4,10],
+[116,4,5],
+[117,4,17],
+[118,4,12],
+[119,4,16],
+[120,4,87],
+[121,4,30],
+[122,4,4],
+[123,4,54],
+[124,4,24],
+[128,4,2],
+[129,4,1],
+[130,4,3],
+[131,4,7],
+[132,4,7],
+[133,4,51],
+[134,4,99],
+[135,4,2],
+[137,4,19],
+[139,4,7],
+[140,4,3],
+[141,4,4],
+[142,4,14],
+[143,4,108],
+[144,4,24],
+[145,4,10],
+[146,4,5],
+[147,4,71],
+[-7,5,1],
+[-4,5,1],
+[6,5,2],
+[7,5,1],
+[8,5,1],
+[9,5,7],
+[12,5,3],
+[15,5,1],
+[16,5,4],
+[21,5,2],
+[22,5,9],
+[24,5,4],
+[25,5,6],
+[26,5,1],
+[27,5,2],
+[28,5,5],
+[29,5,3],
+[30,5,11],
+[31,5,16],
+[32,5,4],
+[33,5,7],
+[34,5,12],
+[35,5,19],
+[37,5,8],
+[38,5,12],
+[39,5,13],
+[40,5,7],
+[41,5,2],
+[42,5,14],
+[44,5,14],
+[45,5,4],
+[46,5,3],
+[47,5,13],
+[48,5,6],
+[49,5,4],
+[50,5,14],
+[51,5,8],
+[52,5,7],
+[53,5,10],
+[54,5,4],
+[55,5,9],
+[56,5,4],
+[57,5,5],
+[58,5,32],
+[59,5,8],
+[60,5,1],
+[61,5,16],
+[62,5,16],
+[63,5,8],
+[64,5,18],
+[65,5,3],
+[66,5,27],
+[67,5,7],
+[68,5,10],
+[69,5,1],
+[70,5,10],
+[71,5,7],
+[72,5,14],
+[73,5,16],
+[74,5,38],
+[75,5,8],
+[76,5,10],
+[77,5,12],
+[78,5,5],
+[79,5,3],
+[80,5,6],
+[81,5,17],
+[82,5,7],
+[83,5,7],
+[84,5,9],
+[85,5,17],
+[86,5,14],
+[87,5,126],
+[88,5,9],
+[89,5,9],
+[90,5,8],
+[91,5,19],
+[92,5,14],
+[93,5,5],
+[94,5,27],
+[95,5,7],
+[96,5,136],
+[97,5,69],
+[98,5,10],
+[99,5,9],
+[100,5,106],
+[101,5,6],
+[102,5,4],
+[103,5,22],
+[104,5,31],
+[105,5,8],
+[106,5,3],
+[107,5,14],
+[108,5,3],
+[109,5,9],
+[110,5,20],
+[111,5,96],
+[112,5,12],
+[113,5,34],
+[114,5,26],
+[115,5,10],
+[116,5,6],
+[117,5,38],
+[118,5,9],
+[119,5,10],
+[120,5,151],
+[121,5,25],
+[122,5,4],
+[123,5,94],
+[124,5,18],
+[125,5,1],
+[127,5,1],
+[130,5,2],
+[131,5,1],
+[132,5,8],
+[133,5,19],
+[134,5,102],
+[137,5,10],
+[138,5,2],
+[139,5,1],
+[140,5,2],
+[141,5,7],
+[142,5,10],
+[143,5,93],
+[144,5,26],
+[145,5,7],
+[146,5,8],
+[147,5,84],
+[-7,6,1],
+[2,6,1],
+[7,6,2],
+[9,6,5],
+[10,6,2],
+[12,6,5],
+[16,6,2],
+[21,6,1],
+[22,6,10],
+[23,6,2],
+[24,6,4],
+[25,6,4],
+[26,6,1],
+[27,6,6],
+[28,6,1],
+[29,6,1],
+[30,6,15],
+[31,6,13],
+[32,6,3],
+[33,6,3],
+[34,6,8],
+[35,6,8],
+[37,6,8],
+[38,6,8],
+[39,6,5],
+[40,6,4],
+[41,6,3],
+[42,6,11],
+[43,6,1],
+[44,6,9],
+[45,6,3],
+[46,6,5],
+[47,6,19],
+[48,6,6],
+[49,6,10],
+[50,6,8],
+[51,6,6],
+[52,6,6],
+[53,6,11],
+[54,6,7],
+[55,6,9],
+[56,6,10],
+[57,6,3],
+[58,6,20],
+[59,6,5],
+[60,6,1],
+[61,6,11],
+[62,6,11],
+[63,6,9],
+[64,6,23],
+[65,6,1],
+[66,6,15],
+[67,6,8],
+[68,6,6],
+[69,6,5],
+[70,6,11],
+[71,6,10],
+[72,6,20],
+[73,6,23],
+[74,6,67],
+[75,6,9],
+[76,6,15],
+[77,6,15],
+[78,6,8],
+[79,6,9],
+[80,6,7],
+[81,6,23],
+[82,6,6],
+[83,6,9],
+[84,6,3],
+[85,6,23],
+[86,6,22],
+[87,6,235],
+[88,6,5],
+[89,6,6],
+[90,6,11],
+[91,6,11],
+[92,6,12],
+[93,6,13],
+[94,6,33],
+[95,6,31],
+[96,6,281],
+[97,6,142],
+[98,6,11],
+[99,6,9],
+[100,6,213],
+[101,6,9],
+[102,6,6],
+[103,6,30],
+[104,6,29],
+[105,6,7],
+[106,6,4],
+[107,6,12],
+[108,6,4],
+[109,6,15],
+[110,6,20],
+[111,6,129],
+[112,6,9],
+[113,6,47],
+[114,6,18],
+[115,6,10],
+[116,6,2],
+[117,6,34],
+[118,6,16],
+[119,6,24],
+[120,6,230],
+[121,6,81],
+[122,6,10],
+[123,6,138],
+[124,6,15],
+[127,6,1],
+[129,6,2],
+[130,6,2],
+[131,6,5],
+[132,6,9],
+[133,6,56],
+[134,6,326],
+[136,6,2],
+[137,6,4],
+[138,6,1],
+[139,6,13],
+[140,6,4],
+[141,6,10],
+[142,6,27],
+[143,6,305],
+[144,6,57],
+[145,6,24],
+[146,6,15],
+[147,6,180]]},
+"model_not_home":{"columns":["step","home","not_home"],"rows":[[-9,2,0],
+[-8,0,0],
+[-7,0,0],
+[-6,16,1],
+[-5,10,2],
+[-4,33,3],
+[-3,62,5],
+[-2,62,4],
+[-1,332,26],
+[0,226,15],
+[1,125,18],
+[2,1238,95],
+[3,714,70],
+[4,1240,129],
+[5,1498,183],
+[6,1616,274],
+[7,2321,387],
+[8,2239,417],
+[9,3131,760],
+[10,1713,436],
+[11,3119,804],
+[12,2495,808],
+[13,1153,424],
+[14,2397,1018],
+[15,2053,784],
+[16,1869,842],
+[17,1227,583],
+[18,2421,1416],
+[19,773,523],
+[20,993,810],
+[21,1360,1029],
+[22,819,657],
+[23,543,524],
+[24,1249,1193],
+[25,806,831],
+[26,965,1006],
+[27,608,813],
+[28,450,724],
+[29,275,374],
+[30,828,1490],
+[31,278,451],
+[32,170,428],
+[33,156,226],
+[34,207,408],
+[35,80,242],
+[36,69,212],
+[37,72,150],
+[38,144,605],
+[39,27,122],
+[40,20,127],
+[41,30,115],
+[42,19,42],
+[43,22,83],
+[44,2,15],
+[45,19,100],
+[46,3,17],
+[47,3,16],
+[48,8,10],
+[49,2,2],
+[50,0,5],
+[51,0,1],
+[52,0,1],
+[53,0,1]]},
 "explorer":{"columns":["diagnosis_group","admission_type","age_band","patients","not_home","patients_with_0","patients_with_1","patients_with_2","patients_with_3","patients_with_4","patients_with_5","patients_with_6"],"rows":[["Circulatory","Emergency","[10-20)",4,0,3,1,0,0,0,0,0],
 ["Circulatory","Emergency","[20-30)",19,2,12,2,1,2,0,0,2],
 ["Circulatory","Emergency","[30-40)",136,24,68,17,7,18,3,9,14],
@@ -1183,6 +2326,499 @@ figure { margin: 1.75rem 0; }
 
   // On a phone the contents list starts closed.
   if (window.matchMedia("(max-width: 63.99rem)").matches) document.querySelector("nav.toc details").open = false;
+})();
+</script>
+
+<script>
+"use strict";
+(function () {
+  var page = JSON.parse(document.getElementById("page-data").textContent);
+  var views = page.views, all = page.all_patients, limits = page.limits, levels = page.levels;
+  var avgAll = all.procedures / all.patients, shareAll = 100 * all.not_home / all.patients;
+
+  // ---- Small helpers ----
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function dxColor(g) { return css("--color-diagnosis-" + slug(g)); }
+  function typeColor(t) { return css("--color-admission-" + slug(t)); }
+  function ageColor(b) { return css("--color-age-" + slug(b)); }
+  var INK = css("--fig-ink"), MUTED = css("--fig-ink-muted"), GRID = css("--fig-grid"), OUTLINE = css("--fig-outline");
+  var SHAPE = { "Emergency": "circle", "Urgent": "square", "Elective": "triangle", "Not recorded": "diamond" };
+  var PROC_AXIS = "Average procedures per stay (other than lab tests)", HOME_AXIS = "Share not discharged home (% of patients)";
+  function int(x) { return Math.round(x).toLocaleString("en-US"); }
+  function fixed(x, d) { return x.toFixed(d).replace("-", "−"); }
+  function signed(x, d) { return (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d); }
+  function pct(x) { return fixed(x, 1) + "%"; }
+  function records(name) {
+    var v = views[name];
+    return v.rows.map(function (r) { var o = {}; v.columns.forEach(function (c, i) { o[c] = r[i]; }); return o; });
+  }
+  function lowAge(b) { return parseInt(b.slice(1), 10); }
+  function ageName(b) { var a = lowAge(b); return a === 90 ? "90 and over" : a + "–" + (a + 9); }
+  function ageShort(b) { var a = lowAge(b); return a === 90 ? "90+" : a + "–" + (a + 9); }
+  function sum(list, key) { return list.reduce(function (t, r) { return t + r[key]; }, 0); }
+  function html(tag, parent, text, cls) {
+    var e = document.createElement(tag);
+    if (text !== undefined && text !== null) e.textContent = text;
+    if (cls) e.className = cls;
+    if (parent) parent.append(e);
+    return e;
+  }
+  function add(parent, tag, attrs, text) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    parent.append(e);
+    return e;
+  }
+  function line(g, x1, y1, x2, y2, color, width, dash) {
+    var a = { x1: x1, y1: y1, x2: x2, y2: y2, stroke: color, "stroke-width": width };
+    if (dash) a["stroke-dasharray"] = dash;
+    return add(g, "line", a);
+  }
+  // Text; "backed" puts white behind it so a line behind it does not cross the letters.
+  function text(g, x, y, str, opt) {
+    opt = opt || {};
+    var a = { x: x, y: y, "font-size": opt.size || 13, fill: opt.color || INK, "text-anchor": opt.anchor || "start" };
+    if (opt.bold) a["font-weight"] = "bold";
+    var t = add(g, "text", a, str);
+    if (opt.backed) {
+      var b = t.getBBox(), back = add(g, "rect", { x: b.x - 2, y: b.y + 1, width: b.width + 4, height: b.height - 2, fill: "#FFFFFF" });
+      g.insertBefore(back, t);
+    }
+    return t;
+  }
+  function scale(d0, d1, r0, r1) { return function (v) { return r0 + (v - d0) * (r1 - r0) / (d1 - d0); }; }
+  function range(from, to, by) { var out = []; for (var i = 0; from + i * by <= to + 1e-9; i++) out.push(from + i * by); return out; }
+  var ruler = document.createElement("canvas").getContext("2d");
+  function wrap(str, width, size) {
+    ruler.font = size + "px " + css("--fig-font-family");
+    var lines = [""];
+    str.split(" ").forEach(function (w) {
+      var last = lines[lines.length - 1], next = last ? last + " " + w : w;
+      if (last && ruler.measureText(next).width > width) lines.push(w); else lines[lines.length - 1] = next;
+    });
+    return lines;
+  }
+  // The four admission-type shapes, equal in area for the same r.
+  function mark(g, shape, x, y, r, fill, opacity) {
+    var a = { fill: fill, stroke: OUTLINE, "stroke-width": 1 };
+    if (opacity) a["fill-opacity"] = opacity;
+    if (shape === "circle") { a.cx = x; a.cy = y; a.r = r; return add(g, "circle", a); }
+    if (shape === "square") { var s = r * 1.772; a.x = x - s / 2; a.y = y - s / 2; a.width = s; a.height = s; return add(g, "rect", a); }
+    var pts;
+    if (shape === "triangle") { var t = r * 2.694, h = t * 0.866; pts = [[x, y - h * 2 / 3], [x + t / 2, y + h / 3], [x - t / 2, y + h / 3]]; }
+    else { var k = r * 1.2533; pts = [[x, y - k], [x + k, y], [x, y + k], [x - k, y]]; }
+    a.points = pts.map(function (p) { return p.join(","); }).join(" ");
+    return add(g, "polygon", a);
+  }
+  // Draws into a box now and again whenever the box changes width.
+  function figure(view, name, draw) {
+    var box = document.querySelector('.plot[data-view="' + view + '"]'), drawn = 0;
+    function run() {
+      var w = Math.floor(box.clientWidth);
+      if (!w || w === drawn) return;
+      drawn = w; box.textContent = "";
+      draw(box, w, w < 520);
+    }
+    box.redraw = function () { drawn = 0; run(); };
+    run();
+    if (window.ResizeObserver) new ResizeObserver(run).observe(box); else window.addEventListener("resize", run);
+  }
+  function svg(box, w, h, label) {
+    return add(box, "svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, role: "group", "aria-label": label });
+  }
+
+  // ---- Hover, tap and arrow keys: names the nearest point ----
+  function interact(box, s, w, points) {
+    var ring = add(s, "circle", { fill: "none", stroke: INK, "stroke-width": 2.5, visibility: "hidden", "pointer-events": "none" });
+    var tip = html("div", box, null, "tip"); tip.setAttribute("role", "status"); tip.hidden = true;
+    var now = -1;
+    function hide() { now = -1; tip.hidden = true; ring.setAttribute("visibility", "hidden"); }
+    function show(i) {
+      if (i === now) return;
+      now = i; var p = points[i];
+      ring.setAttribute("cx", p.x); ring.setAttribute("cy", p.y); ring.setAttribute("r", p.r + 4); ring.setAttribute("visibility", "visible");
+      tip.textContent = ""; html("strong", tip, p.title);
+      var dl = html("dl", tip);
+      p.facts.forEach(function (f) { html("dt", dl, f[0]); html("dd", dl, f[1]); });
+      if (p.note) html("p", tip, p.note);
+      tip.hidden = false;
+      var left = p.x + p.r + 12, top = p.y - tip.offsetHeight / 2;
+      if (left + tip.offsetWidth > w) left = p.x - p.r - 12 - tip.offsetWidth;
+      if (left < 0) { left = Math.max(0, Math.min(w - tip.offsetWidth, p.x - tip.offsetWidth / 2)); top = p.y - p.r - 12 - tip.offsetHeight; if (top < 0) top = p.y + p.r + 12; }
+      tip.style.left = left + "px"; tip.style.top = Math.max(0, top) + "px";
+    }
+    function nearest(e) {
+      var b = s.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, dist = Infinity;
+      points.forEach(function (p, i) {
+        var d = Math.hypot(p.x - x, p.y - y);
+        if (d < dist && d <= Math.max(p.r + 4, 24)) { dist = d; best = i; }
+      });
+      if (best < 0) hide(); else show(best);
+    }
+    s.addEventListener("pointermove", nearest);
+    s.addEventListener("pointerdown", nearest);
+    s.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+    s.setAttribute("tabindex", "0");
+    s.addEventListener("keydown", function (e) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (step) { e.preventDefault(); show((now + step + points.length + (now < 0 && step < 0 ? 1 : 0)) % points.length); }
+      else if (e.key === "Escape") hide();
+    });
+    s.addEventListener("blur", hide);
+  }
+
+  // ---- Legends ----
+  function swatch(parent, shape, r, fill, label) {
+    var item = html("span", parent, null, "key"), size = Math.ceil(r * 2.8 + 2);
+    mark(add(item, "svg", { width: size, height: size, "aria-hidden": "true" }), shape, size / 2, size / 2 + (shape === "triangle" ? r * 0.3 : 0), r, fill);
+    item.append(label);
+  }
+  function legend(box, title) { var l = html("div", box, null, "legend"); html("span", l, title, "legend-title"); return l; }
+  function sizeLegend(box, radius) {
+    var l = legend(box, "Patients");
+    [500, 2000, 5000, 10000].forEach(function (n) { swatch(l, "circle", radius(n), "#FFFFFF", int(n)); });
+  }
+
+  // ---- Shared frame for the two ranked charts (Figures 1 and 2) ----
+  function ranked(box, w, narrow, opt) {
+    var rows = opt.rows, rowH = narrow ? 46 : 36, top = 26, left = narrow ? 2 : 200, bottom = top + rows.length * rowH + 26;
+    var s = svg(box, w, bottom + 44, opt.label), x = scale(0, narrow ? opt.maxNarrow : opt.max, left, w - 6);
+    text(s, 0, 14, page.labels.diagnosis_group, { size: 13 });
+    opt.ticks.forEach(function (t) {
+      line(s, x(t), top, x(t), bottom, GRID, 1);
+      text(s, x(t), bottom + 17, opt.tick(t), { anchor: t === 0 && narrow ? "start" : "middle", color: MUTED });
+    });
+    text(s, (left + w) / 2, bottom + 38, opt.axis, { anchor: "middle" });
+    function average() { line(s, x(opt.average), top, x(opt.average), bottom, INK, 1.5, "6 5"); }
+    if (!opt.averageOnTop) average();
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH + (narrow ? 32 : rowH / 2), name = r.diagnosis_group + " (n = " + int(r.patients) + ")";
+      if (!narrow) text(s, left - 10, y + 4.5, name, { anchor: "end", color: MUTED });
+      opt.draw(s, r, x, y, narrow);
+    });
+    if (opt.averageOnTop) average();
+    if (narrow) rows.forEach(function (r, i) { text(s, 2, top + i * rowH + 17, r.diagnosis_group + " (n = " + int(r.patients) + ")", { color: MUTED, backed: true }); });
+    text(s, x(opt.average) + 7, bottom - 7, "All patients: " + opt.averageText, { backed: true });
+  }
+
+  var fig4 = records("figure_4").filter(function (r) { return r.diagnosis_group !== "All patients"; });
+  figure("figure_4", "", function (box, w, narrow) {
+    ranked(box, w, narrow, { rows: fig4, label: "Average procedures by diagnosis group", max: 2.85, maxNarrow: 3.15, ticks: range(0, 2.5, 0.5),
+      tick: function (t) { return t.toFixed(1); }, axis: PROC_AXIS, average: avgAll, averageText: fixed(avgAll, 2),
+      draw: function (s, r, x, y) {
+        var m = r.procedures / r.patients;
+        line(s, x(0), y, x(m), y, GRID, 2);
+        mark(s, "circle", x(m), y, 7, dxColor(r.diagnosis_group));
+        text(s, x(m) + 12, y + 4.5, fixed(m, 2) + " (" + signed(m - avgAll, 2) + ")", { backed: true });
+      } });
+  });
+
+  function light(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  var fig5 = records("figure_5").filter(function (r) { return r.diagnosis_group !== "All patients"; });
+  figure("figure_5", "", function (box, w, narrow) {
+    ranked(box, w, narrow, { rows: fig5, label: "Share not discharged home by diagnosis group", max: 65, maxNarrow: 63, ticks: range(0, 60, narrow ? 20 : 10),
+      tick: function (t) { return t + "%"; }, axis: HOME_AXIS, average: shareAll, averageText: pct(shareAll), averageOnTop: true,
+      draw: function (s, r, x, y, narrow) {
+        var v = 100 * r.not_home / r.patients, h = narrow ? 20 : 25, c = dxColor(r.diagnosis_group);
+        add(s, "rect", { x: x(0), y: y - h / 2, width: x(v) - x(0), height: h, fill: c, stroke: OUTLINE, "stroke-width": 0.6 });
+        text(s, x(0) + 8, y + 4.5, pct(v), { color: light(c) < 0.25 ? "#FFFFFF" : INK });
+      } });
+  });
+
+  // ---- Share not home by age: Figure 4 and the explorer ----
+  function ageLine(box, w, narrow, rows, maxY, label) {
+    var h = narrow ? 330 : 400, left = 42, top = 34, bottom = h - (narrow ? 78 : 62), s = svg(box, w, h, label);
+    var y = scale(0, maxY, bottom, top), step = (w - left - (narrow ? 4 : 10)) / levels.age_band.length;
+    function x(b) { return left + step * (levels.age_band.indexOf(b) + 0.5) + (narrow ? 0 : 8); }
+    text(s, 0, 14, HOME_AXIS);
+    range(0, maxY, 20).forEach(function (t) { line(s, left, y(t), w, y(t), GRID, 1); text(s, left - 6, y(t) + 4.5, t + "%", { anchor: "end", color: MUTED }); });
+    line(s, left, y(shareAll), w, y(shareAll), INK, 1.5, "6 5");
+    text(s, left + 4, y(shareAll) - 8, "All patients: " + pct(shareAll), { backed: true });
+    var pen = "", path = "";
+    rows.forEach(function (r) {
+      if (r.patients < limits.not_drawn_below) { pen = ""; return; }
+      path += (pen ? "L" : "M") + x(r.age_band) + " " + y(100 * r.not_home / r.patients); pen = "down";
+    });
+    add(s, "path", { d: path, fill: "none", stroke: ageColor("[70-80)"), "stroke-width": 2.5 });
+    rows.forEach(function (r, i) {
+      var cx = x(r.age_band), v = 100 * r.not_home / r.patients;
+      text(s, cx, bottom + 18, narrow ? (lowAge(r.age_band) === 90 ? "90+" : String(lowAge(r.age_band))) : ageShort(r.age_band), { anchor: "middle", color: MUTED });
+      text(s, cx, bottom + (narrow ? 34 + 14 * (i % 2) : 35), int(r.patients), { anchor: "middle", color: MUTED, size: narrow ? 11 : 12.5 });
+      if (r.patients < limits.not_drawn_below) return;
+      mark(s, "circle", cx, y(v), narrow ? 5 : 6, r.patients < limits.small_group_below ? "#FFFFFF" : ageColor(r.age_band));
+      if (narrow) text(s, cx, y(v) - 10, fixed(v, 1), { anchor: "middle", size: 11.5, backed: true });
+      else text(s, cx - 8, y(v) - 9, pct(v), { anchor: "end", backed: true });
+    });
+    text(s, (left + w) / 2, h - 6, narrow ? "Age (lower age of each band) and patients" : "Age (10-year bands) and patients in each band", { anchor: "middle" });
+  }
+  var fig8 = records("figure_8").filter(function (r) { return r.age_band !== "All patients"; });
+  figure("figure_8", "", function (box, w, narrow) { ageLine(box, w, narrow, fig8, 80, "Share not discharged home by age band"); });
+
+  // ---- Correlation matrix: colors blend in Lab, as in the static figure ----
+  function toLab(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var xyz = [(0.4124564 * c[0] + 0.3575761 * c[1] + 0.1804375 * c[2]) / 0.95047, 0.2126729 * c[0] + 0.7151522 * c[1] + 0.072175 * c[2], (0.0193339 * c[0] + 0.119192 * c[1] + 0.9503041 * c[2]) / 1.08883]
+      .map(function (t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; });
+    return [116 * xyz[1] - 16, 500 * (xyz[0] - xyz[1]), 200 * (xyz[1] - xyz[2])];
+  }
+  function fromLab(l) {
+    var fy = (l[0] + 16) / 116, f = [fy + l[1] / 500, fy, fy - l[2] / 200].map(function (t) { return t * t * t > 0.008856 ? t * t * t : (t - 16 / 116) / 7.787; });
+    var X = f[0] * 0.95047, Y = f[1], Z = f[2] * 1.08883;
+    return "rgb(" + [3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z, -0.969266 * X + 1.8760108 * Y + 0.041556 * Z, 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z].map(function (v) {
+      v = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+      return Math.round(255 * Math.min(1, Math.max(0, v)));
+    }).join(",") + ")";
+  }
+  var midLab = toLab(css("--color-correlation-mid")), lowLab = toLab(css("--color-correlation-low")), highLab = toLab(css("--color-correlation-high"));
+  function corColor(r) { var end = r < 0 ? lowLab : highLab, t = Math.abs(r); return fromLab(midLab.map(function (m, i) { return m + (end[i] - m) * t; })); }
+  figure("figure_9", "", function (box, w, narrow) {
+    var v = views.figure_9, n = v.columns.length, left = narrow ? 0 : 250, cell = (w - left) / n, cellH = narrow ? 34 : 54, size = narrow ? 12 : 13;
+    var names = v.columns.map(function (c, i) { return wrap((i + 1) + "  " + c, narrow ? w - 4 : left - 14, size); });
+    var y = 24, tops = names.map(function (l) { var t = y + (narrow ? l.length * 15 + 8 : 0); y = t + Math.max(cellH, narrow ? 0 : l.length * 15 + 4); return t; });
+    var s = svg(box, w, y + 4, "Correlation matrix");
+    v.columns.forEach(function (c, i) { text(s, left + cell * (i + 0.5), 15, String(i + 1), { anchor: "middle", color: MUTED }); });
+    v.rows.forEach(function (row, i) {
+      names[i].forEach(function (l, k) {
+        text(s, narrow ? 0 : (k ? 15 : 0), narrow ? tops[i] - names[i].length * 15 + 9 + k * 15 : tops[i] + cellH / 2 - names[i].length * 7.5 + 11 + k * 15, l, { size: size, color: MUTED });
+      });
+      row.forEach(function (r, j) {
+        add(s, "rect", { x: left + cell * j + 1, y: tops[i] + 1, width: cell - 2, height: cellH - 2, fill: corColor(r) });
+        var shown = r.toFixed(2); if (shown === "-0.00") shown = "0.00";
+        text(s, left + cell * (j + 0.5), tops[i] + cellH / 2 + 4.5, shown.replace("-", "−"), { anchor: "middle", size: size, color: Math.abs(r) > 0.6 ? "#FFFFFF" : INK });
+      });
+    });
+    var l = legend(box, "Correlation"), bar = add(l, "svg", { width: 230, height: 34, role: "img", "aria-label": "Color scale from −1, blue, through 0, white, to 1, red" });
+    for (var i = 0; i < 100; i++) add(bar, "rect", { x: 15 + i * 2, y: 0, width: 2.3, height: 14, fill: corColor(-1 + (i + 0.5) / 50) });
+    [-1, -0.5, 0, 0.5, 1].forEach(function (t) { text(bar, 115 + 100 * t, 29, fixed(t, 1), { anchor: "middle", size: 12, color: MUTED }); });
+  });
+
+  // ---- Figure 5: share not home by age within each diagnosis group ----
+  var fig10 = records("figure_10");
+  function isDrawn(r) { return r.patients >= limits.not_drawn_below; }
+  function isSmall(r) { return isDrawn(r) && r.patients < limits.small_group_below; }
+  figure("figure_10", "", function (box, w, narrow) {
+    var cols = narrow ? 2 : 3, left = 42, gap = 16, pw = (w - left - gap * (cols - 1)) / cols, ph = narrow ? 120 : 145, block = ph + 52, rowsN = Math.ceil(levels.diagnosis_group.length / cols);
+    var s = svg(box, w, 22 + rowsN * block + 22, "Share not discharged home by age, one panel per diagnosis group. Use the arrow keys to move between points."), points = [];
+    text(s, 0, 14, HOME_AXIS);
+    levels.diagnosis_group.forEach(function (g, i) {
+      var x0 = left + (i % cols) * (pw + gap), y0 = 22 + Math.floor(i / cols) * block + 24, y = scale(0, 100, y0 + ph, y0), color = dxColor(g);
+      function x(b) { return x0 + pw * (levels.age_band.indexOf(b) + 0.5) / levels.age_band.length; }
+      text(s, x0, y0 - 8, g, { bold: true });
+      range(0, 100, 25).forEach(function (t) {
+        line(s, x0, y(t), x0 + pw, y(t), GRID, 1);
+        if (i % cols === 0) text(s, left - 6, y(t) + 4, t + "%", { anchor: "end", color: MUTED, size: 12 });
+      });
+      line(s, x0, y(shareAll), x0 + pw, y(shareAll), INK, 1.2, "5 4");
+      levels.age_band.forEach(function (b, k) { if (!narrow || k % 2 === 0) text(s, x(b), y0 + ph + 16, String(lowAge(b)), { anchor: "middle", color: MUTED, size: 11.5 }); });
+      var rows = fig10.filter(function (r) { return r.diagnosis_group === g && isDrawn(r); });
+      var d = rows.map(function (r, k) {
+        var joined = k && levels.age_band.indexOf(r.age_band) === levels.age_band.indexOf(rows[k - 1].age_band) + 1;
+        return (joined ? "L" : "M") + x(r.age_band) + " " + y(100 * r.not_home / r.patients);
+      }).join("");
+      add(s, "path", { d: d, fill: "none", stroke: OUTLINE, "stroke-width": 4 });
+      add(s, "path", { d: d, fill: "none", stroke: color, "stroke-width": 2.4 });
+      rows.forEach(function (r) {
+        var v = 100 * r.not_home / r.patients, p = { x: x(r.age_band), y: y(v), r: 4 };
+        mark(s, "circle", p.x, p.y, p.r, isSmall(r) ? "#FFFFFF" : color);
+        p.title = g + ", age " + ageName(r.age_band);
+        p.facts = [["Patients", int(r.patients)], ["Not discharged home", int(r.not_home) + " (" + pct(v) + ")"]];
+        if (isSmall(r)) p.note = "Small group: " + limits.not_drawn_below + " to " + (limits.small_group_below - 1) + " patients";
+        points.push(p);
+      });
+    });
+    text(s, (left + w) / 2, 22 + rowsN * block + 12, narrow ? "Age band (lower age; 90 = 90 and over)" : "Age band (lower age of each 10-year band; 90 = 90 and over)", { anchor: "middle" });
+    interact(box, s, w, points);
+  });
+
+  // ---- Figure 3: procedures by diagnosis group and admission type ----
+  var fig11 = records("figure_11"), max11 = Math.max.apply(null, fig11.map(function (r) { return r.patients; }));
+  figure("figure_11", "", function (box, w, narrow) {
+    function radius(n) { return (narrow ? 3 : 3.4) + (narrow ? 6 : 7.5) * Math.sqrt(n / max11); }
+    var key = legend(box, page.labels.admission_type);
+    levels.admission_type.forEach(function (t) { swatch(key, SHAPE[t], 6, typeColor(t), t); });
+    sizeLegend(box, radius);
+    var order = fig4.map(function (r) { return r.diagnosis_group; }), rowH = narrow ? 66 : 54, head = narrow ? 14 : 0, top = 26, left = narrow ? 4 : 130, bottom = top + order.length * rowH + 26;
+    var s = svg(box, w, bottom + 44, "Average procedures by diagnosis group and admission type. Use the arrow keys to move between points."), x = scale(0, 3.5, left, w - 14), points = [];
+    text(s, 0, 14, page.labels.diagnosis_group + (narrow ? " (highest average first)" : " (ordered by overall average)"));
+    range(0, 3.5, narrow ? 1 : 0.5).forEach(function (t) { line(s, x(t), top, x(t), bottom, GRID, 1); text(s, x(t), bottom + 17, t.toFixed(1), { anchor: narrow && !t ? "start" : "middle", color: MUTED }); });
+    text(s, narrow ? w / 2 : (left + w) / 2, bottom + 38, PROC_AXIS, { anchor: "middle", size: narrow ? 12.5 : 13 });
+    line(s, x(avgAll), top, x(avgAll), bottom, INK, 1.5, "6 5");
+    order.forEach(function (g, i) {
+      var y0 = top + i * rowH, mid = y0 + head + (rowH - head) / 2, rows = fig11.filter(function (r) { return r.diagnosis_group === g; });
+      var means = rows.map(function (r) { return r.procedures / r.patients; });
+      if (i) line(s, narrow ? 0 : left, y0, w, y0, GRID, 1);
+      text(s, narrow ? 2 : left - 10, narrow ? y0 + 14 : mid + 4.5, g, { anchor: narrow ? "start" : "end", color: MUTED, backed: true });
+      line(s, x(Math.min.apply(null, means)), mid, x(Math.max.apply(null, means)), mid, GRID, 3.5);
+      rows.forEach(function (r) {
+        var m = r.procedures / r.patients, k = levels.admission_type.indexOf(r.admission_type);
+        var p = { x: x(m), y: mid + (k - 1.5) * (rowH - head) * 0.22, r: radius(r.patients) };
+        mark(s, SHAPE[r.admission_type], p.x, p.y, p.r, typeColor(r.admission_type));
+        p.title = g + ", " + r.admission_type;
+        p.facts = [["Patients", int(r.patients)], ["Average procedures", fixed(m, 2)], ["Median procedures", String(r.median_procedures)], ["Against all patients (" + fixed(avgAll, 2) + ")", signed(m - avgAll, 2)]];
+        points.push(p);
+      });
+    });
+    text(s, x(avgAll) + 7, bottom - 7, "All patients: " + fixed(avgAll, 2), { backed: true });
+    interact(box, s, w, points);
+  });
+
+  // ---- Figure 6: both outcomes ----
+  var fig12 = records("figure_12"), max12 = Math.max.apply(null, fig12.map(function (r) { return r.patients; }));
+  var both = fig12.filter(function (r) { return r.above_both; }).sort(function (a, b) { return b.patients - a.patients; });
+  figure("figure_12", "", function (box, w, narrow) {
+    var rmax = narrow ? 17 : 24;
+    function radius(n) { return rmax * Math.sqrt(n / max12); }
+    var h = narrow ? 420 : 500, left = 42, top = 26, bottom = h - 46, s = svg(box, w, h, "Average procedures against share not discharged home. Use the arrow keys to move between points.");
+    var x = scale(0.4, 3.5, left, w - 6), y = scale(5, 71, bottom, top), points = [];
+    text(s, 0, 14, HOME_AXIS);
+    range(10, 70, 10).forEach(function (t) { line(s, left, y(t), w, y(t), GRID, 1); text(s, left - 6, y(t) + 4.5, t + "%", { anchor: "end", color: MUTED }); });
+    range(0.5, 3.5, 0.5).forEach(function (t) { line(s, x(t), top, x(t), bottom, GRID, 1); text(s, x(t), bottom + 17, t.toFixed(1), { anchor: t === 3.5 ? "end" : "middle", color: MUTED }); });
+    text(s, narrow ? w / 2 : (left + w) / 2, bottom + 38, PROC_AXIS, { anchor: "middle", size: narrow ? 12.5 : 13 });
+    line(s, x(avgAll), top, x(avgAll), bottom, INK, 1.5, "6 5");
+    line(s, left, y(shareAll), w, y(shareAll), INK, 1.5, "6 5");
+    text(s, x(avgAll) + 6, bottom - 8, "All patients: " + fixed(avgAll, 2), { size: 12.5, backed: true });
+    text(s, w - 6, y(shareAll) + 17, "All patients: " + pct(shareAll), { size: 12.5, anchor: "end", backed: true });
+    fig12.slice().sort(function (a, b) { return b.patients - a.patients; }).forEach(function (r) {
+      var m = r.procedures / r.patients, v = 100 * r.not_home / r.patients, p = { x: x(m), y: y(v), r: radius(r.patients) };
+      mark(s, SHAPE[r.admission_type], p.x, p.y, p.r, dxColor(r.diagnosis_group), 0.85);
+      p.title = r.diagnosis_group + ", " + r.admission_type;
+      p.facts = [["Patients", int(r.patients)], ["Average procedures", fixed(m, 2)], ["Not discharged home", pct(v)], ["Above both averages", r.above_both ? "Yes" : "No"]];
+      p.n = both.indexOf(r) + 1;
+      points.push(p);
+    });
+    // Each number goes beside its point: right, left, above or below, the first place that covers nothing.
+    var placed = [];
+    points.forEach(function (p) {
+      if (!p.n) return;
+      var spots = [[p.x + p.r + 11, p.y], [p.x - p.r - 11, p.y], [p.x, p.y - p.r - 10], [p.x, p.y + p.r + 10]];
+      var spot = spots.filter(function (c) {
+        return points.every(function (q) { return q === p || Math.hypot(q.x - c[0], q.y - c[1]) > q.r + 7; }) &&
+          placed.every(function (q) { return Math.hypot(q[0] - c[0], q[1] - c[1]) > 15; });
+      })[0] || spots[0];
+      placed.push(spot);
+      text(s, spot[0], spot[1] + 4, String(p.n), { size: 12, bold: true, anchor: "middle" });
+    });
+    interact(box, s, w, points);
+    var key = html("div", box, null, "numbered"); html("strong", key, "Above both averages (patients)");
+    var ol = html("ol", key);
+    both.forEach(function (r) { html("li", ol, r.diagnosis_group + ", " + r.admission_type + " (" + int(r.patients) + ")"); });
+    var dx = legend(box, page.labels.diagnosis_group);
+    levels.diagnosis_group.forEach(function (g) { swatch(dx, "circle", 6, dxColor(g), g); });
+    var ty = legend(box, page.labels.admission_type);
+    levels.admission_type.forEach(function (t) { swatch(ty, SHAPE[t], 6, "#FFFFFF", t); });
+    sizeLegend(box, radius);
+  });
+
+  // ---- Model figures. A mark's depth is that of its patients' dots laid over each other. ----
+  var modelProc = records("model_procedures"), bin = limits.bin_width;
+  function depth(n) { return 0.12 + 0.88 * (1 - Math.pow(0.96, n)); }
+  figure("model_procedures_fit", "", function (box, w, narrow) {
+    var side = Math.min(w - 42, 520), left = 36 + (w - 42 - side) / 2, top = 26, bottom = top + side, s = svg(box, w, bottom + 44, "Predicted against actual procedures");
+    var x = scale(-1.5, 6.5, left, left + side), y = scale(-1.5, 6.5, bottom, top), blue = css("--color-discharge-discharged-home");
+    text(s, left - 36 < 0 ? 0 : left - 36, 14, "Actual procedures (other than lab tests)");
+    range(-1, 6, 1).forEach(function (t) { line(s, x(t), top, x(t), bottom, GRID, 1); text(s, x(t), bottom + 17, fixed(t, 0), { anchor: "middle", color: MUTED }); });
+    range(0, 6, 1).forEach(function (t) { line(s, left, y(t), left + side, y(t), GRID, 1); text(s, left - 8, y(t) + 4.5, String(t), { anchor: "end", color: MUTED }); });
+    modelProc.forEach(function (r) {
+      add(s, "rect", { x: x(r.step * bin), y: y(r.procedures) - 3, width: Math.max(1.4, x(bin) - x(0)), height: 6, fill: blue, "fill-opacity": depth(r.patients).toFixed(3) });
+    });
+    line(s, x(-1.5), y(-1.5), x(6.5), y(6.5), INK, 1.5, "6 5");
+    text(s, left + side / 2, bottom + 38, "Predicted procedures (from the regression)", { anchor: "middle" });
+  });
+  figure("model_procedures_errors", "", function (box, w, narrow) {
+    var h = narrow ? 360 : 440, left = 32, top = 26, bottom = h - 46, s = svg(box, w, h, "Prediction errors against predicted procedures");
+    var x = scale(-1.45, 3.1, left, w - 4), y = scale(-3.3, 6.4, bottom, top), blue = css("--color-discharge-discharged-home");
+    text(s, 0, 14, narrow ? "Prediction error (actual minus predicted)" : "Prediction error (actual minus predicted, procedures)");
+    range(-1, 3, narrow ? 1 : 0.5).forEach(function (t) { line(s, x(t), top, x(t), bottom, GRID, 1); text(s, x(t), bottom + 17, fixed(t, 1), { anchor: "middle", color: MUTED }); });
+    range(-3, 6, 1).forEach(function (t) { line(s, left, y(t), w, y(t), GRID, 1); text(s, left - 6, y(t) + 4.5, fixed(t, 0), { anchor: "end", color: MUTED }); });
+    modelProc.forEach(function (r) {
+      var a = r.step * bin, wide = Math.max(1.4, x(bin) - x(0));
+      add(s, "rect", { x: x(a), y: y(r.procedures - a - bin / 2) - 2, width: wide, height: 4, fill: blue, "fill-opacity": depth(r.patients).toFixed(3) });
+    });
+    line(s, left, y(0), w, y(0), INK, 1.5, "6 5");
+    text(s, (left + w) / 2, bottom + 38, "Predicted procedures (from the regression)", { anchor: "middle" });
+  });
+  var modelHome = records("model_not_home");
+  figure("model_not_home", "", function (box, w, narrow) {
+    var left = 46, ph = narrow ? 150 : 190, block = ph + 40, s = svg(box, w, 20 + 2 * block + 44, "Predicted probability of not going home, by actual discharge"), x = scale(-0.2, 1.1, left, w - 4);
+    var most = Math.max.apply(null, modelHome.map(function (r) { return Math.max(r.home, r.not_home); })), topY = Math.ceil(most / 200) * 200;
+    text(s, 0, 14, "Patients (bars " + bin + " wide)");
+    [["home", "Actually discharged home", "--color-discharge-discharged-home"], ["not_home", "Actually not discharged home", "--color-discharge-not-discharged-home"]].forEach(function (p, i) {
+      var y0 = 20 + i * block + 28, y = scale(0, topY, y0 + ph, y0), color = css(p[2]);
+      text(s, left, y0 - 8, p[1] + " (n = " + int(sum(modelHome, p[0])) + ")", { bold: true });
+      range(0, topY, 1000).forEach(function (t) { line(s, left, y(t), w, y(t), GRID, 1); text(s, left - 6, y(t) + 4.5, int(t), { anchor: "end", color: MUTED }); });
+      modelHome.forEach(function (r) {
+        if (r[p[0]]) add(s, "rect", { x: x(r.step * bin), y: y(r[p[0]]), width: x(bin) - x(0), height: y(0) - y(r[p[0]]), fill: color, stroke: "#FFFFFF", "stroke-width": 0.5 });
+      });
+      line(s, x(0), y0, x(0), y0 + ph, MUTED, 1); line(s, x(1), y0, x(1), y0 + ph, MUTED, 1);
+      line(s, x(limits.cutoff), y0, x(limits.cutoff), y0 + ph, INK, 1.5, "6 5");
+    });
+    var base = 20 + 2 * block - 12;
+    range(-0.2, 1, narrow ? 0.2 : 0.1).forEach(function (t) { text(s, x(t), base + 18, fixed(Math.abs(t) < 1e-9 ? 0 : t, 1), { anchor: "middle", color: MUTED }); });
+    text(s, (left + w) / 2, base + 40, narrow ? "Predicted probability of not going home" : "Predicted probability of not being discharged home (linear probability model)", { anchor: "middle" });
+  });
+
+  // ---- Explorer ----
+  (function () {
+    var cells = records("explorer"), counts = views.explorer.columns.filter(function (c) { return /^patients_with_/.test(c); });
+    cells.forEach(function (c) { c.procedures = counts.reduce(function (t, k, i) { return t + i * c[k]; }, 0); });
+    var dx = document.getElementById("pick-diagnosis"), ty = document.getElementById("pick-type"), rows;
+    levels.diagnosis_group.forEach(function (g) { dx.append(new Option(g, g)); });
+    levels.admission_type.forEach(function (t) { ty.append(new Option(t, t)); });
+    var box = document.querySelector('.plot[data-view="explorer"]'), out = document.getElementById("explorer-summary"), note = document.getElementById("explorer-note"), body = document.getElementById("explorer-rows");
+    function tile(label, value, detail) { var t = html("div", out, null, "tile"); html("span", t, label); html("strong", t, value); html("span", t, detail); }
+    function update() {
+      var chosen = cells.filter(function (c) { return (!dx.value || c.diagnosis_group === dx.value) && (!ty.value || c.admission_type === ty.value); });
+      rows = levels.age_band.map(function (b) {
+        var part = chosen.filter(function (c) { return c.age_band === b; });
+        return { age_band: b, patients: sum(part, "patients"), procedures: sum(part, "procedures"), not_home: sum(part, "not_home") };
+      });
+      var n = sum(chosen, "patients"), m = sum(chosen, "procedures") / n, yes = sum(chosen, "not_home"), v = 100 * yes / n, isAll = !dx.value && !ty.value;
+      out.textContent = "";
+      tile("Patients", int(n), pct(100 * n / all.patients) + " of all patients");
+      tile("Average procedures", fixed(m, 2), isAll ? "all patients" : signed(m - avgAll, 2) + " against all patients (" + fixed(avgAll, 2) + ")");
+      tile("Not discharged home", pct(v), int(yes) + " patients" + (isAll ? "" : "; " + signed(v - shareAll, 1) + " points against all patients (" + pct(shareAll) + ")"));
+      tile("Above both averages", isAll ? "–" : m > avgAll && v > shareAll ? "Yes" : "No", isAll ? "choose a group to compare" : (m > avgAll ? "above" : "below") + " on procedures, " + (v > shareAll ? "above" : "below") + " on not going home");
+      var out30 = rows.filter(function (r) { return !isDrawn(r); }), hollow = rows.some(isSmall);
+      note.textContent = (out30.length ? "Not drawn, fewer than " + limits.not_drawn_below + " patients: ages " + out30.map(function (r) { return ageName(r.age_band) + " (" + r.patients + ")"; }).join(", ") + ". " : "Every age band has at least " + limits.not_drawn_below + " patients. ") +
+        (hollow ? "Hollow points: " + limits.not_drawn_below + " to " + (limits.small_group_below - 1) + " patients." : "");
+      body.textContent = "";
+      rows.forEach(function (r) {
+        var tr = html("tr", body), few = !isDrawn(r), th = html("th", tr, ageName(r.age_band)); th.scope = "row";
+        [int(r.patients), r.patients ? fixed(r.procedures / r.patients, 2) : "–", int(r.not_home), r.patients ? pct(100 * r.not_home / r.patients) : "–", few ? "Yes" : ""].forEach(function (t) { html("td", tr, t, "num"); });
+        if (few) tr.className = "few";
+      });
+      if (box.redraw) box.redraw();
+    }
+    update();
+    figure("explorer", "", function (b, w, narrow) { ageLine(b, w, narrow, rows, 100, "Share not discharged home by age band for the chosen group"); });
+    dx.addEventListener("change", update); ty.addEventListener("change", update);
+  })();
+
+  // ---- Numbers in figure titles and notes, worked out from the same data ----
+  var withPatients = fig10.filter(function (r) { return r.patients > 0; }), hidden = withPatients.filter(function (r) { return !isDrawn(r); });
+  var oldest = levels.diagnosis_group.map(function (g) { return fig10.filter(function (r) { return r.diagnosis_group === g && isDrawn(r); }).pop(); });
+  var oldestShares = oldest.map(function (r) { return 100 * r.not_home / r.patients; });
+  var not90 = oldest.filter(function (r) { return lowAge(r.age_band) !== 90; })[0];
+  var facts = {
+    source: "Source: " + page.source, all: int(all.patients), cutoff: String(limits.cutoff), bin: String(bin),
+    youngest: int(fig8[0].patients), second: int(fig8[1].patients),
+    oldestLow: fixed(Math.min.apply(null, oldestShares), 0), oldestHigh: fixed(Math.max.apply(null, oldestShares), 0),
+    hiddenCells: String(hidden.length), usedCells: String(withPatients.length), hiddenPatients: int(sum(hidden, "patients")), emptyCells: String(fig10.length - withPatients.length),
+    shownPatients: int(all.patients - sum(hidden, "patients")), hollow: String(fig10.filter(isSmall).length),
+    not90Group: not90.diagnosis_group, not90Age: ageName(not90.age_band),
+    not90Patients: String(fig10.filter(function (r) { return r.diagnosis_group === not90.diagnosis_group && lowAge(r.age_band) === 90; })[0].patients),
+    smallestDot: int(Math.min.apply(null, fig11.map(function (r) { return r.patients; }))), largestDot: int(max11)
+  };
+  document.querySelectorAll("[data-f]").forEach(function (spot) {
+    var value = facts[spot.dataset.f];
+    if (value === undefined) { value = "missing: " + spot.dataset.f; spot.className = "missing"; }
+    spot.textContent = value;
+  });
 })();
 </script>
 </body>

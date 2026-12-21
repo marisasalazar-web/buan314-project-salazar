@@ -1,34 +1,34 @@
-run_all.R started 2026-12-20 20:02:46 PST on R 4.6.1 (aarch64-apple-darwin23)
+run_all.R started 2026-12-20 20:12:00 PST on R 4.6.1 (aarch64-apple-darwin23)
 13 numbered scripts to run.
 
 [ 1/13] 01_download_data.R               running...
-[ 1/13] 01_download_data.R               done in 1.8 s
+[ 1/13] 01_download_data.R               done in 1.7 s
 [ 2/13] 02_audit_raw_data.R              running...
-[ 2/13] 02_audit_raw_data.R              done in 8.4 s
+[ 2/13] 02_audit_raw_data.R              done in 9.5 s
 [ 3/13] 03_clean_data.R                  running...
-[ 3/13] 03_clean_data.R                  done in 3.4 s
+[ 3/13] 03_clean_data.R                  done in 4.6 s
 [ 4/13] 04_validate_data.R               running...
-[ 4/13] 04_validate_data.R               done in 2.4 s
+[ 4/13] 04_validate_data.R               done in 2.2 s
 [ 5/13] 05_explore.R                     running...
-[ 5/13] 05_explore.R                     done in 2.9 s
+[ 5/13] 05_explore.R                     done in 3.0 s
 [ 6/13] 06_check_figure_style.R          running...
-[ 6/13] 06_check_figure_style.R          done in 2.8 s
+[ 6/13] 06_check_figure_style.R          done in 3.4 s
 [ 7/13] 07_figures.R                     running...
-[ 7/13] 07_figures.R                     done in 4.5 s
+[ 7/13] 07_figures.R                     done in 4.2 s
 [ 8/13] 08_candidate_predictors.R        running...
 [ 8/13] 08_candidate_predictors.R        done in 1.5 s
 [ 9/13] 09_regression_procedures.R       running...
-[ 9/13] 09_regression_procedures.R       done in 5.4 s
+[ 9/13] 09_regression_procedures.R       done in 4.5 s
 [10/13] 10_classification_not_home.R     running...
-[10/13] 10_classification_not_home.R     done in 2.9 s
+[10/13] 10_classification_not_home.R     done in 2.8 s
 [11/13] 11_case_predictions.R            running...
-[11/13] 11_case_predictions.R            done in 1.4 s
+[11/13] 11_case_predictions.R            done in 1.3 s
 [12/13] 12_report_inputs.R               running...
-[12/13] 12_report_inputs.R               done in 1.6 s
+[12/13] 12_report_inputs.R               done in 1.5 s
 [13/13] 13_interactive_data.R            running...
-[13/13] 13_interactive_data.R            done in 1.6 s
+[13/13] 13_interactive_data.R            done in 1.8 s
 
-All 13 scripts finished in 40.5 seconds (0.7 minutes).
+All 13 scripts finished in 42.0 seconds (0.7 minutes).
 Files written by this run (87), plus output/run_log.txt:
   data/processed/diabetes_first_stays.csv
   data/processed/diabetes_first_stays.rds
