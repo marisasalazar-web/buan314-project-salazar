@@ -1,8 +1,6 @@
 # 13_interactive_data.R
 # Builds, from the processed data, the data the interactive report needs and saves
-# it in two places:
-#   docs/index.html       the marked block between BEGIN PAGE DATA and END PAGE DATA
-#   docs/page_data.json   the same data as a separate file (the page does not read it)
+# it inside docs/index.html, in the marked block between BEGIN PAGE DATA and END PAGE DATA.
 # The views are those listed in documentation/interactive_plan.md: Figures 4, 5, 8, 9,
 # 10, 11 and 12, and the explorer.
 #
@@ -23,7 +21,6 @@
 #   source("scripts/13_interactive_data.R")
 
 d <- readRDS(file.path("data", "processed", "diabetes_first_stays.rds"))
-out_file <- file.path("docs", "page_data.json")
 page_file <- file.path("docs", "index.html")
 static_dir <- file.path("report", "static")
 log_file <- file.path("documentation", "wrangling_log.md")
@@ -191,7 +188,6 @@ json <- gsub("</", "<\\/", json, fixed = TRUE)                # nothing in the d
 json <- gsub('],[', '],\n[', json, fixed = TRUE)            # one record per line, easier to read
 json <- gsub('("figure_|"explorer"|"numbers":|"tables":|"equations":)', "\n\\1", json)
 save_text <- function(x, f) { con <- file(f, open = "wb"); writeLines(enc2utf8(x), con, sep = "\n", useBytes = TRUE); close(con) }
-save_text(json, out_file)
 save_text(c(top, '<script id="page-data" type="application/json">', json, "</script>", bottom), page_file)
 
 # ---- Record the summarizing and rounding in the wrangling log --------------------------------
@@ -200,7 +196,7 @@ drawn <- fig10$patients >= not_drawn_below
 one <- sum(explorer$patients == 1); under <- explorer$patients < not_drawn_below
 entry <- function(...) paste0("| ", paste(c(...), collapse = " | "), " |")
 block <- c(begin, "## Data for the interactive report", "",
-  sprintf("Written into the marked block of `docs/index.html`, and to `docs/page_data.json`, by scripts/13_interactive_data.R from the %s processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all %s patients. No identifier or code column is included. The numbers, result tables and equations in the page's text are copied from the files script 12 writes for the LaTeX report, with the same rounding.", int(nrow(d)), int(nrow(d))), "",
+  sprintf("Written into the marked block of `docs/index.html` by scripts/13_interactive_data.R from the %s processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all %s patients. No identifier or code column is included. The numbers, result tables and equations in the page's text are copied from the files script 12 writes for the LaTeX report, with the same rounding.", int(nrow(d)), int(nrow(d))), "",
   "| View | How it was summarized | Rounding | Rows used | Records saved |", "|---|---|---|---:|---:|",
   entry("Figure 4", "Patients and total procedures per `diagnosis_group`, ranked by average, plus all patients", "None: whole-number totals", int(nrow(d)), nrow(fig4)),
   entry("Figure 5", "Patients and patients not home per `diagnosis_group`, ranked by share, plus all patients", "None: whole-number totals", int(nrow(d)), nrow(fig5)),
@@ -223,4 +219,4 @@ save_text(log, log_file)
 records <- vapply(page$views, function(v) length(v$rows), 1L)
 cat(sprintf("%-10s %4d records\n", names(records), records), sep = "")
 cat(sprintf("%d numbers, %d tables, %d equations for the text\n", length(numbers), length(tables), length(equations)))
-cat(sprintf("%s: %s bytes\n", c(out_file, page_file), int(file.size(c(out_file, page_file)))), sep = "")
+cat(sprintf("%s: %s bytes\n", page_file, int(file.size(page_file))))
