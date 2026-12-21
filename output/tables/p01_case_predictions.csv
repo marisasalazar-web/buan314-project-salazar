@@ -1,0 +1,4 @@
+"case","age_band","diagnosis_group","admission_type","prior_inpatient_visits","prior_outpatient_visits","prior_emergency_visits","predicted_procedures","predicted_probability_not_home","values_outside_data_range","patients_same_age_diagnosis_admission","patients_same_on_all_six_predictors"
+"Case 1: older injury patient","[80-90)","Injury","Emergency",1,0,0,0.9877,0.8026,"none",597,28
+"Case 2: planned heart procedure","[60-70)","Circulatory","Elective",0,0,0,2.8776,0.1971,"none",1187,947
+"Case 3: middle-aged respiratory patient with prior admissions","[50-60)","Respiratory","Emergency",2,0,1,0.5987,0.2238,"none",1099,7
