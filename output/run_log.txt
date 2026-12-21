@@ -1,0 +1,93 @@
+run_all.R started 2026-12-20 18:57:17 PST on R 4.6.1 (aarch64-apple-darwin23)
+11 numbered scripts to run.
+
+[ 1/11] 01_download_data.R               running...
+[ 1/11] 01_download_data.R               done in 1.5 s
+[ 2/11] 02_audit_raw_data.R              running...
+[ 2/11] 02_audit_raw_data.R              done in 7.2 s
+[ 3/11] 03_clean_data.R                  running...
+[ 3/11] 03_clean_data.R                  done in 3.0 s
+[ 4/11] 04_validate_data.R               running...
+[ 4/11] 04_validate_data.R               done in 2.0 s
+[ 5/11] 05_explore.R                     running...
+[ 5/11] 05_explore.R                     done in 2.5 s
+[ 6/11] 06_check_figure_style.R          running...
+[ 6/11] 06_check_figure_style.R          done in 2.2 s
+[ 7/11] 07_figures.R                     running...
+[ 7/11] 07_figures.R                     done in 3.8 s
+[ 8/11] 08_candidate_predictors.R        running...
+[ 8/11] 08_candidate_predictors.R        done in 1.3 s
+[ 9/11] 09_regression_procedures.R       running...
+[ 9/11] 09_regression_procedures.R       done in 4.1 s
+[10/11] 10_classification_not_home.R     running...
+[10/11] 10_classification_not_home.R     done in 2.5 s
+[11/11] 11_case_predictions.R            running...
+[11/11] 11_case_predictions.R            done in 1.2 s
+
+All 11 scripts finished in 31.2 seconds (0.5 minutes).
+Files written by this run (65), plus output/run_log.txt:
+  data/processed/diabetes_first_stays.csv
+  data/processed/diabetes_first_stays.rds
+  documentation/data_audit.md
+  documentation/data_provenance.md
+  documentation/wrangling_log.md
+  output/figure_style.css
+  output/figures/c01_not_home_predicted_probability.pdf
+  output/figures/c01_not_home_predicted_probability.png
+  output/figures/q04_procedures_by_diagnosis.pdf
+  output/figures/q04_procedures_by_diagnosis.png
+  output/figures/q05_not_home_by_diagnosis.pdf
+  output/figures/q05_not_home_by_diagnosis.png
+  output/figures/q08_not_home_by_age.pdf
+  output/figures/q08_not_home_by_age.png
+  output/figures/q09e_correlation_heatmap.pdf
+  output/figures/q09e_correlation_heatmap.png
+  output/figures/q10_not_home_by_diagnosis_and_age.pdf
+  output/figures/q10_not_home_by_diagnosis_and_age.png
+  output/figures/q11_procedures_by_diagnosis_and_type.pdf
+  output/figures/q11_procedures_by_diagnosis_and_type.png
+  output/figures/q12_both_outcomes_diagnosis_and_type.pdf
+  output/figures/q12_both_outcomes_diagnosis_and_type.png
+  output/figures/r01_procedures_predicted_vs_actual.pdf
+  output/figures/r01_procedures_predicted_vs_actual.png
+  output/figures/r02_procedures_errors_vs_predicted.pdf
+  output/figures/r02_procedures_errors_vs_predicted.png
+  output/figures/style_color_vision_check.pdf
+  output/figures/style_color_vision_check.png
+  output/figures/style_sample.pdf
+  output/figures/style_sample.png
+  output/tables/c01_not_home_estimates.csv
+  output/tables/c02_not_home_fit.csv
+  output/tables/c03_not_home_confusion.csv
+  output/tables/c04_not_home_equation.txt
+  output/tables/m01_candidate_evidence.csv
+  output/tables/m02_candidate_group_averages.csv
+  output/tables/m03_candidate_pairs.csv
+  output/tables/p01_case_predictions.csv
+  output/tables/q01a_procedures_distribution.csv
+  output/tables/q01b_procedures_summary.csv
+  output/tables/q02a_not_home_share.csv
+  output/tables/q02b_not_home_by_destination.csv
+  output/tables/q03_patients_per_group.csv
+  output/tables/q04_procedures_by_diagnosis.csv
+  output/tables/q05_not_home_by_diagnosis.csv
+  output/tables/q06_outcomes_by_admission_type.csv
+  output/tables/q07a_procedures_by_age.csv
+  output/tables/q07b_procedures_age_correlation.csv
+  output/tables/q08_not_home_by_age.csv
+  output/tables/q09a_correlation_matrix.csv
+  output/tables/q09b_correlation_matrix_no_high_visits.csv
+  output/tables/q09c_not_home_by_procedures.csv
+  output/tables/q09d_outcomes_by_any_prior_visit.csv
+  output/tables/q09e_correlation_matrix_all_numeric.csv
+  output/tables/q09f_pairs_at_least_0.2.csv
+  output/tables/q10_not_home_by_diagnosis_and_age.csv
+  output/tables/q11_procedures_by_diagnosis_and_type.csv
+  output/tables/q12a_both_outcomes_single_groups.csv
+  output/tables/q12b_both_outcomes_diagnosis_and_type.csv
+  output/tables/q12c_both_outcomes_diagnosis_and_age.csv
+  output/tables/r01_procedures_estimates.csv
+  output/tables/r02_procedures_fit.csv
+  output/tables/r03_procedures_equation.txt
+  output/tables/style_color_vision_pairs.csv
+  output/tables/style_colors.csv
