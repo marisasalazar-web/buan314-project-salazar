@@ -22,9 +22,9 @@
   --color-diagnosis-neoplasms: #000000;
   --color-diagnosis-other: #C8C8C8;
   /* Admission type */
-  --color-admission-emergency: #D55E00;
-  --color-admission-urgent: #E69F00;
-  --color-admission-elective: #0072B2;
+  --color-admission-emergency: #2A0F55;
+  --color-admission-urgent: #5E3D9E;
+  --color-admission-elective: #9A80D4;
   --color-admission-not-recorded: #C8C8C8;
   /* Discharge (yes/no target) */
   --color-discharge-discharged-home: #0072B2;

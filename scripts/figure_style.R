@@ -33,12 +33,19 @@ colors_diagnosis <- c(
   Neoplasms       = okabe_ito[["black"]],
   Other           = neutral_gray)
 
-# Admission type, grouped.
+# Admission type, grouped. These must not reuse a diagnosis color (all eight
+# Okabe-Ito colors are taken), or a reader moving between figures could read an
+# admission type as a diagnosis group. The three recorded types are ordered by
+# urgency, so they take three steps of one purple, darkest for Emergency; purple
+# is not used for any diagnosis group. Not recorded stays gray, as for Other.
 colors_admission_type <- c(
-  Emergency      = okabe_ito[["vermillion"]],
-  Urgent         = okabe_ito[["orange"]],
-  Elective       = okabe_ito[["blue"]],
+  Emergency      = "#2A0F55",
+  Urgent         = "#5E3D9E",
+  Elective       = "#9A80D4",
   "Not recorded" = neutral_gray)
+# Admission type also has a fixed shape (filled shapes 21-24), used in every
+# figure that shows it, so it never depends on color alone.
+shapes_admission_type <- c(Emergency = 21, Urgent = 22, Elective = 24, "Not recorded" = 23)   # circle, square, triangle, diamond
 
 # Yes/no target. The data store 0 and 1; not_home_label() turns them into these names.
 colors_not_home <- c(
