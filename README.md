@@ -47,11 +47,11 @@ You need only R and RStudio installed.
 
 1. **Get the project.** On the GitHub page, click **Code → Download ZIP** and unzip it (or clone the repository).
 2. **Open it.** Double-click `buan314-project-salazar.Rproj`. RStudio opens in the project folder, and renv starts by itself; the first time, it may install renv.
-3. **Install the recorded packages.** In the RStudio Console, type `renv::restore()` and answer `Y`. This installs the exact package versions in `renv.lock` into the project only.
+3. **Install the recorded packages.** In the RStudio Console, type `renv::restore()` and answer `Y`. This installs the exact package versions in `renv.lock` into the project only. Some of these versions may have to be built from source, which needs developer tools: Xcode Command Line Tools on a Mac (run `xcode-select --install` in Terminal) or Rtools on Windows (https://cran.r-project.org/bin/windows/Rtools/). In a test on 2026-12-20, six packages (S7, vctrs, systemfonts, ggplot2, textshaping, ragg) were built this way on a Mac.
 4. **Run the analysis.** In the Console, type `source("run_all.R")`. Each numbered script runs in order, in its own fresh R session, and a line appears as each one finishes. The run stops and names the script if anything fails.
 5. **Check the result.** The last lines say "All 11 scripts finished" and list every file written. The same list is saved in `output/run_log.txt`. Tables are in `output/tables`, figures in `output/figures`.
 
-**Expected run time:** about 35 seconds for step 4 (32.3 seconds on the author's Mac, Apple silicon, R 4.6.1, including R's start-up). Step 3 depends on your internet connection and was not timed.
+**Expected run time:** about 35 seconds for step 4 (32.3 seconds on the author's Mac, Apple silicon, R 4.6.1, including R's start-up). Step 3 took 95 seconds in a fresh copy on the same Mac, including building six packages from source; it depends on your internet connection and computer.
 
 Running everything again rewrites the outputs with the same results. The only differences are the creation dates stored inside the PDF figures, and the "Last verified" time in `documentation/data_provenance.md`. The files in `data/raw` are never changed.
 
