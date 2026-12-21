@@ -83,6 +83,7 @@ Entries for 2026-12-20 were written by the assistant (Claude, in the Claude desk
 | 2026-12-20 | "Turn on Pages" | Turned on GitHub Pages for the docs folder of the main branch. The live page is identical to docs/index.html. Added the link to the README. | README.md, documentation/prompt_log.md (and the repository's Pages setting on GitHub) |
 | 2026-12-20 | "Remove the note" | Removed the red "not yet published" note beside the interactive report's address on the LaTeX title page, here and in the buan314-report-salazar repository. | report/static/sections/00_title_page.tex, documentation/prompt_log.md |
 | 2026-12-20 | "Context: My interactive report is published at https://marisasalazar-web.github.io/buan314-project-salazar/ Ask: Fetch the published page and check that it is the same version as docs/index.html in my project, and that every link on it works. Constraints: Report only. Verify: List each link with working or broken beside it." | The published page is identical to docs/index.html. Tested all 61 links (57 within the page, 4 to other sites) and reported each one. Nothing in the report was changed. | documentation/prompt_log.md |
+| 2026-12-20 | "added, how do i link to readme?" (after saving the Overleaf PDF in report/) | Linked report/BUAN314_report_overleaf.pdf in the README's deliverables table and committed the PDF. | README.md, report/BUAN314_report_overleaf.pdf, documentation/prompt_log.md |
 
 ## Part 2 loops
 

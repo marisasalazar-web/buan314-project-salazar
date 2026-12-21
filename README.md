@@ -4,7 +4,7 @@
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | *[ADD LINK to the compiled PDF]* LaTeX source: `report/static/main.tex` |
+| Static report (PDF) | [report/BUAN314_report_overleaf.pdf](report/BUAN314_report_overleaf.pdf) (compiled in Overleaf). LaTeX source: `report/static/main.tex` |
 | Interactive report | https://marisasalazar-web.github.io/buan314-project-salazar/ (the file `docs/index.html`, served by GitHub Pages) |
 | Recording | *[ADD LINK]* |
 | Proposal | [documentation/proposal.md](documentation/proposal.md) |
