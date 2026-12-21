@@ -50,41 +50,51 @@
   color-scheme: light;
 }
 
+/* Page theme: pastel green. The figures keep the project colors above. */
+:root {
+  --page: #F5FBF6;
+  --panel: #E3F3E7;
+  --band: #CBE7D3;
+  --line: #B5D8C0;
+  --accent: #7DB892;
+  --heading: #1F4D36;
+  --link: #17633F;
+}
+
 /* Page */
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--fig-background); color: var(--fig-ink); font: var(--fig-font-size)/1.6 var(--fig-font-family); }
-a { color: var(--color-discharge-discharged-home); }
-a:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 3px solid var(--color-discharge-discharged-home); outline-offset: 2px; }
+body { margin: 0; background: var(--page); color: var(--fig-ink); font: var(--fig-font-size)/1.6 var(--fig-font-family); }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible, .scroll:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 code { font-size: .9em; overflow-wrap: anywhere; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--fig-background); padding: .5rem; }
-.layout { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.layout { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1.25rem 4rem; }
 main { max-width: 46rem; min-width: 0; }
 
 /* Title */
-header.title { padding: 3rem 0 1.5rem; border-bottom: 3px solid var(--color-age-80-90); margin-bottom: 1.5rem; }
-h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; margin: 0 0 1rem; max-width: 30em; text-wrap: balance; }
+header.title { padding: 2.5rem 2rem 1.75rem; background: var(--band); border-radius: 12px; margin-bottom: 2rem; }
+h1 { color: var(--heading); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; margin: 0 0 1rem; max-width: 30em; text-wrap: balance; }
 header.title p { margin: .2rem 0; }
 header.title dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; margin: 1rem 0 0; }
-header.title dt { color: var(--fig-ink-muted); }
+header.title dt { color: var(--heading); }
 header.title dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Headings and text */
 section { margin-bottom: 3rem; }
-h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .75rem; padding-top: .5rem; color: var(--color-age-80-90); }
-h3 { font-size: var(--fig-title-font-size); line-height: 1.3; margin: 2rem 0 .5rem; }
+h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .75rem; padding: .5rem 0 .4rem; color: var(--heading); border-bottom: 3px solid var(--accent); }
+h3 { color: var(--heading); font-size: var(--fig-title-font-size); line-height: 1.3; margin: 2rem 0 .5rem; }
 p { margin: 0 0 1rem; }
 ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
 li { margin-bottom: .4rem; }
 .refs p { padding-left: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
-.todo { border: 1px dashed var(--color-diagnosis-musculoskeletal); padding: 0 .4rem; font-size: .9em; }
 [data-v] { white-space: nowrap; }
 .missing { background: var(--color-correlation-high); color: #FFFFFF; }
 
 /* Contents */
-nav.toc { font-size: 15px; margin-bottom: 2rem; border: 1px solid var(--fig-grid); padding: .75rem 1rem; }
-nav.toc summary { font-weight: bold; cursor: pointer; padding: .25rem 0; }
+nav.toc { font-size: 15px; margin-bottom: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .75rem 1rem; }
+nav.toc summary { color: var(--heading); font-weight: bold; cursor: pointer; padding: .25rem 0; }
 nav.toc ol { list-style: none; padding: 0; margin: .25rem 0 0; }
 nav.toc ol ol { padding-left: 1rem; }
 nav.toc li { margin: 0; }
@@ -92,37 +102,37 @@ nav.toc a { display: block; padding: .3rem 0; line-height: 1.35; text-decoration
 nav.toc a:hover { text-decoration: underline; }
 
 /* Tables */
-table { border-collapse: collapse; width: 100%; font-size: var(--fig-axis-font-size); line-height: 1.4; border-top: 2px solid var(--fig-ink); border-bottom: 2px solid var(--fig-ink); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fig-axis-font-size); line-height: 1.4; background: var(--fig-background); border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
 caption, figcaption { text-align: left; font-size: 15px; line-height: 1.45; }
 .caption { margin: 1.5rem 0 .5rem; font-size: 15px; }
-th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid var(--fig-grid); }
-thead th { border-bottom: 1px solid var(--fig-ink); vertical-align: bottom; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }
+thead th { background: var(--band); color: var(--heading); border-bottom: 1px solid var(--accent); vertical-align: bottom; }
 tbody th { font-weight: normal; }
-tbody tr.group th { font-style: italic; padding-top: .8rem; }
-tbody tr.total > * { border-top: 1px solid var(--fig-ink); }
+tbody tr.group th { font-style: italic; background: var(--panel); }
+tbody tr.total > * { border-top: 1px solid var(--accent); background: var(--panel); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .scroll { overflow-x: auto; margin-bottom: 1.5rem; }
 .scroll.wide table { min-width: 60rem; }
 .note { font-size: 14px; color: var(--fig-ink-muted); }
-details.appendix > summary { cursor: pointer; padding: .6rem 0; font-weight: bold; }
+details.appendix > summary { color: var(--heading); cursor: pointer; padding: .6rem 0; font-weight: bold; }
 
 /* Equations: each term stays whole and the line wraps between terms */
-.equation { font-size: 15px; background: #FAFAFA; border-left: 4px solid var(--color-age-40-50); padding: .75rem 1rem; margin: 0 0 1.25rem; }
+.equation { font-size: 15px; background: var(--panel); border-left: 4px solid var(--accent); padding: .75rem 1rem; margin: 0 0 1.25rem; }
 .equation span { white-space: nowrap; }
 .equation .left { font-weight: bold; }
 
 /* Figures: placeholders until each one is drawn */
 figure { margin: 1.75rem 0; }
-.placeholder { display: grid; place-content: center; text-align: center; min-height: 16rem; padding: 1rem; margin-bottom: .6rem; border: 2px dashed var(--fig-outline); background: #FAFAFA; color: var(--fig-ink-muted); }
+.placeholder { display: grid; place-content: center; text-align: center; min-height: 16rem; padding: 1rem; margin-bottom: .6rem; border: 2px dashed var(--accent); border-radius: 12px; background: var(--panel); color: var(--fig-ink-muted); }
 .placeholder strong { color: var(--fig-ink); }
 
 @media (min-width: 64rem) {
   .layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; }
   header.title { grid-column: 1 / -1; }
-  nav.toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; border: 0; padding: 0; }
+  nav.toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
 }
 @media (max-width: 40rem) {
-  header.title { padding-top: 1.5rem; }
+  header.title { padding: 1.5rem 1.25rem 1rem; }
   header.title dl { grid-template-columns: 1fr; gap: 0; }
   header.title dd { margin-bottom: .5rem; }
   table { font-size: 13px; }
@@ -143,7 +153,6 @@ figure { margin: 1.75rem 0; }
   <p>December 20, 2026</p>
   <dl>
     <dt>Repository</dt><dd><a href="https://github.com/marisasalazar-web/buan314-project-salazar">https://github.com/marisasalazar-web/buan314-project-salazar</a></dd>
-    <dt>Recording</dt><dd><span class="todo">add link</span></dd>
   </dl>
   <noscript><p><strong>The numbers, tables and figures on this page need JavaScript, which is turned off in this browser.</strong></p></noscript>
 </header>
@@ -468,7 +477,7 @@ figure { margin: 1.75rem 0; }
 <p>I used Claude (Anthropic), in the Claude desktop app, throughout this project. The prompt log (<code>prompt_log.md</code> in the <code>documentation</code> folder) lists the prompts, what the assistant did and which files changed.</p>
 <p><strong>What the assistant did.</strong> It profiled candidate datasets, critiqued drafts of the problem statements, wrote and ran the R scripts, audited the raw data, proposed cleaning options, drew the figures, fitted the models I specified, and set up the repository and its documentation. It also drafted the text of this report from the project's saved tables and from my written findings and model interpretation.</p>
 <p><strong>What I did.</strong> I chose the dataset after the assistant compared two candidates, along with the decision-maker and both targets; wrote the problem statements; approved each cleaning step; wrote my expectations before the summaries and models were run; wrote the findings in the exploration plan and the first interpretation of the models; and chose the predictors, comparison groups, figure titles and three cases.</p>
-<p><strong>How the work was checked.</strong> Automated tests compare the processed data with the codebook and wrangling log. Model results were recomputed from the saved estimates in a second language, Python. A fresh copy of the repository reproduced all outputs. <span class="todo">Marisa: confirm this statement is accurate, and add in your own words how you checked and changed the drafted report text.</span></p>
+<p><strong>How the work was checked.</strong> Automated tests compare the processed data with the codebook and wrangling log. Model results were recomputed from the saved estimates in a second language, Python. A fresh copy of the repository reproduced all outputs.</p>
 </section>
 
 </main>
