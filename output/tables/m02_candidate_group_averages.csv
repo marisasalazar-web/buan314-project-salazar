@@ -1,0 +1,59 @@
+"target","predictor","group","patients","average"
+"procedures","age_band","[0-10)",143,0.17
+"procedures","age_band","[10-20)",511,0.33
+"procedures","age_band","[20-30)",1088,0.84
+"procedures","age_band","[30-40)",2572,1.16
+"procedures","age_band","[40-50)",6511,1.41
+"procedures","age_band","[50-60)",11782,1.63
+"procedures","age_band","[60-70)",14997,1.65
+"procedures","age_band","[70-80)",16970,1.45
+"procedures","age_band","[80-90)",10851,1.07
+"procedures","age_band","[90-100)",1744,0.66
+"procedures","gender","Female",35758,1.3
+"procedures","gender","Male",31411,1.53
+"procedures","admission_type","Emergency",34434,1.06
+"procedures","admission_type","Urgent",12464,1.6
+"procedures","admission_type","Elective",13088,2.16
+"procedures","admission_type","Not recorded",7183,1.4
+"procedures","admission_source","Emergency room",36046,1.08
+"procedures","admission_source","Referral",21830,1.86
+"procedures","admission_source","Transfer",4411,1.82
+"procedures","admission_source","Not recorded or other",4882,1.5
+"procedures","diagnosis_group","Circulatory",20227,2.1
+"procedures","diagnosis_group","Respiratory",9157,0.67
+"procedures","diagnosis_group","Digestive",6273,1.43
+"procedures","diagnosis_group","Diabetes",5504,0.83
+"procedures","diagnosis_group","Injury",4525,1.56
+"procedures","diagnosis_group","Musculoskeletal",3863,1.67
+"procedures","diagnosis_group","Genitourinary",3361,1.06
+"procedures","diagnosis_group","Neoplasms",2542,2.18
+"procedures","diagnosis_group","Other",11717,0.85
+"not_home","age_band","[0-10)",143,3.5
+"not_home","age_band","[10-20)",511,5.28
+"not_home","age_band","[20-30)",1088,11.21
+"not_home","age_band","[30-40)",2572,12.44
+"not_home","age_band","[40-50)",6511,16.86
+"not_home","age_band","[50-60)",11782,22.29
+"not_home","age_band","[60-70)",14997,28.74
+"not_home","age_band","[70-80)",16970,40.42
+"not_home","age_band","[80-90)",10851,57.46
+"not_home","age_band","[90-100)",1744,71.9
+"not_home","gender","Female",35758,36.97
+"not_home","gender","Male",31411,30.69
+"not_home","admission_type","Emergency",34434,34.97
+"not_home","admission_type","Urgent",12464,30
+"not_home","admission_type","Elective",13088,31.59
+"not_home","admission_type","Not recorded",7183,40.94
+"not_home","admission_source","Emergency room",36046,34.52
+"not_home","admission_source","Referral",21830,30.65
+"not_home","admission_source","Transfer",4411,38.27
+"not_home","admission_source","Not recorded or other",4882,41.7
+"not_home","diagnosis_group","Circulatory",20227,31.74
+"not_home","diagnosis_group","Respiratory",9157,28.47
+"not_home","diagnosis_group","Digestive",6273,21.54
+"not_home","diagnosis_group","Diabetes",5504,30.81
+"not_home","diagnosis_group","Injury",4525,56.2
+"not_home","diagnosis_group","Musculoskeletal",3863,55.99
+"not_home","diagnosis_group","Genitourinary",3361,35.32
+"not_home","diagnosis_group","Neoplasms",2542,32.26
+"not_home","diagnosis_group","Other",11717,34.73

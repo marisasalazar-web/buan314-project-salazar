@@ -1,0 +1,19 @@
+"target","predictor","kind","measure","value","size_0_to_1","highest_group","lowest_group","gap","gap_unit","patients"
+"not_home","age_band","Category","Correlation ratio (eta)",0.32,0.32,"[90-100) (71.90, n = 1744)","[0-10) (3.50, n = 143)",68.4,"percentage points",67169
+"not_home","age_midpoint","Number","Correlation",0.303,0.303,"","",,"",67169
+"not_home","diagnosis_group","Category","Correlation ratio (eta)",0.192,0.192,"Injury (56.20, n = 4525)","Digestive (21.54, n = 6273)",34.66,"percentage points",67169
+"not_home","gender","Category","Correlation ratio (eta)",0.066,0.066,"Female (36.97, n = 35758)","Male (30.69, n = 31411)",6.28,"percentage points",67169
+"not_home","admission_type","Category","Correlation ratio (eta)",0.066,0.066,"Not recorded (40.94, n = 7183)","Urgent (30.00, n = 12464)",10.94,"percentage points",67169
+"not_home","admission_source","Category","Correlation ratio (eta)",0.064,0.064,"Not recorded or other (41.70, n = 4882)","Referral (30.65, n = 21830)",11.05,"percentage points",67169
+"not_home","prior_inpatient_visits","Number","Correlation",0.047,0.047,"","",,"",67169
+"not_home","prior_outpatient_visits","Number","Correlation",0.043,0.043,"","",,"",67169
+"not_home","prior_emergency_visits","Number","Correlation",0.005,0.005,"","",,"",67169
+"procedures","diagnosis_group","Category","Correlation ratio (eta)",0.332,0.332,"Neoplasms (2.18, n = 2542)","Respiratory (0.67, n = 9157)",1.51,"procedures",67169
+"procedures","admission_type","Category","Correlation ratio (eta)",0.244,0.244,"Elective (2.16, n = 13088)","Emergency (1.06, n = 34434)",1.1,"procedures",67169
+"procedures","admission_source","Category","Correlation ratio (eta)",0.211,0.211,"Referral (1.86, n = 21830)","Emergency room (1.08, n = 36046)",0.78,"procedures",67169
+"procedures","age_band","Category","Correlation ratio (eta)",0.156,0.156,"[60-70) (1.65, n = 14997)","[0-10) (0.17, n = 143)",1.48,"procedures",67169
+"procedures","gender","Category","Correlation ratio (eta)",0.067,0.067,"Male (1.53, n = 31411)","Female (1.30, n = 35758)",0.23,"procedures",67169
+"procedures","prior_emergency_visits","Number","Correlation",-0.034,0.034,"","",,"",67169
+"procedures","age_midpoint","Number","Correlation",-0.026,0.026,"","",,"",67169
+"procedures","prior_inpatient_visits","Number","Correlation",-0.023,0.023,"","",,"",67169
+"procedures","prior_outpatient_visits","Number","Correlation",-0.017,0.017,"","",,"",67169

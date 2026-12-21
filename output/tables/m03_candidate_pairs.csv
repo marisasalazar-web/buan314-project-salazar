@@ -1,0 +1,37 @@
+"first","second","measure","value","above_0.8","patients"
+"age_band","age_midpoint","Correlation ratio (eta)",1,"yes",67169
+"admission_type","admission_source","Cramer's V",0.585,"",67169
+"age_midpoint","diagnosis_group","Correlation ratio (eta)",0.258,"",67169
+"admission_type","diagnosis_group","Cramer's V",0.189,"",67169
+"admission_source","diagnosis_group","Cramer's V",0.172,"",67169
+"prior_emergency_visits","prior_inpatient_visits","Correlation",0.147,"",67169
+"age_band","diagnosis_group","Cramer's V",0.129,"",67169
+"age_band","gender","Cramer's V",0.113,"",67169
+"prior_outpatient_visits","prior_emergency_visits","Correlation",0.093,"",67169
+"gender","diagnosis_group","Cramer's V",0.09,"",67169
+"admission_source","prior_outpatient_visits","Correlation ratio (eta)",0.071,"",67169
+"admission_source","prior_emergency_visits","Correlation ratio (eta)",0.068,"",67169
+"admission_type","prior_outpatient_visits","Correlation ratio (eta)",0.067,"",67169
+"prior_outpatient_visits","prior_inpatient_visits","Correlation",0.067,"",67169
+"age_band","admission_source","Cramer's V",0.062,"",67169
+"age_band","admission_type","Cramer's V",0.061,"",67169
+"age_band","prior_emergency_visits","Correlation ratio (eta)",0.06,"",67169
+"age_midpoint","admission_source","Correlation ratio (eta)",0.054,"",67169
+"age_midpoint","gender","Correlation ratio (eta)",0.053,"",67169
+"admission_type","prior_inpatient_visits","Correlation ratio (eta)",0.053,"",67169
+"diagnosis_group","prior_inpatient_visits","Correlation ratio (eta)",0.053,"",67169
+"diagnosis_group","prior_emergency_visits","Correlation ratio (eta)",0.052,"",67169
+"age_midpoint","prior_emergency_visits","Correlation",-0.048,"",67169
+"age_band","prior_outpatient_visits","Correlation ratio (eta)",0.037,"",67169
+"admission_type","prior_emergency_visits","Correlation ratio (eta)",0.037,"",67169
+"age_midpoint","admission_type","Correlation ratio (eta)",0.035,"",67169
+"admission_source","prior_inpatient_visits","Correlation ratio (eta)",0.035,"",67169
+"age_midpoint","prior_outpatient_visits","Correlation",0.027,"",67169
+"diagnosis_group","prior_outpatient_visits","Correlation ratio (eta)",0.027,"",67169
+"age_band","prior_inpatient_visits","Correlation ratio (eta)",0.025,"",67169
+"gender","prior_emergency_visits","Correlation ratio (eta)",0.021,"",67169
+"gender","admission_source","Cramer's V",0.018,"",67169
+"age_midpoint","prior_inpatient_visits","Correlation",0.016,"",67169
+"gender","prior_outpatient_visits","Correlation ratio (eta)",0.015,"",67169
+"gender","admission_type","Cramer's V",0.013,"",67169
+"gender","prior_inpatient_visits","Correlation ratio (eta)",0.002,"",67169
