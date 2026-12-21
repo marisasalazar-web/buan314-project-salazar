@@ -1,0 +1,27 @@
+Predicted procedures = 0.6979
+    + 1.2443 x [diagnosis_group = Circulatory]
+    - 0.0579 x [diagnosis_group = Respiratory]
+    + 0.6498 x [diagnosis_group = Digestive]
+    + 0.0895 x [diagnosis_group = Diabetes]
+    + 0.7766 x [diagnosis_group = Injury]
+    + 0.4384 x [diagnosis_group = Musculoskeletal]
+    + 0.2543 x [diagnosis_group = Genitourinary]
+    + 1.0435 x [diagnosis_group = Neoplasms]
+    + 0.4733 x [admission_type = Urgent]
+    + 0.9436 x [admission_type = Elective]
+    + 0.3398 x [admission_type = Not recorded]
+    - 0.7957 x [age_band = [0-10)]
+    - 0.7016 x [age_band = [10-20)]
+    - 0.3144 x [age_band = [20-30)]
+    - 0.0976 x [age_band = [30-40)]
+    + 0.0616 x [age_band = [50-60)]
+    - 0.0081 x [age_band = [60-70)]
+    - 0.1863 x [age_band = [70-80)]
+    - 0.4573 x [age_band = [80-90)]
+    - 0.7701 x [age_band = [90-100)]
+    - 0.0295 x prior_inpatient_visits
+    - 0.0126 x prior_outpatient_visits
+    - 0.0439 x prior_emergency_visits
+
+Each [variable = category] is 1 if the patient is in that category and 0 otherwise.
+Categories left out are the comparison groups: diagnosis_group = Other, admission_type = Emergency, age_band = [40-50).
