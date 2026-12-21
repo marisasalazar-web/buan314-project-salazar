@@ -9,11 +9,11 @@ Raw file & & & \val{raw.rows}\\
 Keep each patient's first encounter & Each patient counts once, and the question is about first stays & \val{step.1.removed} & \val{step.1.after}\\
 Drop stays that ended in death & Discharge destination does not apply & \val{step.3.removed} & \val{step.3.after}\\
 Drop unknown discharge destinations & The yes-or-no target cannot be worked out & \val{step.4.removed} & \val{step.4.after}\\
+Count home health as not home & These patients need services arranged before they leave & \val{step.5.removed} & \val{step.5.after}\\
+Keep procedure counts of \val{proc.max} as recorded & \val{at.max.n} patients sit at the maximum; dropping them would remove the busiest stays & \val{step.7.removed} & \val{step.7.after}\\
 Drop unknown gender & Would have been skipped silently had gender been a predictor & \val{step.10.removed} & \val{step.10.after}\\
 Drop missing primary diagnosis & Any value filled in would be a guess & \val{step.11.removed} & \val{step.11.after}\\
-Count home health as not home & These patients need services arranged before they leave & \val{step.5.removed} & \val{n}\\
-Keep \val{type.not-recorded.n} admissions of unrecorded type as ``Not recorded'' & Dropping them would lose one patient in nine & \val{step.13.removed} & \val{n}\\
-Keep procedure counts of \val{proc.max} as recorded & \val{at.max.n} patients sit at the maximum; dropping them would remove the busiest stays & \val{step.7.removed} & \val{n}\\\bottomrule
+Keep \val{type.not-recorded.n} admissions of unrecorded type as ``Not recorded'' & Dropping them would lose one patient in nine & \val{step.13.removed} & \val{step.13.after}\\\bottomrule
 \end{tabular}\end{table}
 \ask{The reason given for dropping unknown gender says gender was not a predictor, but step 10 of the wrangling log in Appendix~\ref{app:log} says it is one. A reader will see both.}
 
