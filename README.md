@@ -49,9 +49,9 @@ You need only R and RStudio installed.
 2. **Open it.** Double-click `buan314-project-salazar.Rproj`. RStudio opens in the project folder, and renv starts by itself; the first time, it may install renv.
 3. **Install the recorded packages.** In the RStudio Console, type `renv::restore()` and answer `Y`. This installs the exact package versions in `renv.lock` into the project only. Some of these versions may have to be built from source, which needs developer tools: Xcode Command Line Tools on a Mac (run `xcode-select --install` in Terminal) or Rtools on Windows (https://cran.r-project.org/bin/windows/Rtools/). In a test on 2026-12-20, six packages (S7, vctrs, systemfonts, ggplot2, textshaping, ragg) were built this way on a Mac.
 4. **Run the analysis.** In the Console, type `source("run_all.R")`. Each numbered script runs in order, in its own fresh R session, and a line appears as each one finishes. The run stops and names the script if anything fails.
-5. **Check the result.** The last lines say "All 12 scripts finished" and list every file written. The same list is saved in `output/run_log.txt`. Tables are in `output/tables`, figures in `output/figures`.
+5. **Check the result.** The last lines say "All 13 scripts finished" and list every file written. The same list is saved in `output/run_log.txt`. Tables are in `output/tables`, figures in `output/figures`.
 
-**Expected run time:** about 35 seconds for step 4 (35.4 seconds on the author's Mac, Apple silicon, R 4.6.1, including R's start-up). Step 3 took 95 seconds in a fresh copy on the same Mac, including building six packages from source; it depends on your internet connection and computer.
+**Expected run time:** about 35 seconds for step 4 (36.3 seconds on the author's Mac, Apple silicon, R 4.6.1, including R's start-up). Step 3 took 95 seconds in a fresh copy on the same Mac, including building six packages from source; it depends on your internet connection and computer.
 
 Running everything again rewrites the outputs with the same results. The only differences are the creation dates stored inside the PDF figures, and the "Last verified" time in `documentation/data_provenance.md`. The files in `data/raw` are never changed.
 
@@ -70,7 +70,7 @@ Running everything again rewrites the outputs with the same results. The only di
 | `output/figure_style.css` | The figure colors, for the interactive report |
 | `documentation` | Proposal, provenance, audit, cleaning plan, wrangling log, codebook, exploration plan, interactive plan, model plan, prompt log, postmortem |
 | `report/static` | LaTeX source for Overleaf: `main.tex` (main file), `sections` (the text), `tables` and `numbers.tex` (written by script 12), `figures` (copies), `references.bib`. Compiled PDF to be added |
-| `docs` | `index.html`, the interactive report served by GitHub Pages (to be added) |
+| `docs` | `page_data.json`, the data for the interactive report (written by script 13); `index.html`, the report served by GitHub Pages (to be added) |
 | `presentation` | Slides and recording (to be added) |
 
 ## Script table
@@ -91,6 +91,7 @@ Times are from one run of `run_all.R` on 2026-12-20.
 | `10_classification_not_home.R` | Linear probability model of not going home, all rows; checks the target's coding; cutoff 0.5 | `data/processed/diabetes_first_stays.rds` | `output/tables/c01_not_home_estimates.csv`, `c02_not_home_fit.csv`, `c03_not_home_confusion.csv`, `c04_not_home_equation.txt`; `output/figures/c01` | 2.5 s |
 | `11_case_predictions.R` | Refits both models, checks them against the saved estimates, and predicts three example cases | `data/processed/diabetes_first_stays.rds`, `output/tables/r01_…`, `c01_…` | `output/tables/p01_case_predictions.csv` | 1.2 s |
 | `12_report_inputs.R` | Writes every number, equation and results table the LaTeX report uses, the codebook and wrangling-log appendix tables, and the figure copies; refits both models only to settle rounding; stops if a statement in the report does not match the results | `output/tables`, `output/figures`, `data/processed/diabetes_first_stays.rds`, `documentation` (codebook, wrangling log, provenance, proposal), `renv.lock`, `report/static/sections`, `references.bib` | `report/static/numbers.tex`, `report/static/tables`, `report/static/figures` | 1.5 s |
+| `13_interactive_data.R` | Builds the group totals each view of the interactive report needs and saves them as one file; records how in the wrangling log | `data/processed/diabetes_first_stays.rds`, `documentation/codebook.md` | `docs/page_data.json`; page-data block of `documentation/wrangling_log.md` | 1.4 s |
 | `figure_style.R` | Shared figure colors, theme and save function; loaded by scripts 05, 06, 07, 09 and 10, not run on its own | none | `output/figure_style.css` | — |
 
 ## AI-use statement

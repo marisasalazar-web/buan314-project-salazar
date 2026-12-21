@@ -29,3 +29,22 @@ Step numbers match [cleaning_plan.md](cleaning_plan.md). The plan counted steps 
 
 **Row accounting:** 101,766 raw rows - 30,248 (step 1) - 1,084 (step 3) - 3,252 (step 4) - 3 (step 10) - 10 (step 11) = 67,169 processed rows.
 <!-- END CLEANING STEPS -->
+
+<!-- BEGIN PAGE DATA (written by scripts/13_interactive_data.R; do not edit by hand) -->
+## Data for the interactive report
+
+Written to `docs/page_data.json` by scripts/13_interactive_data.R from the 67,169 processed rows. These are summaries for display: the processed data keep the same rows and columns, so they are not cleaning steps. No sampling: every view uses all 67,169 patients. No identifier or code column is included.
+
+| View | How it was summarized | Rounding | Rows used | Records saved |
+|---|---|---|---:|---:|
+| Figure 4 | Patients and total procedures per `diagnosis_group`, ranked by average, plus all patients | None: whole-number totals | 67,169 | 10 |
+| Figure 5 | Patients and patients not home per `diagnosis_group`, ranked by share, plus all patients | None: whole-number totals | 67,169 | 10 |
+| Figure 8 | Patients and patients not home per `age_band`, plus all patients | None: whole-number totals | 67,169 | 11 |
+| Figure 9 | Correlations between 7 variables; `gender` coded 1 = Male, 0 = Female for this view only | Correlations rounded to 3 decimals | 67,169 | 7 |
+| Figure 10 | Patients and patients not home per `diagnosis_group` and `age_band`; 4 empty combinations kept with 0 patients. The page does not draw the 14 combinations with 1 to 29 patients (141 patients) | None: whole-number totals | 67,169 | 90 |
+| Figure 11 | Patients, total and median procedures per `diagnosis_group` and `admission_type` | None: totals are whole numbers and medians are exact | 67,169 | 36 |
+| Figure 12 | Patients, total procedures and patients not home per `diagnosis_group` and `admission_type`; above-both mark set from unrounded figures | None: whole-number totals | 67,169 | 36 |
+| Explorer | Patients, patients not home and patients with 0 to 6 procedures per `diagnosis_group`, `admission_type` and `age_band`; 36 of 360 combinations have no patients and are left out. 95 combinations have fewer than 30 patients (894 patients), 15 of them only 1 | None: whole-number counts | 67,169 | 324 |
+
+The page works out averages, shares and differences from these totals and rounds them only when it shows them.
+<!-- END PAGE DATA -->
