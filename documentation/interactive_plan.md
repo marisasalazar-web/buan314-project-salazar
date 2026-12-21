@@ -39,7 +39,7 @@ At the starting values (All groups, All types) the numbers equal the whole data:
 **What the summary loses.**
 - Individual patients: only counts per cell are kept, so the page cannot show single stays or link to any patient.
 - The other variables: gender, admission source, prior-year visits and race are not in the table, so the explorer cannot filter on them.
-- Small cells: 95 of the 324 cells have fewer than 30 patients (894 patients in all). They are kept so totals add up, but any band under 30 in the chosen group is left out of the chart and marked in the table.
+- Small cells: 95 of the 324 cells have fewer than 30 patients (894 patients in all). They are kept so totals add up, but any band under 30 in the chosen group is left out of the chart and marked in the table. 15 of these cells hold a single patient; Marisa decided on 2026-12-20 to keep them.
 
 ## Why each interaction, and where it may not be needed
 
