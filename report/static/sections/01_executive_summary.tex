@@ -1,0 +1,15 @@
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+Hospital care coordinators need to know at admission which patients will need help leaving. This report studies \val{n} diabetic patients' first stays at 130 US hospitals, 1999--2008 (UCI Machine Learning Repository). On average, patients had \val{mean} non-lab procedures, and \val{yes.pct}\% were not discharged home, counting home health care as not home.
+
+\textbf{Three findings.}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Diagnosis matters: \val{dx.injury.yes}\% of injury and \val{dx.musculoskeletal.yes}\% of musculoskeletal patients did not go home, against \val{dx.digestive.yes}\% of digestive patients.
+\item Age matters more: the share rises from \val{age.40.yes}\% at ages 40--49 to \val{age.90.yes}\% at 90 and over.
+\ask{More than what, and for which outcome? This holds for not going home; for procedures, diagnosis separates patients more than age does. Section~\ref{sec:findings} also gives this range starting from children under 10, not from ages 40--49.}
+\item Procedures follow a different pattern. Elective circulatory stays averaged \val{dt.circulatory.elective.mean}, emergency ones \val{dt.circulatory.emergency.mean}, and procedures barely correlate with not going home ($r=\val{cor.proc.home}$).
+\end{enumerate}
+
+\textbf{The models} rank groups but do not settle individual cases. They explain \val{p.r2.pct}\% of the variation in procedures and \val{h.r2.pct}\% in not going home. The yes-or-no model is right for \val{right.pct}\% of patients, against \val{home.pct}\% for always guessing home, and misses \val{missed}\% of those who did not go home. Both were judged on the rows they were fitted to.
+
+\textbf{Recommendation.} Review discharge plans at admission for everyone aged 80 or over and for injury and musculoskeletal patients aged 60--79. In these data that is \val{rule.pct}\% of patients and \val{rule.found}\% of those not discharged home. Plan procedure capacity separately.

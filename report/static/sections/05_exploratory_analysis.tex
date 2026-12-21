@@ -1,0 +1,58 @@
+\section{Exploratory analysis}\label{sec:eda}
+Each part below answers one or more of the sub-questions planned before the data were summarized.
+\ask{The report never lists these sub-questions. Should the reader be told where they are (the exploration plan in the repository)?} ``Average'' means the mean, and every comparison uses the all-patient figures of \val{mean} procedures and \val{yes.pct}\% not discharged home.
+
+\subsection{How are the two outcomes distributed?}
+Most stays involve few procedures: \val{proc.0.pct}\% of patients had none and \val{proc.1.pct}\% had one (Table~\ref{tab:dist}). The median is \val{median} and the standard deviation, \val{sd}, is larger than the mean. Counts fall steadily to \val{before.max} and then rise at \val{proc.max}. That bump suggests that \val{proc.max} may mean ``\val{proc.max} or more'', although the source does not say so.
+
+\begin{table}[H]\centering\small
+\caption{Patients by number of procedures (\val{n} rows)}\label{tab:dist}
+\input{tables/procedures_distribution}
+\end{table}
+
+Of the \val{n} patients, \val{yes.n} (\val{yes.pct}\%) were not discharged home. The two largest destinations were skilled nursing facilities (\val{snf.n} patients) and home with home health care (\val{hh.n}). The definition matters: if home health counted as home, the share would be \val{hh.as.home.pct}\%.
+
+\subsection{How do the outcomes differ by diagnosis?}
+\fig{q04_procedures_by_diagnosis}{Average procedures per stay by primary diagnosis group, with the all-patient average (dashed).}{fig:procdx}
+Figure~\ref{fig:procdx} shows two diagnosis groups well above the rest: neoplasms (\val{dx.neoplasms.mean} procedures, n = \val{dx.neoplasms.n}) and circulatory conditions (\val{dx.circulatory.mean}, n = \val{dx.circulatory.n}). Respiratory (\val{dx.respiratory.mean}) and diabetes (\val{dx.diabetes.mean}) stays average fewer than one. Because circulatory patients are \val{dx.circulatory.of.all}\% of the data, they account for most of the procedure volume above the average.
+\ask{``Procedure volume above the average'' may puzzle a reader: it is each group's extra procedures per patient times its number of patients. The claim holds in the saved table, but the report shows no figure for it.} The averages hide a wide spread: the circulatory median is only \val{dx.circulatory.median}, while a quarter of circulatory patients had \val{dx.circulatory.uq} or more.
+
+\fig{q05_not_home_by_diagnosis}{Share of patients not discharged home by primary diagnosis group, with the all-patient share (dashed).}{fig:homedx}
+Figure~\ref{fig:homedx} ranks the groups differently. Injury (\val{dx.injury.yes}\%, n = \val{dx.injury.n}) and musculoskeletal patients (\val{dx.musculoskeletal.yes}\%, n = \val{dx.musculoskeletal.n}) stand about \val{dx.injury.over} percentage points above the all-patient share. The other seven groups lie between \val{dx.digestive.yes}\% (digestive) and \val{dx.genitourinary.yes}\% (genitourinary). The two groups with the most procedures, neoplasms and circulatory, are both slightly \emph{below} average on not going home.
+
+\subsection{How do the outcomes differ by admission type?}
+\begin{table}[H]\centering\small
+\caption{Both outcomes by admission type}\label{tab:type}
+\input{tables/admission_type}
+\end{table}
+Elective patients average about twice as many procedures as emergency patients (Table~\ref{tab:type}). The gap in not going home is much smaller: \val{type.gap} points separate the three recorded types. Patients whose type was not recorded have the highest share, \val{type.not-recorded.yes}\%, and the data cannot say why.
+
+\fig{q11_procedures_by_diagnosis_and_type}{Average procedures per stay by diagnosis group and admission type. Dot size shows the number of patients.}{fig:proctype}
+Figure~\ref{fig:proctype} checks whether that difference holds inside each diagnosis group. It does, in all nine, but its size varies widely. Among circulatory patients, elective stays average \val{dt.circulatory.elective.mean} procedures (n = \val{dt.circulatory.elective.n}) and emergency stays \val{dt.circulatory.emergency.mean} (n = \val{dt.circulatory.emergency.n}), a gap of \val{gap.circulatory}. Among respiratory patients the gap is only \val{gap.respiratory} (\val{dt.respiratory.elective.mean} against \val{dt.respiratory.emergency.mean}). Elective circulatory stays are the heaviest of all \val{combos} combinations. The smallest dot stands for \val{smallest.combo} patients, so none of these averages rests on a handful of stays.
+
+\subsection{How do the outcomes change with age?}
+Procedures rise and then fall with age. The average climbs from \val{age.0.mean} under age 10 to a peak of \val{age.60.mean} at ages 60--69, then drops to \val{age.80.mean} at 80--89 and \val{age.90.mean} at 90 and over.
+
+\fig{q08_not_home_by_age}{Share of patients not discharged home by age band, with the number of patients under each band.}{fig:age}
+Not going home only rises (Figure~\ref{fig:age}). The share passes the all-patient level in the 70s (\val{age.70.yes}\%), and the largest single step, \val{age.step.80} percentage points, comes between the 70s and the 80s. By age 90 and over it is \val{age.90.yes}\% (\val{age.90.yes.n} of \val{age.90.n} patients). The two youngest points rest on only \val{age.0.n} and \val{age.10.n} patients.
+
+\fig{q10_not_home_by_diagnosis_and_age}{Share of patients not discharged home by age band within each diagnosis group. Cells with fewer than \val{min.cell} patients are not drawn.}{fig:agedx}
+Figure~\ref{fig:agedx} shows that the age pattern is not produced by older patients having different diagnoses: from the 40s upward the share climbs in every group. What differs is where each group starts. Injury patients go from \val{da.injury.40.yes}\% in their 40s to \val{da.injury.90.yes}\% at 90 and over; digestive patients go from \val{da.digestive.40.yes}\% to \val{da.digestive.90.yes}\%. As a result, the groups cross the \val{yes.pct}\% line at different ages: injury and musculoskeletal patients in their 50s, diabetes patients in their 60s, respiratory and digestive patients only in their 80s. Hollow points have \val{min.cell} to 99 patients and are less certain.
+
+\subsection{Which incoming groups are above average on both outcomes?}
+\fig{q12_both_outcomes_diagnosis_and_type}{Average procedures against share not discharged home for the \val{combos} combinations of diagnosis group and admission type. Numbered points are above both averages.}{fig:both}
+This is the comparison the descriptive statement asks for. In Figure~\ref{fig:both}, \val{both.count} of \val{combos} groups, with \val{both.n} patients (\val{both.pct}\%), fall in the upper-right area. Taken by diagnosis alone, only injury (\val{dx.injury.mean} procedures, \val{dx.injury.yes}\% not home) and musculoskeletal (\val{dx.musculoskeletal.mean}, \val{dx.musculoskeletal.yes}\%) are above both averages.
+
+The figure also shows why ``above both'' should not be used as a referral rule by itself:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{It includes borderline groups.} Emergency circulatory patients are \val{dt.circulatory.emergency.n} of the \val{both.n}, yet that group is barely over either line (\val{dt.circulatory.emergency.mean} procedures, \val{dt.circulatory.emergency.yes}\%).
+\item \textbf{It leaves out a clear one.} Emergency injury patients have the second-highest share not going home of all \val{combos} groups, \val{dt.injury.emergency.yes}\% (n = \val{dt.injury.emergency.n}), but average \val{dt.injury.emergency.mean} procedures, just under the line.
+\item \textbf{It includes groups the director cannot recognize.} Four of the \val{both.count} are ``Not recorded'' admissions (\val{both.unrecorded.n} patients).
+\end{itemize}
+Splitting by diagnosis and age band instead also gives \val{both.age.count} groups above both averages (counting only those with at least \val{min.cell} patients). The largest is circulatory patients in their 70s (\val{da.circulatory.70.mean} procedures, \val{da.circulatory.70.yes}\%, n = \val{da.circulatory.70.n}). The musculoskeletal and injury groups in their 50s, 60s and 70s all qualify.
+
+\subsection{Do the two outcomes move together, and with what?}
+\fig[0.92]{q09e_correlation_heatmap}{Correlation matrix of the numeric and 0/1 variables (\val{n} rows).}{fig:corr}
+Figure~\ref{fig:corr} closes the exploration. Procedures and not going home are almost unrelated for individual patients ($r=\val{cor.proc.home}$), so one cannot stand in for the other. The only correlation of \val{cor.floor} or more is between age and not going home ($r=\val{cor.age.home}$). Prior-year visits are weakly related to both outcomes; the largest of those correlations is \val{cor.inp.home}, between inpatient visits and not going home. A weak correlation can still hide a usable group difference: \val{inp.some.yes}\% of patients with at least one prior inpatient stay did not go home (n = \val{inp.some.n}), against \val{inp.none.yes}\% of those with none.
+
+Two cautions apply. Correlation measures only straight-line patterns: procedures and age show $r=\val{cor.proc.age}$ because the average rises and then falls. And diagnosis and admission type have no numeric order, so they are missing from the matrix although they matter most for procedures.

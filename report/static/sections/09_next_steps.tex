@@ -1,0 +1,19 @@
+\section{Next steps}\label{sec:next}
+\textbf{Testing the predictions (BUAN 381).}
+\ask{A hospital director will not know what BUAN 381 is.}
+ First, fit the models on part of the patients and measure them on the rest, reporting the same figures: typical error, share correct, share of not-home patients found. Test the simple age-and-diagnosis rule in the same way. If the model cannot beat it on new patients, the rule is the better tool.
+
+\textbf{Improving them.} Three changes follow from what went wrong here:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item a method that keeps probabilities between 0 and 1, such as logistic regression, and one designed for counts;
+\item letting the admission-type difference vary by diagnosis group, which Figures~\ref{fig:proctype} and~\ref{fig:both} call for;
+\item trying gender, and choosing the cutoff from the cost of a missed patient against that of an unneeded referral, instead of \val{cutoff}.
+\end{itemize}
+
+\textbf{The prescriptive statement.} Given each patient's predicted likelihood of not going home, which patients should be referred at admission?
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Decision:} refer or do not refer each arriving patient.
+\item \emph{Objective:} maximize the number of referred patients who ultimately leave to a non-home setting.
+\item \emph{Constraint:} a fixed daily cap on case-manager referral slots.
+\end{itemize}
+With one kind of slot and a known list of the day's arrivals, the solution is simple: refer the highest predicted probabilities until the slots run out. The result is only as good as the ranking, so testing comes first. The problem needs data this file lacks: admission dates and times (to know who arrives on the same day), the number of slots per day, the case-manager time each type of patient takes, and what happened to patients who were and were not referred. Only that last item could show whether a referral helps, which is a different goal from finding patients who will not go home.

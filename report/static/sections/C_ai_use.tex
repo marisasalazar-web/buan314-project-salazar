@@ -1,0 +1,8 @@
+\section{AI-use statement}
+I used Claude (Anthropic), in the Claude desktop app, throughout this project. The prompt log (\texttt{prompt\_log.md} in the \texttt{documentation} folder) lists the prompts, what the assistant did and which files changed.
+
+\textbf{What the assistant did.} It profiled candidate datasets, critiqued drafts of the problem statements, wrote and ran the R scripts, audited the raw data, proposed cleaning options, drew the figures, fitted the models I specified, and set up the repository and its documentation. It also drafted the text of this report from the project's saved tables and from my written findings and model interpretation.
+
+\textbf{What I did.} I chose the dataset after the assistant compared two candidates, along with the decision-maker and both targets; wrote the problem statements; approved each cleaning step; wrote my expectations before the summaries and models were run; wrote the findings in the exploration plan and the first interpretation of the models; and chose the predictors, comparison groups, figure titles and three cases.
+
+\textbf{How the work was checked.} Automated tests compare the processed data with the codebook and wrangling log. Model results were recomputed from the saved estimates in a second language, Python. A fresh copy of the repository reproduced all outputs. \todo{Marisa: confirm this statement is accurate, and add in your own words how you checked and changed the drafted report text.}

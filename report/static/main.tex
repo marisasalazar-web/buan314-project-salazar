@@ -1,0 +1,57 @@
+% Static report: main file. In Overleaf set this as the main document and compile with pdfLaTeX.
+% The text is in sections/. Numbers come from numbers.tex and tables from tables/, both written
+% by scripts/12_report_inputs.R from the saved results: rerun the script, do not edit them.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,longtable,array,graphicx,xcolor,pdflscape,caption,float}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\fig}[4][1]{\begin{figure}[H]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+
+% Named values: \val{name} prints the value; an unknown name prints ??name in red.
+\newcommand{\defval}[2]{\expandafter\def\csname val@#1\endcsname{#2}}
+\DeclareRobustCommand{\val}[1]{\ifcsname val@#1\endcsname\csname val@#1\endcsname\else\textcolor{red}{??#1}\fi}
+\input{numbers}
+
+% Red: items still to fill in. Blue: comments for Marisa on unclear passages.
+% To hide the blue comments, change \showcommentstrue to \showcommentsfalse.
+\newif\ifshowcomments
+\showcommentstrue
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\ask}[1]{\ifshowcomments\textcolor{blue}{\footnotesize [Comment: #1]}\fi}
+
+\begin{document}
+\input{sections/00_title_page}
+\input{sections/01_executive_summary}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{sections/02_business_problem}
+\input{sections/03_data}
+\input{sections/04_preparing_the_data}
+\input{sections/05_exploratory_analysis}
+\input{sections/06_predictive_models}
+\input{sections/07_findings_and_recommendations}
+\input{sections/08_limitations}
+\input{sections/09_next_steps}
+
+% R and ggplot2 are in the draft's reference list but are not cited in its text.
+\nocite{rcore2026,wickham2016}
+\renewcommand{\bibsection}{\section*{References}\addcontentsline{toc}{section}{References}}
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\appendix
+\input{sections/A_codebook}
+\input{sections/B_wrangling_log}
+\input{sections/C_ai_use}
+\end{document}

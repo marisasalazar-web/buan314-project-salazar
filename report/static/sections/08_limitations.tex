@@ -1,0 +1,19 @@
+\section{Limitations}\label{sec:limits}
+\textbf{Coverage.} The data end in 2008, and discharge practice has changed since.
+\ask{This is a claim about the world outside the data and has no source. Add one, or say it may have changed.} They cover hospitals that used one records vendor's database, not a random sample, and there is no hospital identifier, so differences between hospitals cannot be separated from differences between patients.
+
+\textbf{Who is missing.} Patients without diabetes, stays longer than \val{stay.max} days and stays without lab tests or medications were never in the file. I removed \val{step.3.removed} first stays that ended in death and \val{step.4.removed} with an unknown destination (\val{unknown.pct}\% of the first stays that did not end in death); if those patients differ, the true share is not \val{yes.pct}\%. Later stays are left out, so the results do not describe returning patients. Children and young adults are few: \val{under30.n} patients are under 30. Race is missing for \val{race.missing} patients, and this report makes no comparisons by race.
+\ask{The predictive statement in Section~\ref{sec:problem} reserves race for descriptive comparisons, so a reader may expect some. Say why there are none?}
+
+\textbf{Measurement.}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Primary diagnosis} is recorded at discharge. Treating it as known at admission is an approximation, and it probably makes the models look better than they would at the front desk.
+\item \emph{Procedures} may be capped at \val{proc.max}, which would make averages too low for the busiest groups. The count also treats a minor and a major procedure alike.
+\item \emph{Not home} combines very different destinations, including \val{ama.n} patients who left against medical advice and \val{hospice.n} discharged to hospice care.
+\item \emph{First stay} relies on encounter numbers following time, which is undocumented. For \val{order.signs} patients there are signs that they do not.
+\ask{What signs? The report does not say.}
+\end{itemize}
+
+\textbf{What description cannot establish.} Every comparison here is an association. The data do not show that being elective \emph{causes} more procedures, or that early planning would change where a patient goes. Living arrangements, family support, ability to function and insurance could explain part of any difference, and none of them is in the analysis.
+
+\textbf{How the models were judged.} Both models were fitted to and evaluated on the same \val{n} rows. Their fit describes these patients, and accuracy for new patients may be lower. The models also assume that each predictor adds the same amount whatever the others are. That is not always true: among musculoskeletal patients, the share not going home was \emph{higher} for elective than for emergency admissions (\val{dt.musculoskeletal.elective.yes}\% against \val{dt.musculoskeletal.emergency.yes}\%), while the model subtracts \val{h.elective} points for every elective admission.

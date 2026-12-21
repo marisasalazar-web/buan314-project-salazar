@@ -1,0 +1,16 @@
+\section{Data}
+The data are \emph{Diabetes 130-US Hospitals for Years 1999--2008}, published by the UCI Machine Learning Repository \citep{clore2014} under a CC BY 4.0 license. They were extracted from the Health Facts database of the Cerner Corporation and first released with a study of blood-sugar testing and readmission \citep{strack2014}. I downloaded them from UCI on \val{download.date}. The repository holds the unchanged raw files, their checksums and the full provenance record.
+
+In the raw file, one row is one inpatient encounter of a patient with diabetes: \val{raw.rows} rows and \val{raw.cols} columns. The source includes only stays of \val{stay.min} to \val{stay.max} days in which lab tests and medications were given. \textbf{In the analysis file, one row is one patient's first recorded stay}: \val{n} rows and \val{cols} columns. It has no dates and no hospital or region, so the report cannot show change over time or compare hospitals. Table~\ref{tab:vars} lists the key variables; Appendix~\ref{app:codebook} has all \val{cols} (Table~\ref{tab:codebook}).
+
+\begin{table}[H]\centering\small
+\caption{Key variables (\val{n} rows)}\label{tab:vars}
+\begin{tabular}{@{}L{1.65in}L{2.75in}L{1.8in}@{}}\toprule
+Variable & Meaning & Values \\\midrule
+Procedures & Procedures other than lab tests during the stay. \emph{Numeric target} & \val{proc.min} to \val{proc.max}; mean \val{mean} \\
+Not home & 1 if discharged anywhere other than home, 0 if home. \emph{Yes-or-no target} & \val{yes.pct}\% are 1 \\
+Diagnosis group & Primary diagnosis, grouped as in \citeauthor{strack2014} & \val{dx.count} groups \\
+Admission type & How the patient was admitted & Emergency, Urgent, Elective, Not recorded \\
+Age band & Age in 10-year bands & \val{age.count} bands, 0--9 to 90 and over \\
+Prior-year visits & Inpatient, outpatient and emergency visits in the year before the stay (three counts) & \val{inpatient.min} to \val{inpatient.max}, \val{outpatient.min} to \val{outpatient.max}, \val{emergency.min} to \val{emergency.max} \\\bottomrule
+\end{tabular}\end{table}

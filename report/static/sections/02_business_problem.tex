@@ -1,0 +1,12 @@
+\section{Business problem}\label{sec:problem}
+A care-coordination director decides which arriving patients get early attention from a limited team of case managers. A patient who will need a nursing facility, a rehabilitation unit or home health care needs arrangements that one who goes home unaided does not, so the useful moment to find out is admission. The director also needs to know which stays will involve many procedures, because those need more coordination while the patient is in the hospital.
+
+The project set out three problem statements.
+
+\textbf{Descriptive.} For the care-coordination director, across diabetic patients' first hospital stays at 130 US hospitals from 1999 to 2008, how do the average number of non-lab procedures per stay and the share of patients not discharged home (where home health counts as not home) vary by primary diagnosis group, admission type, and age band? Knowing which incoming groups have both heavier procedure volume and higher non-home discharge rates lets the director decide which patients require discharge-planning review at admission.
+
+\textbf{Predictive.} At admission, for each diabetic patient's first hospital stay at 130 US hospitals from 1999 to 2008, the care-coordination director needs two estimates built from age band, gender, admission type, admission source, prior-year outpatient, emergency, and inpatient visit counts, and primary diagnosis group (with race reserved for descriptive comparisons only): the number of non-lab procedures during the stay, and the likelihood of not being discharged home (counting home health services as not home). Receiving both estimates at arrival lets the director flag complex stays needing extra coordination and prioritize early discharge-planning referrals for patients least likely to return home independently.
+
+\textbf{Prescriptive.} Given each incoming diabetic patient's predicted likelihood of not being discharged home, which patients should the care-coordination director assign to early discharge-planning referrals at admission to maximize the number of referred patients who ultimately leave to a non-home setting, subject to a fixed daily cap on case-manager referral slots?
+
+\textbf{This report takes up the first two}, the descriptive statement in Section~\ref{sec:eda} and the predictive statement in Section~\ref{sec:models}. The prescriptive statement returns in Section~\ref{sec:next} as future work.

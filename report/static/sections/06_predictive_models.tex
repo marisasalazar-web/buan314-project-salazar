@@ -1,0 +1,75 @@
+\section{Predictive models}\label{sec:models}
+Both models are ordinary linear regressions fitted to all \val{n} rows; no rows were lost to missing values. I wrote down the predictors, comparison groups and expected directions before fitting either one.
+
+\textbf{Predictors.} Both models use diagnosis group, admission type, age band and the three prior-year visit counts. All were chosen from what could be known at admission.
+\ask{Section~\ref{sec:limits} says primary diagnosis is recorded at discharge. Should this sentence point to that limitation?}
+Diagnosis group, admission type and age band showed the clearest differences in Section~\ref{sec:eda}. The visit counts are named in the predictive statement, although their correlations with both outcomes are weak. Length of stay, medications and lab tests are excluded because they are known only later. Two predictors named in the statement were not used. Admission source overlaps heavily with admission type (Cram\'er's $V=\val{cramer.v}$). Gender shows modest gaps (\val{gender.male.mean} procedures for men, \val{gender.female.mean} for women; \val{gender.male.yes}\% and \val{gender.female.yes}\% not home) and is a candidate for a later version.
+
+\textbf{Reading the slopes.} Each category is compared with a comparison group. Every slope is the difference in the prediction \emph{with the other predictors held fixed}. These are associations, not effects: they do not say what would happen if a patient's circumstances changed. With this many rows nearly every slope is statistically distinguishable from zero, so size matters more than significance.
+
+\subsection{Regression problem: number of procedures}
+\textbf{Target:} procedures per stay. \textbf{Comparison groups:} Other diagnosis, Emergency admission, ages 40--49. The fitted equation is
+\input{tables/equation_procedures}
+where each name in brackets is 1 for patients in that category and 0 otherwise.
+
+\begin{table}[H]\centering\small
+\caption{Slopes of the procedures model. Intercept \val{p4.int}: the prediction for an emergency patient aged 40--49 with an Other diagnosis and no prior visits.}\label{tab:slopesproc}
+\input{tables/slopes_procedures}
+\end{table}
+
+\textbf{What the slopes show.} Diagnosis and admission type carry the model (Table~\ref{tab:slopesproc}). With the other predictors fixed, circulatory stays are predicted to have \val{p.circulatory} more procedures than Other stays, neoplasms \val{p.neoplasms} more, and elective admissions \val{p.elective} more than emergency ones. Age matters mainly at the ends: \val{p.age.80} fewer procedures at 80--89 and \val{p.age.90} fewer at 90 and over than at 40--49. Each prior visit is linked to a difference of less than \val{p.visit.limit}.
+
+Holding other things fixed changes one ranking. Musculoskeletal patients average more procedures than injury patients (\val{dx.musculoskeletal.mean} against \val{dx.injury.mean}), but their slope is smaller (\val{p.musculoskeletal} against \val{p.injury}). Most musculoskeletal stays are elective (\val{dt.musculoskeletal.elective.n} of \val{dx.musculoskeletal.n}), and the model credits that part of the difference to admission type.
+
+\textbf{Against my expectations.} Most directions were as expected. Three were not: diabetes stays are slightly above Other rather than below (+\val{p.diabetes}); ages 60--69 do not differ from 40--49 ($-\val{p.age.60}$, $p=\val{p.pvalue.60}$); and ages 70--79 are \val{p.age.70} lower rather than close to 40--49.
+
+\textbf{How well it fits.} $R^2=\val{p.r2}$: the model explains \val{p.r2.pct}\% of the variation in procedures. Its typical error (root mean squared error) is \val{p.rmse} procedures. Predicting the average, \val{mean}, for everyone would give \val{sd}, so the model reduces the typical error by about \val{p.rmse.cut}\%.
+
+\fig[0.85]{r01_procedures_predicted_vs_actual}{Predicted against actual procedures. A perfect model would put every patient on the dashed line.}{fig:pva}
+In Figure~\ref{fig:pva}, predictions stay below \val{p.fit.limit} while actual counts run to \val{proc.max}. The model therefore never identifies a stay with four or more procedures. At every actual count the predictions cover nearly the same range, which is what a low $R^2$ looks like.
+
+\fig{r02_procedures_errors_vs_predicted}{Prediction errors against predicted procedures. Each stripe is one actual count, from \val{proc.min} (lowest) to \val{proc.max} (highest).}{fig:resid}
+Figure~\ref{fig:resid} shows stripes because the actual count can only be a whole number. Errors reach further above zero (about $+\val{p.err.max}$) than below it (about $\val{p.err.min}$): the model's worst mistakes are heavy stays it predicted to be light. The possible errors also shift with the prediction, and a few predictions fall below zero, which is impossible for a count. A straight-line model is an approximation here, and its standard errors are approximate too.
+
+\subsection{Classification problem: not discharged home}
+\textbf{Target:} not home (1) or home (0). \textbf{Comparison groups:} Circulatory diagnosis, Emergency admission, ages 40--49. This is a linear probability model: the same kind of regression, with the prediction read as a probability. The fitted equation is
+\input{tables/equation_not_home}
+
+\begin{table}[H]\centering\small
+\caption{Slopes of the not-home model. Intercept \val{h4.int}: the predicted probability for an emergency circulatory patient aged 40--49 with no prior visits.}\label{tab:slopeshome}
+\input{tables/slopes_not_home}
+\end{table}
+
+\textbf{What the slopes show.} Age dominates (Table~\ref{tab:slopeshome}). With the other predictors fixed, the predicted probability is \val{h.age.70} percentage points higher at ages 70--79 than at 40--49, \val{h.age.80} higher at 80--89 and \val{h.age.90} higher at 90 and over. Musculoskeletal (+\val{h.musculoskeletal} points) and injury (+\val{h.injury}) are the largest diagnosis differences from circulatory stays. Admission type moves the prediction by \val{h.type.limit} points at most. Each prior inpatient stay adds \val{h.inpatient} points.
+
+The model also reveals something the simple shares hide. The share not going home is slightly \emph{lower} for diabetes patients than for circulatory patients (\val{dx.diabetes.yes}\% against \val{dx.circulatory.yes}\%), but the model puts diabetes \val{h.diabetes} points \emph{higher}. Diabetes patients are younger on average; within the same age band from the 40s upward, Figure~\ref{fig:agedx} shows their share above the circulatory one.
+
+All of the directions I had written down in advance held.
+
+\textbf{How well it fits.} $R^2=\val{h.r2}$. Table~\ref{tab:conf} predicts ``not home'' whenever the probability is \val{cutoff} or higher.
+
+\begin{table}[H]\centering\small
+\caption{Classification table at a cutoff of \val{cutoff} (\val{n} patients)}\label{tab:conf}
+\input{tables/classification}
+\end{table}
+
+The model is right for \val{right.n} patients (\val{right.pct}\%). Always guessing ``home'' would be right for \val{home.pct}\%, so the gain is \val{gain} percentage points. The two kinds of error are uneven. When the model predicts ``not home'' it is right \val{flag.right}\% of the time (\val{tp.n} of \val{flag.n}), but it finds only \val{found}\% of the patients who did not go home and misses the other \val{missed}\% (\val{missed.n} of \val{yes.n}).
+
+\textbf{Predictions outside 0 to 1.} The predictions run from $\val{prob.min}$ to \val{prob.max}. Of \val{n}, \val{below.n} (\val{below.pct}\%) are below 0 and \val{above.n} (\val{above.pct}\%) are above 1, together \val{outside.pct}\%. A probability cannot take those values. They are few and do not affect the classification table, but they should be read as ``very unlikely'' and ``very likely'', not as numbers.
+
+\fig{c01_not_home_predicted_probability}{Predicted probability of not going home, for patients who did go home (top) and did not (bottom). Dashed line: cutoff of \val{cutoff}.}{fig:prob}
+Figure~\ref{fig:prob} shows why the errors occur. The lower panel sits further to the right, so the model does separate the two outcomes on average, but the panels overlap heavily between 0.2 and 0.6. Many patients who did not go home looked ordinary at admission on these six predictors. A lower cutoff would find more of them, at the price of more false alarms.
+
+\subsection{Predictions for three patients}
+\begin{table}[H]\centering\small
+\caption{Predictions for three cases the director might ask about}\label{tab:cases}
+\input{tables/cases}
+\par\smallskip\parbox{0.92\textwidth}{\footnotesize Similar patients: same age band, diagnosis group and admission type. Matching the prior visits as well leaves \val{case.1.same.all}, \val{case.2.same.all} and \val{case.3.same.all}.}
+\end{table}
+
+\textbf{Case 1} is a clear referral with few procedures expected (Table~\ref{tab:cases}). For procedures, the arithmetic is $\val{p3.int}+\val{p3.injury}-\val{p3.age.80}-\val{p3.inpatient}=\val{case.1.proc}$; for not going home, $\val{h3.int}+\val{h3.age.80}+\val{h3.injury}+\val{h3.inpatient}=\val{case.1.prob}$. The data agree: \val{da.injury.80.yes}\% of all injury patients in their 80s did not go home.
+\ask{Your draft had 0.030 as the last term of the procedures sum. The unrounded slope is 0.02947, which rounds to 0.029, so 0.029 is printed. The total, 0.99, is unchanged.}
+
+\textbf{Case 2} is the opposite: heavy on procedures, likely to go home. The procedure figure is probably too low. Elective circulatory patients of all ages actually averaged \val{dt.circulatory.elective.mean}. The model adds the same \val{p.elective} for an elective admission in every diagnosis group, although Figure~\ref{fig:proctype} showed that the circulatory gap is nearly twice that.
+
+\textbf{Case 3} is below average on both, so it would not be a priority. This is the least certain prediction: only seven patients match on all six predictors. The probability is above the \val{da.respiratory.50.yes}\% of all respiratory patients in their 50s who did not go home, partly because the two prior inpatient stays add \val{case.3.visits} points.

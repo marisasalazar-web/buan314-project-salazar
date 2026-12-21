@@ -1,0 +1,21 @@
+\section{Findings and recommendations}\label{sec:findings}
+\subsection*{The answer to the descriptive statement}
+The two outcomes vary along different lines. \textbf{Not going home} varies mainly with age (from \val{age.0.yes}\% to \val{age.90.yes}\%) and with two diagnosis groups, injury and musculoskeletal (both about \val{dx.injury.yes.round}\%). \textbf{Procedures} vary mainly with diagnosis (\val{dx.respiratory.mean} to \val{dx.neoplasms.mean}) and admission type (\val{type.emergency.mean} emergency, \val{type.elective.mean} elective). Only injury and musculoskeletal patients are above average on both by diagnosis alone. Elective circulatory patients, who have the most procedures (\val{dt.circulatory.elective.mean}), mostly go home (\val{dt.circulatory.elective.home}\%).
+
+\subsection*{What the models add}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{The main patterns hold with the other predictors fixed.} Age, injury and musculoskeletal conditions keep large differences in not going home, and circulatory conditions, neoplasms and elective admission keep theirs in procedures.
+\item \textbf{They combine the factors into one figure per patient}, which gives a way to rank patients rather than sort them into groups.
+\item \textbf{They show the limit of admission data.} More than \val{unexplained.floor}\% of the variation in each outcome is left unexplained, and most patients who did not go home were missed at the \val{cutoff} cutoff. The models can support a coordinator's judgment but should not replace it.
+\end{itemize}
+
+\subsection*{Recommendations for the director}
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item \textbf{Start discharge planning at admission for every patient aged 80 or over, and for injury and musculoskeletal patients aged 60 to 79.} In these data that is \val{rule.n} patients (\val{rule.pct}\%), of whom \val{rule.yes.n} (\val{rule.right}\%) did not go home. They are \val{rule.found}\% of all patients who did not go home. The rule needs no software and does about as well as the model at its \val{cutoff} cutoff, which flags \val{flag.pct}\% of patients, is right for \val{flag.right}\% of them and finds \val{found}\%.
+\ask{``About as well'' is unclear: the rule flags more patients than the model and finds more of them, but is right slightly less often. Which comparison do you mean?}
+\item \textbf{Refer on the likelihood of not going home, not on ``above both averages''.} Requiring many procedures as well would leave out emergency injury patients, \val{dt.injury.emergency.yes}\% of whom did not go home.
+\item \textbf{Plan for procedures separately.} Expect the heaviest stays among elective circulatory patients (\val{dt.circulatory.elective.mean} procedures), followed by urgent circulatory (\val{dt.circulatory.urgent.mean}) and elective neoplasm patients (\val{dt.neoplasms.elective.mean}).
+\item \textbf{Look next at two gaps.} Find out why admission type is missing for \val{type.not-recorded.of.all}\% of patients, since \val{type.not-recorded.yes}\% of them did not go home. And separate home health from facility discharges (\val{hh.n} and \val{not.hh.n} patients, the second including all other destinations), because they need different arrangements.
+\ask{``Facility discharges'' includes patients who left against medical advice and patients sent home with home IV care or hospice. Is ``facility'' the right word for the second count?}
+\end{enumerate}
+The rule in the first recommendation was chosen after looking at these data. It should be checked against the hospital's own recent discharges before it is adopted.

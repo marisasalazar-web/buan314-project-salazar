@@ -1,31 +1,33 @@
-run_all.R started 2026-12-20 18:57:17 PST on R 4.6.1 (aarch64-apple-darwin23)
-11 numbered scripts to run.
+run_all.R started 2026-12-20 19:27:20 PST on R 4.6.1 (aarch64-apple-darwin23)
+12 numbered scripts to run.
 
-[ 1/11] 01_download_data.R               running...
-[ 1/11] 01_download_data.R               done in 1.5 s
-[ 2/11] 02_audit_raw_data.R              running...
-[ 2/11] 02_audit_raw_data.R              done in 7.2 s
-[ 3/11] 03_clean_data.R                  running...
-[ 3/11] 03_clean_data.R                  done in 3.0 s
-[ 4/11] 04_validate_data.R               running...
-[ 4/11] 04_validate_data.R               done in 2.0 s
-[ 5/11] 05_explore.R                     running...
-[ 5/11] 05_explore.R                     done in 2.5 s
-[ 6/11] 06_check_figure_style.R          running...
-[ 6/11] 06_check_figure_style.R          done in 2.2 s
-[ 7/11] 07_figures.R                     running...
-[ 7/11] 07_figures.R                     done in 3.8 s
-[ 8/11] 08_candidate_predictors.R        running...
-[ 8/11] 08_candidate_predictors.R        done in 1.3 s
-[ 9/11] 09_regression_procedures.R       running...
-[ 9/11] 09_regression_procedures.R       done in 4.1 s
-[10/11] 10_classification_not_home.R     running...
-[10/11] 10_classification_not_home.R     done in 2.5 s
-[11/11] 11_case_predictions.R            running...
-[11/11] 11_case_predictions.R            done in 1.2 s
+[ 1/12] 01_download_data.R               running...
+[ 1/12] 01_download_data.R               done in 1.8 s
+[ 2/12] 02_audit_raw_data.R              running...
+[ 2/12] 02_audit_raw_data.R              done in 7.8 s
+[ 3/12] 03_clean_data.R                  running...
+[ 3/12] 03_clean_data.R                  done in 3.2 s
+[ 4/12] 04_validate_data.R               running...
+[ 4/12] 04_validate_data.R               done in 2.1 s
+[ 5/12] 05_explore.R                     running...
+[ 5/12] 05_explore.R                     done in 3.3 s
+[ 6/12] 06_check_figure_style.R          running...
+[ 6/12] 06_check_figure_style.R          done in 2.2 s
+[ 7/12] 07_figures.R                     running...
+[ 7/12] 07_figures.R                     done in 4.0 s
+[ 8/12] 08_candidate_predictors.R        running...
+[ 8/12] 08_candidate_predictors.R        done in 1.4 s
+[ 9/12] 09_regression_procedures.R       running...
+[ 9/12] 09_regression_procedures.R       done in 4.2 s
+[10/12] 10_classification_not_home.R     running...
+[10/12] 10_classification_not_home.R     done in 2.6 s
+[11/12] 11_case_predictions.R            running...
+[11/12] 11_case_predictions.R            done in 1.3 s
+[12/12] 12_report_inputs.R               running...
+[12/12] 12_report_inputs.R               done in 1.5 s
 
-All 11 scripts finished in 31.2 seconds (0.5 minutes).
-Files written by this run (65), plus output/run_log.txt:
+All 12 scripts finished in 35.4 seconds (0.6 minutes).
+Files written by this run (86), plus output/run_log.txt:
   data/processed/diabetes_first_stays.csv
   data/processed/diabetes_first_stays.rds
   documentation/data_audit.md
@@ -91,3 +93,24 @@ Files written by this run (65), plus output/run_log.txt:
   output/tables/r03_procedures_equation.txt
   output/tables/style_color_vision_pairs.csv
   output/tables/style_colors.csv
+  report/static/figures/c01_not_home_predicted_probability.png
+  report/static/figures/q04_procedures_by_diagnosis.png
+  report/static/figures/q05_not_home_by_diagnosis.png
+  report/static/figures/q08_not_home_by_age.png
+  report/static/figures/q09e_correlation_heatmap.png
+  report/static/figures/q10_not_home_by_diagnosis_and_age.png
+  report/static/figures/q11_procedures_by_diagnosis_and_type.png
+  report/static/figures/q12_both_outcomes_diagnosis_and_type.png
+  report/static/figures/r01_procedures_predicted_vs_actual.png
+  report/static/figures/r02_procedures_errors_vs_predicted.png
+  report/static/numbers.tex
+  report/static/tables/admission_type.tex
+  report/static/tables/cases.tex
+  report/static/tables/classification.tex
+  report/static/tables/codebook.tex
+  report/static/tables/equation_not_home.tex
+  report/static/tables/equation_procedures.tex
+  report/static/tables/procedures_distribution.tex
+  report/static/tables/slopes_not_home.tex
+  report/static/tables/slopes_procedures.tex
+  report/static/tables/wrangling_log.tex
