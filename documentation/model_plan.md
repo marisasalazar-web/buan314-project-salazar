@@ -18,3 +18,22 @@ Expected direction for each predictor:
 - prior_inpatient_visits: Negative or near zero, because patients with frequent prior inpatient visits may be admitted more for ongoing medical management than for new procedures.
 - prior_outpatient_visits: Near zero, because outpatient visits are barely correlated with procedure counts (r ≈ −0.02).
 - prior_emergency_visits: Negative or near zero, because emergency-heavy histories likely align more with unplanned medical admissions than procedural stays.
+
+## Classification problem: expectations before fitting
+
+*Written 2026-12-20 by Marisa, before the classification model was fitted. Saved exactly as written.*
+
+Yes/no target: not_home (1 = not discharged home, any discharge code other than 1, home with home health counted as not home; 0 = discharged home).
+
+* Predictors: `age_band`, `diagnosis_group`, `admission_type`, `prior_inpatient_visits`, `prior_outpatient_visits`, `prior_emergency_visits`
+* Reference categories:
+   * `age_band`: `[40-50)`
+   * `diagnosis_group`: `Circulatory`
+   * `admission_type`: `Emergency`
+* Expected directions:
+   * `age_band`: Positive and rising sharply for older age bands (`[50-60)` through `[90-100)`) and negative for younger bands (`[0-10)` through `[30-40)`) relative to `[40-50)`, because non-home discharge rates climbed steeply with age in exploration.
+   * `diagnosis_group`: Strongly positive for `Injury` and `Musculoskeletal` and negative for `Digestive` and `Respiratory` relative to `Circulatory`, matching the large group differences seen in exploration (over 56% not home vs. 21.5%–31.7%).
+   * `admission_type`: Slightly negative for `Elective` and `Urgent` and positive for `Not recorded` relative to `Emergency`, reflecting the non-home discharge rates seen in exploration.
+   * `prior_inpatient_visits`: Positive, because patients with prior-year inpatient visits had a higher non-home discharge rate (41.0% vs. 33.1%) and a slight positive correlation (`r = 0.047`).
+   * `prior_outpatient_visits`: Slightly positive or near zero, because outpatient visits had a weak positive correlation with `not_home` (`r = 0.043`).
+   * `prior_emergency_visits`: Near zero, because emergency-visit counts showed almost no linear correlation with `not_home` (`r = 0.005`).
