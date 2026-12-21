@@ -89,6 +89,7 @@ Entries for 2026-12-20 were written by the assistant (Claude, in the Claude desk
 | 2026-12-20 | "Replace the task table in documentation/postmortem.md with the table below, exactly as written. Do not change any wording. Keep the "Six short answers" section as it is. Then log, commit and push. [table entered word for word in documentation/postmortem.md]" | Replaced the blank task table with Marisa's 14 rows, word for word. The six answers are unchanged (still blank). | documentation/postmortem.md, documentation/prompt_log.md |
 | 2026-12-20 | "Check ratings now" | Listed in chat the log entries for and against each of the 14 ratings in postmortem.md, quoted with dates, and the statements in the table with no log entry behind them. The six answers are still blank, so they were not checked. The postmortem was not edited. | documentation/prompt_log.md |
 | 2026-12-20 | "ask me one question at a time to complete what is missing" | Asked the six postmortem questions and the AI-use statement one at a time; wrote my answers into postmortem.md and README.md with grammar corrected only; removed the Recording row from the README. | documentation/postmortem.md, README.md, documentation/prompt_log.md |
+| 2026-12-20 | "push the latest commit, then delete any .git/stale-lock files" | Pushed commit 5f219ed. Deleted four empty leftover lock files from the .git folder; no live lock was present and the repository check found no errors. | documentation/prompt_log.md |
 
 ## Part 2 loops
 
