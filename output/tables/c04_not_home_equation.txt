@@ -1,0 +1,27 @@
+Predicted probability of not going home = 0.1306
+    - 0.1647 x [age_band = [0-10)]
+    - 0.1548 x [age_band = [10-20)]
+    - 0.0782 x [age_band = [20-30)]
+    - 0.0535 x [age_band = [30-40)]
+    + 0.0598 x [age_band = [50-60)]
+    + 0.1244 x [age_band = [60-70)]
+    + 0.2392 x [age_band = [70-80)]
+    + 0.4076 x [age_band = [80-90)]
+    + 0.5529 x [age_band = [90-100)]
+    - 0.0310 x [diagnosis_group = Respiratory]
+    - 0.0839 x [diagnosis_group = Digestive]
+    + 0.0938 x [diagnosis_group = Diabetes]
+    + 0.2359 x [diagnosis_group = Injury]
+    + 0.2908 x [diagnosis_group = Musculoskeletal]
+    + 0.0332 x [diagnosis_group = Genitourinary]
+    + 0.0343 x [diagnosis_group = Neoplasms]
+    + 0.0652 x [diagnosis_group = Other]
+    - 0.0502 x [admission_type = Urgent]
+    - 0.0579 x [admission_type = Elective]
+    + 0.0384 x [admission_type = Not recorded]
+    + 0.0284 x prior_inpatient_visits
+    + 0.0121 x prior_outpatient_visits
+    + 0.0075 x prior_emergency_visits
+
+Each [variable = category] is 1 if the patient is in that category and 0 otherwise.
+Categories left out are the comparison groups: age_band = [40-50), diagnosis_group = Circulatory, admission_type = Emergency.
