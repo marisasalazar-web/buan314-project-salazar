@@ -5,7 +5,7 @@
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | *[ADD LINK to the compiled PDF]* LaTeX source: `report/static/main.tex` |
-| Interactive report | *[ADD LINK: not yet published. `docs/index.html` is complete with its figures and explorer. Once GitHub Pages is on, it will be at https://marisasalazar-web.github.io/buan314-project-salazar/]* |
+| Interactive report | https://marisasalazar-web.github.io/buan314-project-salazar/ (the file `docs/index.html`, served by GitHub Pages) |
 | Recording | *[ADD LINK]* |
 | Proposal | [documentation/proposal.md](documentation/proposal.md) |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
