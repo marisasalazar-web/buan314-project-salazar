@@ -23,9 +23,9 @@
 
 ## Six short answers
 
-1.
-2.
-3.
-4.
-5.
-6.
+1. The assistant was the strongest partner in completing the HTML report, because it quickly and easily incorporated all of my figures and data and made visual adjustments as needed.
+2. It took a long time to load all of my figures, and sometimes it was more work to go back and check the data over and over, because everything went through the code directly to my folders. This cost me more time.
+3. A wrong Figure 10 title drafted by the chat assistant was caught when Claude Code checked it against the figure's panels. One I nearly missed: my second predictor list included race and the wrong column names before it was flagged.
+4. Early prompt: "how are these data sets". Late prompt: my regression prompt, which named the predictors, the reference categories and my expected direction for each. I realized I had to be more specific and break things down a little more. The more I asked at one time, the more often it made mistakes.
+5. Without an assistant, I could now search for data, clean data (using Python) and do more exploratory analysis. I could not make the zip file for Overleaf or build the HTML report.
+6. Set aside time to learn how to prompt the AI assistant well before you even begin the project. Become very familiar with your data set before you start, because that makes it easier to catch mistakes. Lastly, use your peers to help make sure your project makes sense step by step.

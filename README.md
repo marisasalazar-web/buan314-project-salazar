@@ -6,7 +6,6 @@
 |---|---|
 | Static report (PDF) | [report/BUAN314_report_overleaf.pdf](report/BUAN314_report_overleaf.pdf) (compiled in Overleaf). LaTeX source: `report/static/main.tex` |
 | Interactive report | https://marisasalazar-web.github.io/buan314-project-salazar/ (the file `docs/index.html`, served by GitHub Pages) |
-| Recording | *[ADD LINK]* |
 | Proposal | [documentation/proposal.md](documentation/proposal.md) |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
@@ -96,4 +95,4 @@ Times are from one run of `run_all.R` on 2026-12-20.
 
 ## AI-use statement
 
-*[ADD YOUR AI-USE STATEMENT: which assistants you used, what for, and how you checked their work.]*
+I used Claude in the desktop app and Claude Code. They helped me work through all of the prompts in the course instructions and refine my project files from there. I also used Gemini to help me compare the code from Claude with my HTML report. I checked the data by comparing numbers with the saved tables, running the validation tests, and reviewing the figures.
