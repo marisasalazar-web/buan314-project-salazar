@@ -37,3 +37,9 @@ Yes/no target: not_home (1 = not discharged home, any discharge code other than 
    * `prior_inpatient_visits`: Positive, because patients with prior-year inpatient visits had a higher non-home discharge rate (41.0% vs. 33.1%) and a slight positive correlation (`r = 0.047`).
    * `prior_outpatient_visits`: Slightly positive or near zero, because outpatient visits had a weak positive correlation with `not_home` (`r = 0.043`).
    * `prior_emergency_visits`: Near zero, because emergency-visit counts showed almost no linear correlation with `not_home` (`r = 0.005`).
+
+## Interpretation of both models after fitting
+
+*Written by Marisa on 2026-12-20, after both models were fitted; revised the same day to fix problems found when it was checked against the estimates (`output/tables/r01_procedures_estimates.csv`, `r02_procedures_fit.csv`, `c01_not_home_estimates.csv`, `c02_not_home_fit.csv`).*
+
+The procedures model explains 16.8% of the variation in procedures (R² = 0.168), and its typical prediction error is 1.59 procedures (RMSE), compared with 1.75 procedures when predicting the 1.41 average for every patient. Holding the other predictors fixed, Circulatory stays average 1.24 more procedures than stays in the Other group, and Elective admissions 0.94 more than Emergency admissions; Circulatory (+1.24) and Neoplasms (+1.04) show the largest differences among diagnosis groups, and Elective the largest among admission types. The not-home model explains 14.7% of the variation (R² = 0.147); holding the other predictors fixed, the probability of not being discharged home is 24 to 55 percentage points higher for patients aged 70+ than for ages 40–49 and 24 to 29 percentage points higher for Injury and Musculoskeletal stays than for Circulatory stays. These are associations in these data, not effects of belonging to a group, and both models were evaluated on the same 67,169 rows used to fit them and may predict new patients less well.
