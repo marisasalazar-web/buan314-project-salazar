@@ -39,7 +39,7 @@ Receiving both estimates at arrival lets the director flag complex stays needing
 | RStudio Desktop | any recent version | Only used to open the project and run one command; the analysis does not depend on it. |
 | R packages | ggplot2 4.0.3, ragg 1.5.2, renv 1.3.1, and their dependencies (24 packages in all) | Recorded with exact versions in `renv.lock`; installed in step 3 below. All other code uses base R. |
 
-An internet connection is needed once, to install the packages.
+A plain-text list of every version, with how to restore them, is in [documentation/package_versions.txt](documentation/package_versions.txt) (written from `renv.lock` by `scripts/record_package_versions.R`). An internet connection is needed once, to install the packages.
 
 ## How to run everything
 
